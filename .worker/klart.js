@@ -150,12 +150,12 @@ const DMG = "application/x-apple-diskimage";
 // .deb-pakker pleier å hete. Byggene er fra 24.11.2026 (prosjektnøkler, USB-veiviseren, revisjonsloggen).
 // De forrige ligger urørt i R2 under 2026-11-11/, 2026-11-12b/ og 2026-11-20/.
 const FILER = {
-  // Klart (norsk), /klart/last-ned/…
+  // Klart (norsk), /klart/last-ned/… Fra 29.11.2026 med finjustert NorBERT 3 small (Klart-no 84ee90c3); forrige: 2026-11-26/ og 2026-11-27c/.
   klart: {
-    mac: { key: "2026-11-26/Klart_0.1.0_universal.dmg", navn: "Klart.dmg", type: DMG },
-    windows: { key: "2026-11-27c/Klart_0.1.0_x64-setup.exe", navn: "Klart.exe", type: EXE },
-    linux: { key: "2026-11-26/Klart_0.1.0_amd64.deb", navn: "Klart_0.1.0_amd64.deb", type: DEB },
-    "linux-arm": { key: "2026-11-26/Klart_0.1.0_arm64.deb", navn: "Klart_0.1.0_arm64.deb", type: DEB },
+    mac: { key: "2026-11-29/Klart_0.1.0_universal.dmg", navn: "Klart.dmg", type: DMG },
+    windows: { key: "2026-11-29/Klart_0.1.0_x64-setup.exe", navn: "Klart.exe", type: EXE },
+    linux: { key: "2026-11-29/Klart_0.1.0_amd64.deb", navn: "Klart_0.1.0_amd64.deb", type: DEB },
+    "linux-arm": { key: "2026-11-29/Klart_0.1.0_arm64.deb", navn: "Klart_0.1.0_arm64.deb", type: DEB },
   },
   // Alles Klar (tysk), /alles-klar/last-ned/…
   "alles-klar": {
