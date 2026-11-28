@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Diáfano: o que detecta e o que não detecta</title>
+    <meta
+      name="description"
+      content="Um resumo honesto dos dados que o Diáfano oculta nos seus documentos, do que lhe escapa com mais facilidade e do que tem de rever você mesmo. Com exemplos fictícios de documentos brasileiros."
+    />
+    <!--
+      Én fil. Ingen skrifter, bilder eller skript utenfra, som para-ti.html.
+      Tre lag: det korte øverst, hele lista i en tabell og det tekniske foldet sammen nederst.
+      Innholdet beskriver de portugisiske reglene i Diáfano (Klart-pt, src/engine/pt/detect.ts og sjekksum.ts,
+      november 2026). Ingen målte tall for denne utgaven er publisert, så siden gir ingen prosenter.
+    -->
+    <link rel="icon" type="image/png" href="/diafano/favicon.png" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="sider.css" />
+    <link rel="stylesheet" href="hva-klart-tar.css" />
+  </head>
+  <body>
+    <header class="s-topp">
+      <div class="s-linje-topp">
+        <a class="s-merke" href="./">Diáfano</a>
+        <nav class="s-nav" aria-label="Páginas">
+          <a href="./">Início</a>
+          <a href="para-ti.html">Para a informática</a>
+          <a href="o-que-detecta.html" aria-current="page">O que o Diáfano detecta</a>
+          <a href="privacidade/">Privacidade</a>
+        </nav>
+      </div>
+      <div class="s-hode">
+        <p class="s-over">Resumo honesto</p>
+        <h1>O que o Diáfano detecta e o que não detecta</h1>
+        <p class="s-ingress">
+          O Diáfano oculta os dados pessoais numa cópia limpa dos seus documentos, no seu próprio computador.
+          Alguns dados reconhece-os com uma verificação matemática; outros, pela forma, pela etiqueta que têm
+          à frente ou pelas palavras à volta. Esta página explica cada caso, começando pelo mais seguro.
+        </p>
+      </div>
+    </header>
+    <div class="wrap">
+      <p class="stempel">Válido para o Diáfano na versão de novembro de 2026. Descreve as regras brasileiras do motor: CPF, CNS, título de eleitor, PIS/NIS, CNPJ, chave PIX, RG, CEP, placa e dados sensíveis da LGPD (Lei nº 13.709/2018). Ainda não publicamos percentagens medidas para esta edição. Todos os exemplos são fictícios.</p>
+      <main>
+        <section id="texto">
+          <h2>O que reconhece no texto</h2>
+          <div class="graf"><button type="button" class="rad" aria-describedby="t-0"><span class="navn">CPF</span><span class="verdi">Dois dígitos</span><span class="forklaring" id="t-0" role="tooltip"><strong>Verifica os dois dígitos</strong>O CPF tem 11 algarismos. O primeiro dígito usa os pesos 10 a 2; o segundo, 11 a 2. O resto da divisão por 11 vale 0 quando é menor que 2; senão, 11 menos o resto. Números com os 11 algarismos iguais são rejeitados. O CPF também é o número da CIN. Com a etiqueta «CPF:» ou «CIN», um número com erro de dígito ainda é ocultado.<em>Em «Ana Clara da Costa, CPF 847.291.605-76», o nome e o CPF viram marcadores.</em></span></button><button type="button" class="rad" aria-describedby="t-1"><span class="navn">CNS</span><span class="verdi">15 algarismos</span><span class="forklaring" id="t-1" role="tooltip"><strong>Verifica a conta do cartão SUS</strong>O Cartão Nacional de Saúde tem 15 algarismos. Se começa por 1 ou 2, a conta usa os pesos 15 a 5 nos 11 primeiros. Se começa por 7, 8 ou 9, a soma com os pesos 15 a 1 tem de ser múltiplo de 11. O algarismo extra impresso no cartão é a via e não entra na conta.<em>CNS 184729160320002, ao lado do nome, é ocultado.</em></span></button><button type="button" class="rad" aria-describedby="t-2"><span class="navn">Título de eleitor</span><span class="verdi">Dois dígitos</span><span class="forklaring" id="t-2" role="tooltip"><strong>Verifica a UF e os dois dígitos</strong>São 12 algarismos: oito do sequencial, dois da UF (01 a 28) e dois dígitos. A UF 08 é Pernambuco. Sem etiqueta, só some quando a conta fecha.<em>Título 8472 9160 0809 é de PE e é ocultado.</em></span></button><button type="button" class="rad" aria-describedby="t-3"><span class="navn">PIS, NIS e NIT</span><span class="verdi">Com etiqueta</span><span class="forklaring" id="t-3" role="tooltip"><strong>A mesma conta do RENAVAM</strong>PIS, PASEP, NIT e NIS usam 11 algarismos e os pesos 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. O RENAVAM usa a mesma conta. Por isso o número só é ocultado com etiqueta: PIS, NIS, NIT ou RENAVAM.<em>«PIS 847.29160.51-4» é ocultado. O mesmo algarismo sem etiqueta fica.</em></span></button><button type="button" class="rad" aria-describedby="t-4"><span class="navn">CNPJ</span><span class="verdi">Fica, se for empresa</span><span class="forklaring" id="t-4" role="tooltip"><strong>Confere o dígito e conserva a pessoa jurídica</strong>O CNPJ de empresa ou órgão fica. Desde julho de 2026 o CNPJ novo pode ter letras nas 12 primeiras posições; a conta usa o código ASCII menos 48. O CNPJ de MEI cujo nome é o de uma pessoa é tratado junto com o nome.<em>45.821.763/0001-31, de uma empresa fictícia, permanece no texto.</em></span></button><button type="button" class="rad" aria-describedby="t-5"><span class="navn">Chave PIX, RG, CEP</span><span class="verdi">Pela etiqueta</span><span class="forklaring" id="t-5" role="tooltip"><strong>Sem dígito nacional único</strong>Chave PIX, RG, telefone, e-mail, endereço e placa não têm um dígito nacional que baste sozinho. Precisam da etiqueta ou do contexto. CEP sozinho fica; CEP dentro do endereço sai. Placa Mercosul no formato ABC1D23 e placa antiga ABC-1234 saem com a palavra placa ou no padrão com hífen.<em>«PIX ana.costa@example.test» e «RG» com o número ao lado são ocultados.</em></span></button><button type="button" class="rad" aria-describedby="t-6"><span class="navn">Nomes</span><span class="verdi">Listas e contexto</span><span class="forklaring" id="t-6" role="tooltip"><strong>A mesma pessoa, o mesmo código</strong>Nomes com partículas da, de e do, como Ana Clara da Costa, recebem um código estável em toda a pasta. Apelido sozinho, sem contexto, pode ficar para a revisão.<em>«Ana», «Ana Clara da Costa» e «ANA CLARA DA COSTA» são a mesma pessoa.</em></span></button><button type="button" class="rad" aria-describedby="t-7"><span class="navn">Dado sensível</span><span class="verdi">Pelas palavras</span><span class="forklaring" id="t-7" role="tooltip"><strong>LGPD, art. 5º, II</strong>Saúde, origem racial ou étnica, religião, opinião política, filiação a sindicato, dado genético ou biométrico e vida sexual. Condenação penal não é dado sensível na LGPD; no pedido de acesso pela LAI continua restrita. Um arquivo de saúde ou de criança não deve ser tratado como se a tarja bastasse para enviá-lo a um terceiro.<em>«CID-10» e a frase clínica ao lado vão para a revisão.</em></span></button></div>
+        </section>
+        <section id="imagens">
+          <h2>… e em imagens e páginas digitalizadas</h2>
+          <div class="graf"><button type="button" class="rad" aria-describedby="b-0"><span class="navn">Texto na imagem</span><span class="verdi">As mesmas regras</span><span class="forklaring" id="b-0" role="tooltip"><strong>Lê primeiro, oculta depois</strong>O Diáfano lê o texto da imagem no próprio computador e aplica as mesmas regras. O que não consegue ler, não consegue ocultar.<em>Numa foto de ficha do CRAS, o CPF e o telefone são cobertos quando a leitura acerta.</em></span></button><button type="button" class="rad" aria-describedby="b-1"><span class="navn">Rostos</span><span class="verdi">Pixelizados</span><span class="forklaring" id="b-1" role="tooltip"><strong>São pixelizados</strong>Os rostos são pixelizados por padrão. Rosto pequeno, de perfil ou parcialmente coberto pode passar sem aviso.<em>Fotos minúsculas numa lista podem ficar sem pixelizar.</em></span></button><button type="button" class="rad" aria-describedby="b-2"><span class="navn">Placa na foto</span><span class="verdi">Quando a leitura acerta</span><span class="forklaring" id="b-2" role="tooltip"><strong>Placa Mercosul ou antiga</strong>A placa lida na imagem segue a mesma regra do texto. Se o OCR erra um caractere, a placa pode escapar.<em>Uma foto de pátio com ABC1D23 é coberta quando a leitura está inteira.</em></span></button></div>
+        </section>
+        <section class="bra">
+          <h2><i aria-hidden="true">✓</i> Faz bem</h2>
+          <ul>
+            <li>CPF, CNS e título de eleitor com o dígito certo, com ou sem pontuação.</li>
+            <li>Nomes brasileiros com da, de e do, e o mesmo código em toda a pasta.</li>
+            <li>O que não se vê: comentários, controle de alterações, propriedades do arquivo e metadados das fotos.</li>
+            <li>O que é da organização: CNPJ, papel timbrado e a conta da pessoa jurídica podem ficar.</li>
+            <li>Tudo acontece no seu computador. Os originais não são alterados.</li>
+          </ul>
+        </section>
+        <section class="daarlig">
+          <h2><i aria-hidden="true">!</i> Faz pior</h2>
+          <ul>
+            <li>RG sem etiqueta, porque não há um dígito nacional único.</li>
+            <li>PIS e RENAVAM sem a palavra que os distingue.</li>
+            <li>Apelido isolado, apelido de rua e nome muito comum no meio de uma frase.</li>
+            <li>Texto de foto embaçada, carimbo ou letra corrida.</li>
+            <li>Sigilo de justiça, prontuário e processo de criança: a tarja não autoriza o envio.</li>
+          </ul>
+        </section>
+        <section class="lesmer">
+          <h2>Mais informação</h2>
+          <details class="sek ok" id="verificado">
+            <summary><span class="merke">Com controle</span>O que o Diáfano confere com uma conta</summary>
+            <p class="intro">Estes números têm dígito. Uma conta certa não se confunde com um número de pedido. O CNPJ de empresa e o número único de processo (CNJ) são conferidos para serem conservados, não para serem apagados.</p>
+            <div class="punkt"><h3>CPF</h3><p>Onze algarismos, dois dígitos, pesos 10 a 2 e depois 11 a 2, módulo 11. Rejeita a série com todos os algarismos iguais. O exemplo 847.291.605-00 é inválido; o certo termina em 76.</p><p class="eks"><span>Exemplo</span>847.291.605-76, 261.904.837-04 e 704.815.926-01 são fictícios e válidos.</p></div>
+            <div class="punkt"><h3>CNS</h3><p>Quinze algarismos. Começo 1 ou 2: pesos 15 a 5. Começo 7, 8 ou 9: a soma ponderada fecha em múltiplo de 11. 184729160320003, com o último algarismo trocado, é inválido.</p></div>
+            <div class="punkt"><h3>Título</h3><p>Oitocentos e quarenta e sete… o exemplo publicado é 8472 9160 0809, UF 08 (PE). 8472 9160 0800 é inválido.</p></div>
+            <div class="punkt"><h3>CNPJ</h3><p>Quatorze posições, dois dígitos. Pessoa jurídica fica (nível de conservação). 45.821.763/0001-31 é fictício e válido. 45.821.763/0001-00 é inválido.</p></div>
+          </details>
+          <details class="sek" id="forma">
+            <summary><span class="merke">Pela forma</span>Etiqueta, contexto e padrão</summary>
+            <p>Telefone com DDD, e-mail em .example ou .test, chave PIX, RG, CEP dentro do endereço, placa e conta bancária. O número de emergência 190, 192 ou 193 pode permanecer.</p>
+          </details>
+          <details class="sek" id="dificil">
+            <summary><span class="merke">Mais difícil</span>O que costuma ir para a revisão</summary>
+            <p>Nome no meio da frase, duas pessoas com o mesmo nome, OCR incompleto, RG de estado sem dígito confiável, e frase clínica sem uma palavra da lista.</p>
+          </details>
+          <details class="sek" id="lista">
+            <summary><span class="merke">Lista</span>Resumo</summary>
+            <table>
+              <thead><tr><th scope="col">Dado</th><th scope="col">Como</th><th scope="col">Exemplo fictício</th><th scope="col">Força</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">CPF e CIN</th><td>Dois dígitos, módulo 11</td><td class="tall">847.291.605-76</td><td><span class="styrke sterk">Controle</span></td></tr>
+                <tr><th scope="row">CNS</th><td>15 algarismos, conta do cartão</td><td class="tall">184729160320002</td><td><span class="styrke sterk">Controle</span></td></tr>
+                <tr><th scope="row">Título de eleitor</th><td>UF e dois dígitos</td><td class="tall">8472 9160 0809</td><td><span class="styrke sterk">Controle</span></td></tr>
+                <tr><th scope="row">PIS / NIS</th><td>Só com etiqueta</td><td class="tall">847.29160.51-4</td><td><span class="styrke god">Etiqueta</span></td></tr>
+                <tr><th scope="row">Chave PIX e RG</th><td>Etiqueta ou contexto</td><td class="tall">ana.costa@example.test</td><td><span class="styrke middels">Contexto</span></td></tr>
+                <tr><th scope="row">CNPJ de empresa</th><td>Dígito conferido e conservado</td><td class="tall">45.821.763/0001-31</td><td><span class="styrke svak">Fica</span></td></tr>
+                <tr><th scope="row">CEP sozinho</th><td>Oito algarismos sem cidade</td><td class="tall">50030-230</td><td><span class="styrke svak">Fica</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details class="sek" id="tecnico">
+            <summary><span class="merke">Técnico</span>O motor, em resumo</summary>
+            <div class="teknisk-innhold">
+              <p>Três partes: regras com dígito, listas de nomes e um leitor de frases para o que é privado. As imagens usam o reconhecimento de texto do próprio computador. Não publicamos percentagens medidas.</p>
+              <p>Um código com a chave guardada é pseudonimização, não dado anonimizado (LGPD, art. 12; Decreto nº 7.724/2012, art. 58, III). A tarja preta de um PDF de acesso à informação pode citar a LAI, art. 31, § 1º, I (Lei nº 12.527/2011).</p>
+              <p>Prefeituras, CRAS, CREAS, UBS, CAPS, Defensoria, escritórios de advocacia e de contabilidade trabalham com estes números todos os dias. O programa não envia o documento a lugar nenhum.</p>
+            </div>
+          </details>
+        </section>
+      </main>
+      <p>Se quiser verificar que o Diáfano não envia nada para fora, as instruções estão <a href="para-ti.html">na página para a informática</a>.</p>
+      <p class="slutt-linje">Se encontrar algo que o Diáfano devia ter ocultado, agradecemos que nos diga. Atualizamos esta página quando o motor muda.</p>
+    </div>
+    <script src="hva-klart-tar.js"></script>
+    <footer class="s-bunn">
+      <p class="s-bunn-merke"><i>Diáfano</i> <span>da Tidemann Esbjug</span></p>
+      <nav aria-label="Mais sobre o Diáfano">
+        <a href="./">Início</a>
+        <a href="para-ti.html">Para a informática</a>
+        <a href="o-que-detecta.html">O que o Diáfano detecta</a>
+        <a href="privacidade/">Privacidade</a>
+        <a href="condicoes/">Condições</a>
+              <a href="/diafano/es/" hreflang="es-419" lang="es-419">Español (Argentina, Chile, Colombia)</a>
+      </nav>
+    </footer>
+  </body>
+</html>

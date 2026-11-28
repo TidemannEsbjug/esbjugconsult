@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NetKem · Søk og synlighet</title>
+<link rel="icon" href="f/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(f/ibm-plex-sans-400-normal-latin.woff2) format("woff2")}
+  @font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(f/ibm-plex-sans-500-normal-latin.woff2) format("woff2")}
+  @font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(f/ibm-plex-sans-600-normal-latin.woff2) format("woff2")}
+  /* NetKems egne farger og skrifter, hentet fra nettsiden deres. */
+  :root{--navy9:#07182b;--navy8:#0a2540;--navy7:#133657;--navy5:#2c628f;--navy1:#d8e2ec;
+    --green:#008237;--green7:#1c7037;--green1:#d8ebde;--green0:#eef6f0;
+    --bg:#f5f7fa;--card:#fff;--line:#dde4eb;--line2:#cfd8e1;--text:#0e1822;--muted:#51606e;--soft:#7b8896;
+    --disp:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif;--sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+    --side:272px;--pad:clamp(20px,4vw,56px);--ease:cubic-bezier(.2,.6,.2,1)}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--sans)}
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  /* Sidemenyen: alltid synlig, viser hvor du er. */
+  .side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--navy9);color:#fff;display:flex;flex-direction:column;padding:28px 0 20px;z-index:30}
+  .side .logo{display:block;padding:0 28px;margin-bottom:6px}
+  .side .logo img{height:34px;width:auto;display:block}
+  .side .hva{padding:0 28px;font-size:13px;color:#9db0c4;margin:10px 0 26px}
+  .nav{list-style:none;margin:0;padding:0;flex:1;overflow:auto}
+  .nav a{display:grid;grid-template-columns:26px 1fr auto;align-items:baseline;gap:6px;padding:10px 28px;text-decoration:none;color:#c3d0de;font-weight:500;font-size:15px;border-left:3px solid transparent;transition:background .18s var(--ease),color .18s var(--ease)}
+  .nav a:hover{background:rgba(255,255,255,.05);color:#fff}
+  .nav a .nr{font:500 12px/1 var(--disp);color:#6f859c;letter-spacing:.04em}
+  .nav a .tal{font:600 12px/1 var(--disp);color:#6f859c}
+  .nav a.her{background:rgba(0,130,55,.2);border-left-color:#2fbf6b;color:#fff}
+  .nav a.her .nr,.nav a.her .tal{color:#8fe0b0}
+  .side .kilde{padding:16px 28px 0;border-top:1px solid rgba(255,255,255,.1);margin-top:12px;font-size:12px;color:#6f859c;line-height:1.45}
+
+  /* Linjen øverst: hvor du er akkurat nå. */
+  .sti{position:sticky;top:0;z-index:20;margin-left:var(--side);background:rgba(245,247,250,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);height:52px;display:flex;align-items:center;gap:10px;padding:0 var(--pad);font-size:14px;color:var(--muted)}
+  .sti b{color:var(--text);font-weight:600}
+  .sti .skille{color:var(--soft)}
+  .sti .fram{position:absolute;left:0;bottom:-1px;height:2px;background:var(--green);width:0;transition:width .15s linear}
+  .sti .mlogo{display:none}
+
+  main{margin-left:var(--side);padding:0 var(--pad) 120px}
+  .modul{max-width:1040px;padding-top:clamp(44px,6vw,76px)}
+  .eti{font:600 12px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin:0 0 12px;display:flex;gap:10px;align-items:center}
+  .eti i{font-style:normal;color:var(--soft)}
+  h1{font:700 clamp(34px,4.6vw,58px)/1.04 var(--disp);letter-spacing:-.025em;margin:0;max-width:16em;text-wrap:balance;color:var(--navy8)}
+  h2{font:700 clamp(26px,3vw,36px)/1.1 var(--disp);letter-spacing:-.02em;margin:0 0 8px;color:var(--navy8);text-wrap:balance}
+  .ing{font-size:18px;line-height:1.5;color:var(--muted);max-width:40em;margin:14px 0 0}
+  h2+.ing{font-size:16.5px;margin:0 0 22px}
+
+  /* Oversikten: stillingen mellom aktørene. */
+  .stilling{margin:34px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px clamp(18px,3vw,32px) 22px}
+  .stilling h3{font:600 13px/1.3 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+  .rad{display:grid;grid-template-columns:150px 1fr 58px;gap:16px;align-items:center;padding:9px 0}
+  .rad .navn{font-weight:600}
+  .rad .navn small{display:block;font-weight:400;color:var(--soft);font-size:12.5px;line-height:1.3}
+  .rad .spor{height:26px;background:var(--bg);border-radius:6px;position:relative;overflow:hidden}
+  .rad .spor i{position:absolute;inset:0 auto 0 0;border-radius:6px;transform-origin:left;animation:voks .9s var(--ease) both}
+  .rad .spor i.alle{background:var(--navy1)}
+  .rad .spor i.topp{background:var(--navy7)}
+  .rad.vi .spor i.alle{background:var(--green1)}
+  .rad.vi .spor i.topp{background:var(--green)}
+  .rad .n{font:700 26px/1 var(--disp);text-align:right;color:var(--navy8)}
+  .rad.vi .n{color:var(--green)}
+  @keyframes voks{from{transform:scaleX(0)}}
+  /* Lysene øverst: tykk del er topp tre, tynn strek er hele første side. */
+  .lys{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,24px);align-items:end;height:250px;padding:0 4px;background:repeating-linear-gradient(to top,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%);border-bottom:2px solid var(--navy8)}
+  .lys .l{position:relative;height:100%;display:flex;justify-content:center;align-items:flex-end}
+  .lys .veke{position:absolute;bottom:0;width:3px;border-radius:2px 2px 0 0;background:#8fc7a4;transform-origin:bottom;animation:reis .9s var(--ease) both}
+  .lys .kropp{position:relative;width:min(64px,46%);border-radius:5px 5px 0 0;background:#8fc7a4;transform-origin:bottom;animation:reis .9s var(--ease) both}
+  .lys .vi .veke,.lys .vi .kropp{background:var(--green)}
+  .lys .tall{position:absolute;left:50%;transform:translateX(-50%);padding-bottom:6px;font:700 28px/1 var(--disp);color:var(--navy8);white-space:nowrap}
+  .lys .vi .tall{color:var(--green)}
+  .lys .tt{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:600 13px/1 var(--disp);color:#fff}
+  @keyframes reis{from{transform:scaleY(0)}}
+  .lysnavn{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,24px);padding:10px 4px 0;text-align:center}
+  .lysnavn b{display:block;font:600 15px/1.2 var(--disp);color:var(--navy8)}
+  .lysnavn .vi b{color:var(--green)}
+  .lysnavn small{font-size:12.5px;color:var(--soft)}
+  .hvorfor{margin:6px 12px 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green0);border-radius:0 8px 8px 0;font-size:14.5px;animation:inn .25s var(--ease)}
+  .hvorfor b{display:block;font:600 11px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--green7);margin-bottom:5px}
+  .helse{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+  .helse div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .helse b{display:block;font:700 30px/1 var(--disp);color:var(--navy8)}
+  .helse b small{font-size:15px;color:var(--soft);font-weight:600}
+  .helse span{font-size:13px;color:var(--muted)}
+  .sjekk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;margin:4px 0 14px;padding:0;list-style:none}
+  .sjekk li{border-top:1px solid var(--line);padding-top:8px;margin:0;font-size:14px}
+  .sjekk li span{display:block;font-size:12px;color:var(--soft)}
+  .sjekk li.nei{color:#9a4a00}
+  .sjekk li::before{content:"";float:right;width:9px;height:9px;border-radius:50%;background:var(--green);margin-top:5px}
+  .sjekk li.nei::before{background:#e08a1e}
+  .tag.r{background:#fff3e2;color:#9a4a00;border-color:#f1d3a6}
+  .tegn{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .tegn span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--navy1)}
+  .tegn span.t::before{background:var(--green)}
+  .tegn span.v::before{width:3px;border-radius:2px;background:var(--green);margin:0 11px 0 4px}
+
+  .funn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  .funn a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;text-decoration:none;transition:border-color .18s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease)}
+  .funn a:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 10px 26px rgba(10,37,64,.08)}
+  .funn .stor{font:700 44px/1 var(--disp);letter-spacing:-.03em;color:var(--navy8)}
+  .funn .stor small{font-size:18px;font-weight:600;color:var(--soft);letter-spacing:0}
+  .funn h3{font:600 17px/1.25 var(--disp);margin:12px 0 6px;color:var(--navy8)}
+  .funn p{margin:0;font-size:14.5px;color:var(--muted);flex:1}
+  .funn .mer{margin-top:14px;font-size:13.5px;font-weight:600;color:var(--green)}
+  .funn .mer::after{content:" →"}
+
+  /* Felles: sammenslåtte bokser som åpnes med ett klikk. */
+  details.boks{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
+  details.boks[open]{border-color:var(--line2);box-shadow:0 8px 24px rgba(10,37,64,.06)}
+  details.boks>summary{list-style:none;cursor:pointer;display:grid;align-items:center;gap:16px;padding:18px 20px;border-radius:12px}
+  details.boks>summary::-webkit-details-marker{display:none}
+  details.boks>summary:hover{background:#fafbfd}
+  .pil{width:22px;height:22px;border-radius:50%;border:1px solid var(--line2);position:relative;flex:none;transition:transform .22s var(--ease),background .18s,border-color .18s}
+  .pil::before{content:"";position:absolute;left:7px;top:6px;width:6px;height:6px;border-right:1.6px solid var(--navy8);border-bottom:1.6px solid var(--navy8);transform:rotate(-45deg);transition:border-color .18s}
+  details[open]>summary .pil{transform:rotate(90deg);background:var(--navy8);border-color:var(--navy8)}
+  details[open]>summary .pil::before{border-color:#fff}
+  .inni{padding:2px 20px 20px;animation:inn .28s var(--ease)}
+  @keyframes inn{from{opacity:0;transform:translateY(-6px)}}
+  .tit{font:600 18px/1.25 var(--disp);color:var(--navy8)}
+  .tit small{display:block;font:400 13.5px/1.4 var(--sans);color:var(--muted);margin-top:3px}
+
+  /* Fagordene: tema, så ord, så treffliste. */
+  .tema>summary{grid-template-columns:22px minmax(0,1fr) auto auto}
+  .ruter{display:flex;gap:4px}
+  .ruter i{width:14px;height:14px;border-radius:3px;background:var(--bg);border:1px solid var(--line2)}
+  .ruter i.s{background:var(--green1);border-color:#a9d3b8}
+  .ruter i.t{background:var(--green);border-color:var(--green)}
+  .stand{font:600 14px/1 var(--disp);color:var(--navy8);white-space:nowrap;min-width:92px;text-align:right}
+  .stand b{color:var(--green);font-size:18px}
+  .hode,.ord>summary{display:grid;grid-template-columns:minmax(0,1.7fr) 62px repeat(3,72px) minmax(0,1.1fr) 18px;gap:10px;align-items:center}
+  .hode{font:600 11px/1.2 var(--disp);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);padding:10px 12px 8px;border-bottom:1px solid var(--line)}
+  .hode span:nth-child(n+2):nth-child(-n+5){text-align:center}
+  .ord{border-bottom:1px solid var(--line)}
+  .ord:last-child{border-bottom:0}
+  .ord>summary{list-style:none;cursor:pointer;padding:11px 12px;border-radius:8px}
+  .ord>summary::-webkit-details-marker{display:none}
+  .ord>summary:hover{background:var(--bg)}
+  .ord .k{font-weight:500}
+  .ord .v{text-align:center;color:var(--muted);font-size:14px}
+  .ord .ov{font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ord .ov.vi{color:var(--green);font-weight:600}
+  .ord .liten{width:8px;height:8px;border-right:1.5px solid var(--soft);border-bottom:1.5px solid var(--soft);transform:rotate(-45deg);transition:transform .2s var(--ease);justify-self:center}
+  .ord[open]>summary .liten{transform:rotate(45deg)}
+  .p{justify-self:center;min-width:34px;text-align:center;font:600 14px/1 var(--disp);padding:6px 0;border-radius:6px;color:var(--soft)}
+  .p.s{background:var(--navy1);color:var(--navy8)}
+  .p.t{background:var(--navy7);color:#fff}
+  .p.vi.s{background:var(--green1);color:var(--green7)}
+  .p.vi.t{background:var(--green);color:#fff}
+  .treff{margin:4px 12px 14px;padding:12px 16px;background:var(--bg);border-radius:10px;list-style:none;counter-reset:t;animation:inn .25s var(--ease)}
+  .treff li{counter-increment:t;display:grid;grid-template-columns:24px minmax(0,190px) minmax(0,1fr);gap:10px;padding:5px 0;font-size:14px;align-items:baseline}
+  .treff li::before{content:counter(t);font:600 13px/1 var(--disp);color:var(--soft)}
+  .treff .d{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .treff .tt{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .treff li.nk .d{color:var(--green);font-weight:600}
+  .treff li.nk::before{color:var(--green)}
+  .treff li.ko .d{color:var(--navy5);font-weight:600}
+  .treff .merk{font-size:12.5px;color:var(--soft);padding-top:8px;display:block}
+
+  /* Aktørene */
+  .akt>summary{grid-template-columns:22px minmax(0,1fr) repeat(3,auto)}
+  .kpi{text-align:right;min-width:86px}
+  .kpi b{display:block;font:700 22px/1 var(--disp);color:var(--navy8)}
+  .kpi span{font-size:12px;color:var(--soft)}
+  .akt.vi .kpi:first-of-type b{color:var(--green)}
+  .to{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .to h4,.inni h4{font:600 12px/1.2 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:14px 0 8px}
+  .inni p{margin:0 0 10px;max-width:44em}
+  .inni ul{margin:0;padding-left:18px}
+  .inni li{margin-bottom:5px}
+  .merker{display:flex;flex-wrap:wrap;gap:6px}
+  .merker span{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .merker span b{font-family:var(--disp);color:var(--green);margin-left:4px}
+  .merker.ko span b{color:var(--navy5)}
+  dl.fakta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 18px;margin:6px 0 4px}
+  dl.fakta div{border-top:1px solid var(--line);padding-top:8px}
+  dl.fakta dt{font-size:12px;color:var(--soft)}
+  dl.fakta dd{margin:0;font:600 17px/1.3 var(--disp);color:var(--navy8)}
+
+  /* NetKems sider */
+  .sidek>summary{grid-template-columns:22px minmax(0,1fr) auto 44px}
+  .sidek .url{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:var(--navy8);font-weight:600}
+  .sidek .url small{display:block;font:400 13.5px/1.4 var(--sans);color:var(--muted);margin-top:2px}
+  .sidek .spor{height:10px;background:var(--bg);border-radius:5px;overflow:hidden}
+  .sidek .spor i{display:block;height:100%;background:var(--green);border-radius:5px}
+  .sidek .n{font:700 22px/1 var(--disp);color:var(--green);text-align:right}
+  .sidek .n.null{color:var(--line2)}
+  .mangel{display:inline-block;font-size:12.5px;font-weight:600;color:#9a4a00;background:#fff3e2;border:1px solid #f1d3a6;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0}
+
+  /* Åpne felt og tiltak */
+  .felt>summary,.tiltak>summary{grid-template-columns:22px minmax(0,1fr) auto}
+  .tag{font:600 12px/1 var(--disp);letter-spacing:.04em;border-radius:999px;padding:7px 11px;white-space:nowrap;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .tag.g{background:var(--green0);color:var(--green7);border-color:#bfe0cb}
+  .tiltak>summary{grid-template-columns:22px 34px minmax(0,1fr) auto}
+  .tiltak .nr{font:700 26px/1 var(--disp);color:var(--green)}
+
+  .mul{width:100%;border-collapse:collapse;font-size:14.5px}
+  .mul th{font:600 11px/1.2 var(--disp);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+  .mul td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .mul tr:last-child td{border-bottom:0}
+  .mul td:first-child{font-weight:600;white-space:nowrap}
+  .mul .p{display:inline-block}
+  .mul .pris{white-space:nowrap;font:600 15px/1.3 var(--disp);color:var(--green7)}
+  .mob{display:none}
+  @media(max-width:720px){.mob{display:inline}}
+  .niva{font:600 12px/1 var(--disp);border-radius:999px;padding:5px 9px;white-space:nowrap;background:var(--green0);color:var(--green7);border:1px solid #bfe0cb}
+  .niva.m{background:#fff3e2;color:#9a4a00;border-color:#f1d3a6}
+  .niva.k{background:var(--bg);color:var(--muted);border-color:var(--line)}
+  @media(max-width:720px){.mul thead{display:none}.mul,.mul tbody,.mul tr,.mul td{display:block}.mul tr{padding:12px 0;border-bottom:1px solid var(--line)}.mul tr:last-child{border-bottom:0}.mul td{border:0;padding:2px 0}.mul td:first-child{white-space:normal;font-size:15.5px}.mul td:nth-child(3){color:var(--muted);font-size:13.5px}.mul td:last-child{padding-top:6px}}
+  .komp>summary{grid-template-columns:22px minmax(0,1fr) auto 44px}
+  .komp .url{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--navy8);font-weight:600;overflow-wrap:anywhere}
+  .komp .url small{display:block;font:400 13.5px/1.4 var(--sans);color:var(--muted);margin-top:2px}
+  .komp .n{font:700 22px/1 var(--disp);color:var(--navy8);text-align:right}
+  .komp .n.null{color:var(--line2)}
+  @media(max-width:720px){.komp>summary{grid-template-columns:22px minmax(0,1fr) auto}.komp>summary .n{display:none}}
+
+  /* Bunnen: en rolig forsmak på neste kapittel. Bildet ligger bak et slør, og en linse følger pekeren. */
+  .kaviar{margin:clamp(80px,10vw,140px) calc(-1*var(--pad)) -120px;padding:clamp(72px,10vw,140px) var(--pad) clamp(80px,10vw,140px);background:var(--navy8);color:#fff}
+  .kaviar .inn{max-width:1320px}
+  .kaviar .km{font:500 12px/1.4 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;margin:0 0 26px;color:#8fa6bd}
+  .kaviar h2{font:700 clamp(40px,6vw,76px)/1.02 var(--disp);letter-spacing:-.03em;color:#fff;margin:0}
+  .kaviar .kl{font:400 clamp(18px,2vw,23px)/1.45 var(--sans);margin:18px 0 0;max-width:28em;color:#c3d0de}
+  .kbilde{position:relative;margin:clamp(40px,6vw,72px) 0 0;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--navy7);cursor:none;touch-action:pan-y;box-shadow:0 30px 80px rgba(0,0,0,.35);--x:66%;--y:48%;--r:clamp(80px,12vw,180px)}
+  .kbilde img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
+  .kbilde .bak{filter:blur(22px) saturate(1.05);transform:scale(1.12)}
+  .kbilde .slor{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,24,43,.28),rgba(7,24,43,.5))}
+  .kbilde .klar{-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0,#000 58%,transparent 100%);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0,#000 58%,transparent 100%)}
+  .kbilde .ring{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*1.24);height:calc(var(--r)*1.24);margin:calc(var(--r)*-.62) 0 0 calc(var(--r)*-.62);border-radius:50%;border:1px solid rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(7,24,43,.15),0 12px 40px rgba(0,0,0,.25);pointer-events:none}
+  /* Små merkelapper som dukker opp når linsen er over noe: prikk, tynn svart strek, liten boks. */
+  .merke{position:absolute;left:var(--px);top:var(--py);pointer-events:none}
+  .merke::before{content:"";position:absolute;left:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:#0d0d12;transform:scale(0);transition:transform .25s var(--ease)}
+  .merke i{position:absolute;left:0;bottom:0;width:1px;height:46px;background:#0d0d12;transform:scaleY(0);transform-origin:bottom;transition:transform .3s var(--ease)}
+  .merke b{position:absolute;left:0;bottom:46px;transform:translate(-14px,6px);opacity:0;transition:opacity .25s var(--ease),transform .3s var(--ease);background:#fff;border:1px solid #0d0d12;padding:6px 9px 7px;font:600 12.5px/1.2 var(--disp);color:#0d0d12;white-space:nowrap}
+  .merke.h b{transform:translate(calc(-100% + 14px),6px)}
+  .merke.n i{bottom:auto;top:0;transform-origin:top}
+  .merke.n b{bottom:auto;top:46px;transform:translate(-14px,-6px)}
+  .merke.n.pa b{transform:translate(-14px,0)}
+  .merke.pa::before{transform:scale(1)}
+  .merke.pa i{transform:scaleY(1);transition-delay:.06s}
+  .merke.pa b{opacity:1;transform:translate(-14px,0);transition-delay:.18s}
+  .merke.h.pa b{transform:translate(calc(-100% + 14px),0)}
+  @media(max-width:720px){.merke i{height:26px}.merke b{bottom:26px;font-size:11px;padding:4px 6px}.merke.n b{top:26px;bottom:auto}}
+  .khint{margin:16px 2px 0;font-size:14px;color:#8fa6bd}
+  .ktre{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(36px,5vw,56px) 0 0;padding:0;list-style:none}
+  .ktre li{display:flex;align-items:baseline;gap:10px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:11px 20px 11px 16px;font:600 17px/1 var(--disp);color:#fff}
+  .ktre li span{font:500 12px/1 ui-monospace,"SF Mono",Menlo,monospace;color:#8fe0b0;letter-spacing:.06em}
+  .kslutt{margin:22px 2px 0;font-size:15.5px;color:#c3d0de}
+  @media(max-width:720px){.kbilde{border-radius:14px;--r:74px}}
+  table.tab{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+  .tab th,.tab td{padding:12px 16px;text-align:right;border-bottom:1px solid var(--line)}
+  .tab tr:last-child td{border-bottom:0}
+  .tab th:first-child,.tab td:first-child{text-align:left}
+  .tab thead th{font:600 12px/1.2 var(--disp);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);background:#fafbfd}
+  .tab .vi{color:var(--green);font-weight:600}
+  .rull{overflow-x:auto;border-radius:12px}
+  .note{font-size:13.5px;color:var(--muted);margin:12px 0 0;max-width:46em}
+  .bunn{margin-top:70px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+
+  @media(max-width:980px){
+    :root{--side:0px}
+    .side{position:sticky;inset:auto;top:0;width:auto;flex-direction:row;align-items:center;padding:0;height:52px;overflow:hidden}
+    .side .logo{padding:0 14px 0 16px;margin:0}.side .logo img{height:24px}
+    .side .hva,.side .kilde{display:none}
+    .nav{display:flex;overflow-x:auto;scrollbar-width:none;height:100%}
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{display:flex;gap:6px;align-items:center;padding:0 13px;height:52px;border-left:0;border-bottom:3px solid transparent;white-space:nowrap;font-size:14px}
+    .nav a.her{border-bottom-color:#2fbf6b}
+    .nav a .tal{display:none}
+    .sti{top:52px;margin-left:0;height:42px;font-size:13px}
+    html{scroll-padding-top:104px}
+    main{margin-left:0}
+    .funn{grid-template-columns:1fr}
+    .to{grid-template-columns:1fr;gap:0}
+  }
+  @media(max-width:720px){
+    .rad{grid-template-columns:118px 1fr 34px;gap:10px}.rad .navn{font-size:15px;white-space:nowrap}.rad .n{font-size:22px}
+    .tema>summary{grid-template-columns:22px minmax(0,1fr) auto}.tema .ruter{display:none}
+    .hode,.ord>summary{grid-template-columns:minmax(0,1fr) 40px 40px 40px 14px;gap:6px}
+    .hode span:nth-child(2),.hode span:nth-child(6),.ord .v,.ord .ov{display:none}
+    .p{min-width:30px}.hode{font-size:9.5px;letter-spacing:0;padding-left:4px;padding-right:4px}
+    .treff li{grid-template-columns:20px minmax(0,1fr)}.treff .tt{grid-column:2}
+    .akt>summary{grid-template-columns:22px minmax(0,1fr) auto}.akt .kpi:nth-of-type(n+2){display:none}
+    .sidek>summary{grid-template-columns:22px minmax(0,1fr) 36px}.sidek>summary .tag{display:none}.lys{height:200px}.lys .tall{font-size:22px}.lysnavn b{font-size:12.5px}.lysnavn small{display:none}
+    details.boks>summary{padding:16px 14px;gap:12px}.inni{padding:2px 14px 16px}
+    .tiltak>summary{grid-template-columns:22px 26px minmax(0,1fr)}.tiltak .tag,.felt .tag{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<aside class="side" aria-label="Meny">
+  <a class="logo" href="#oversikt"><img src="f/logo-hvit.png" alt="NetKem"></a>
+  <p class="hva">Søk og synlighet · oktober 2026</p>
+  <ul class="nav" id="nav"></ul>
+  <p class="kilde">Google Norge 7. oktober 2026. Autoritet og lenker fra Semrush.</p>
+</aside>
+
+<div class="sti" aria-live="polite"><span>Du er her</span><span class="skille">›</span><b id="sti1">Oversikt</b><span class="skille" id="stis" hidden>›</span><span id="sti2"></span><i class="fram" id="fram"></i></div>
+
+<main>
+
+<section class="modul" id="oversikt" data-navn="Oversikt">
+  <p class="eti">Oversikt</p>
+  <h1>NetKem ligger på første side på <span data-n="nk.side"></span> av <span data-n="ant"></span> fagord.</h1>
+  <p class="ing">Jeg har søkt på Google etter ordene bransjen bruker om notimpregnering, kobber, begroing og notvask, og notert hvem som ligger hvor. Ingen leverandør ligger på flere av dem enn NetKem.</p>
+
+  <div class="stilling">
+    <h3>Fagord på første side hos Google, av <span data-n="ant"></span></h3>
+    <div class="lys" id="lys" role="img" aria-label="Antall fagord på første side per aktør"></div>
+    <div class="lysnavn" id="lysnavn"></div>
+    <div class="tegn"><span class="t">Tykk del: blant de tre øverste</span><span class="v">Tynn strek: på første side</span></div>
+  </div>
+
+  <div class="funn">
+    <a href="#sider" data-apne="side-/kobber">
+      <span class="stor"><span data-n="kobber"></span><small> av <span data-n="nk.side"></span></small></span>
+      <h3>Nesten alt står på én side</h3>
+      <p>Plasseringene kommer fra siden /kobber. Den mangler hovedoverskrift, og i skissen til ny nettside har den fått ny adresse.</p>
+      <span class="mer">Se sidene</span>
+    </a>
+    <a href="#felt">
+      <span class="stor">0<small> av 5</small></span>
+      <h3>Begroing er et åpent felt</h3>
+      <p>NetKem er ikke på første side på noen av ordene om begroing og antifouling. Det samme gjelder vaskemiddel og desinfeksjon.</p>
+      <span class="mer">Se mulighetene</span>
+    </a>
+    <a href="#aktorer" data-apne="akt-tr">
+      <span class="stor"><span data-n="tr.side"></span><small> av <span data-n="ant"></span></small></span>
+      <h3>Tralopyril har egen norsk side</h3>
+      <p>Produsenten Janssen PMP driver tralopyril.no. Den ligger på første side på åtte fagord, og øverst på «antifouling oppdrett».</p>
+      <span class="mer">Se aktørene</span>
+    </a>
+  </div>
+</section>
+
+<section class="modul" id="fagord" data-navn="Fagordene">
+  <p class="eti">Fagordene <i data-n="ant"></i></p>
+  <h2>Hvem ligger hvor</h2>
+  <p class="ing">Fem temaer. Åpne et tema for å se ordene, og et ord for å se hele første side hos Google.</p>
+  <div id="temaer"></div>
+  <p class="note">Tallet er plassen på Google. Strek betyr at leverandøren ikke er på første side. Søk per måned er Semrush sitt anslag; under 10 betyr at ordet søkes for sjelden til å måles.</p>
+</section>
+
+<section class="modul" id="aktorer" data-navn="Aktørene">
+  <p class="eti">Aktørene <i>4</i></p>
+  <h2>De fire som konkurrerer om ordene</h2>
+  <p class="ing">Tre leverandører og én produsent av virkestoff.</p>
+  <div id="akt"></div>
+</section>
+
+<section class="modul" id="sider" data-navn="Sidene">
+  <p class="eti">Sidene <i>15</i></p>
+  <h2>Alle sidene på netkem.no, én for én</h2>
+  <p class="ing">Jeg har gått gjennom hver side: tittel, beskrivelse, overskrift, tekst og lenker. Åpne en side for å se hva som mangler, og hvorfor den ligger der den gjør.</p>
+  <div class="helse" id="helse"></div>
+  <details class="boks felt"><summary><i class="pil"></i><span class="tit">Hele nettstedet<small>Det som gjelder alle sidene</small></span><span class="tag">Les mer</span></summary>
+    <div class="inni">
+      <ul>
+        <li><b>Ord som ikke står noe sted på netkem.no:</b> antifouling, kobberfri, biocidfri, notvaskemiddel og notvaskeri. Google kan ikke vise NetKem på ord nettstedet ikke bruker, med mindre ingen andre gjør det heller.</li>
+        <li><b>Sidene lenker ikke til hverandre i teksten.</b> Alle lenker ligger i menyen. Fagsidene peker ikke til produktene, og produktene peker ikke til fagsidene.</li>
+        <li><b>Tre lenker går til sider som ikke finnes:</b> to på produktoversikten (Netwax E4 Greenline og Netwax NI 4) og én på siden for E5 Greenline.</li>
+        <li><b>Én side har feil tittel:</b> Netwax E8 Greenline heter «Netwax a7 microfino» hos Google.</li>
+        <li><b>Det tekniske er i orden.</b> Sidene laster på under et halvt sekund, går over https og har riktig adresse-merking. Spørsmål og svar er merket slik Google ønsker.</li>
+        <li><b>Nettstedet finnes bare på norsk.</b></li>
+      </ul>
+    </div>
+  </details>
+  <div id="sidene"></div>
+</section>
+
+<section class="modul" id="konkurrentsider" data-navn="Konkurrentsidene">
+  <p class="eti">Konkurrentsidene</p>
+  <h2>Sidene NetKem må forbi, og hvor lett det er</h2>
+  <p class="ing">Jeg har gått gjennom sidene til Brynsløkken, Steen-Hansen, VESO og Janssen som ligger på fagordene. De letteste står øverst.</p>
+  <div class="helse" id="kompsum"></div>
+  <div id="kompene"></div>
+  <p class="note">Lett betyr at siden er kort eller mangler det grunnleggende, og kan slås med én god side. Middels betyr at den har riktig tittel og nok tekst til at NetKem må skrive grundigere. Krevende betyr at nettstedet bak er for sterkt, eller at siden er for grundig, til at førsteplassen er realistisk.</p>
+</section>
+
+<section class="modul" id="felt" data-navn="Muligheter">
+  <p class="eti">Muligheter</p>
+  <h2>Søkeord NetKem kan ta</h2>
+  <p class="ing">Sortert etter hvor mye som skal til. Øverst det som er nærmest.</p>
+  <div id="feltene"></div>
+</section>
+
+<section class="modul" id="annonser" data-navn="Annonser">
+  <p class="eti">Annonser</p>
+  <h2>Nesten ingen annonserer på fagordene</h2>
+  <p class="ing">Jeg søkte på elleve fagord og firmanavn 7. oktober. Ingen leverandør hadde annonse i søket. Under står hva de andre har kjørt, hva det trolig kostet, og hva det vil koste NetKem å annonsere per produkt.</p>
+  <div id="annonsene"></div>
+  <p class="note">Hvem som har annonsert er hentet fra Googles og Metas åpne annonsearkiv. Kostnadene er mine anslag, bortsett fra der arkivet selv oppgir beløp.</p>
+</section>
+
+<section class="modul" id="lenker" data-navn="Lenker og AI">
+  <p class="eti">Lenker og AI</p>
+  <h2>Styrken bak nettstedene</h2>
+  <p class="ing">Autoritet er Semrush sitt mål på hvor sterkt et nettsted står, ut fra hvem som lenker til det.</p>
+  <div class="rull"><table class="tab">
+    <thead><tr><th></th><th>NetKem</th><th>Steen-Hansen</th><th>Brynsløkken</th><th>tralopyril.no</th></tr></thead>
+    <tbody>
+      <tr><td>Autoritet, av 100</td><td class="vi">12</td><td>20</td><td>12</td><td>2</td></tr>
+      <tr><td>Nettsteder som lenker hit</td><td class="vi">210</td><td>483</td><td>289</td><td>277</td></tr>
+      <tr><td>Av disse med autoritet over 20</td><td class="vi">26</td><td>59</td><td>15</td><td>–</td></tr>
+      <tr><td>Sider på nettstedet</td><td class="vi">15</td><td>ca. 100</td><td>56</td><td>1</td></tr>
+      <tr><td>Språk</td><td class="vi">norsk</td><td>no, en, es</td><td>no, en, es</td><td>norsk</td></tr>
+      <tr><td>Søk på firmanavnet per måned</td><td class="vi">30</td><td>210</td><td>40</td><td>–</td></tr>
+      <tr><td>Omtaler i AI-svar</td><td class="vi">0</td><td>2</td><td>0</td><td>0</td></tr>
+    </tbody>
+  </table></div>
+  <details class="boks felt" style="margin-top:12px"><summary><i class="pil"></i><span class="tit">Hva tallene sier<small>Lenker forklarer lite av plasseringene i denne bransjen</small></span><span class="tag">Les mer</span></summary>
+    <div class="inni">
+      <p>Steen-Hansen har det sterkeste nettstedet, men ligger sjeldnere blant de tre øverste på fagordene enn både NetKem og Brynsløkken. tralopyril.no har autoritet 2 og ligger likevel øverst på to ord.</p>
+      <p>Jeg oppfatter at det som avgjør her er om det finnes en side som handler om akkurat det ordet. Konkurransen om hvert ord er liten, så en grundig side holder.</p>
+      <p>Hos alle tre leverandørene er fire av fem lenker fra svake eller useriøse nettsteder. Steen-Hansen har flest gode, blant annet fra chilensk fagpresse og seafood.media. NetKem har 18 norske nettsteder som lenker til seg.</p>
+    </div>
+  </details>
+</section>
+
+<section class="modul" id="tiltak" data-navn="Tiltak">
+  <p class="eti">Tiltak <i>7</i></p>
+  <h2>Det jeg synes vi skal gjøre</h2>
+  <p class="ing">I prioritert rekkefølge. De to første beskytter det NetKem allerede har.</p>
+  <div id="tiltakene"></div>
+</section>
+
+<section class="modul" id="grunnlag" data-navn="Grunnlag">
+  <p class="eti">Grunnlag</p>
+  <h2>Slik er tallene hentet</h2>
+  <details class="boks felt"><summary><i class="pil"></i><span class="tit">Metode og forbehold<small>Google Norge og Semrush, 6. og 7. oktober 2026</small></span><span class="tag">Les mer</span></summary>
+    <div class="inni">
+      <ul>
+        <li>Plasseringene er lest av Google Norge 7. oktober 2026, på norsk og uten personlig tilpasning. Første side er de åtte til ti vanlige treffene. Annonser er ikke med.</li>
+        <li>Plasseringer flytter seg litt fra dag til dag. Semrush følger tolv av ordene daglig.</li>
+        <li>Ordene er valgt ut fra det bransjen selv skriver: leverandørenes sider, Miljødirektoratet, Havforskningsinstituttet og fagpressen. To engelske ord er sjekket i tillegg og står under Muligheter.</li>
+        <li>Søk per måned, autoritet, lenker og AI-omtaler er Semrush sine anslag per 6. oktober 2026.</li>
+        <li>Brynsløkken er også synlig gjennom VESO sin produktside for deres impregnering. Den er ikke regnet med i tallene deres, men står i trefflistene.</li>
+      </ul>
+    </div>
+  </details>
+  <p class="bunn">Laget for NetKem AS av Tidemann Esbjug, Esbjug Consult.</p>
+</section>
+
+
+
+</main>
+
+<script>
+// Alt på siden regnes ut fra trefflistene under: «domene/sti|tittel», i rekkefølgen Google viste dem.
+const A = { nk: ["netkem.no", "NetKem"], sh: ["steen-hansen.com", "Steen-Hansen"], br: ["brynslokken.no", "Brynsløkken"], tr: ["tralopyril.no", "tralopyril.no"] };
+const TEMA = [
+  { id: "kobber", navn: "Kobber", ord: [
+    { k: "kobberimpregnering", v: 30, r: ["netkem.no/kobber|Biocider i notimpregnering", "hi.no|Kobber fra fiskeoppdrett har trolig negativ miljøeffekt", "sintef.no|Tiltak for å begrense kobberbruk i havbruk", "alvdalskurlag.no|CU-impregnert", "nibio.no|Konvensjonelle trebeskyttelsesmidler", "fhf.no|7 tips for å begrense kobberbruk i notimpregnering", "brynslokken.no/no/kobberbasert-impregnering|Kobberbasert impregnering", "retura.no|Kobberimpregnert nøter"] },
+    { k: "kobberoksid", v: 40, r: ["we.no|Kobberoksid sort 500 gram", "snl.no|Kobber(I)oksid", "brynslokken.no/no/kobberbasert-impregnering|Kobberbasert impregnering", "fybikon.no|Kobberoksid, 100 g", "netkem.no/faq-kobber|Spørsmål og svar om kobber og biocider", "vkm.no|Nordox 75 WG – kobber(I)oksid", "bergverkshistorie.no|Kobberoksid", "nordox.no|Helse, miljø og sikkerhet", "steen-hansen.com/no/copper-based|Kobberbasert | AquaNet"] },
+    { k: "kobberimpregnert not", r: ["retura.no|Kobberimpregnert nøter", "netkem.no/kobber|Biocider i notimpregnering", "returairis.no|Nøter, kobberimpregnert", "hi.no|Impregnering av not (bilde)", "fhf.no|7 tips for å begrense kobberbruk i notimpregnering", "bellona.no|Kobberimpregnering av nøter", "kyst.no|Holder groen borte uten impregnering", "epd-norge.no|Kobberimpregnert trelast"] },
+    { k: "kobber i oppdrett", r: ["hi.no|Kobber fra fiskeoppdrett har trolig negativ miljøeffekt", "nordnorskdebatt.no|Fantasi og virkelighet om kobberutslipp fra fiskeoppdrett", "miljodirektoratet.no|Grundige vurderinger av notimpregnering", "intrafish.no|Kobber i oppdrett bekymrer forskerne", "nrk.no|Kobberutslipp fra oppdrettsanlegg bekymrer forskere", "hi.no|Kunnskapsstøtte om miljøeffekter av kobber", "ilaks.no|Bekymret for økningen i bruk av nye stoffer", "facebook.com|Miljøvernforbundet om kobberimpregnering", "stortinget.no|Skriftlig spørsmål"] },
+  ] },
+  { id: "notimp", navn: "Notimpregnering", ord: [
+    { k: "notimpregnering", r: ["miljodirektoratet.no|Biocider som brukes til notimpregnering i oppdrett", "brynslokken.no/no/produkter|Våre produkter", "netkem.no/kobber|Biocider i notimpregnering", "veso.no|Notimpregnering fra Brynsløkken AS", "ilaks.no|Dette mener Miljødirektoratet om notimpregnering", "steen-hansen.com/no/post|Først med miljømerking for notimpregnering", "tralopyril.no|Tralopyril", "dagogtid.no|Grundige vurderinger av notimpregnering", "hi.no|Kunnskapsbestilling – nye impregneringsmidler"] },
+    { k: "impregnering av not", r: ["netkem.no/kobber|Biocider i notimpregnering", "sjomatnorge.no|Veileder for håndtering av impregnerte nøter", "brynslokken.no/no/|Brynsløkken AS – Respect your nets", "steen-hansen.com/no/copper-free-based|AquaNet Protect – kobberfri", "fiskeridir.no|Advarer mot spyling av impregnerte nøter", "miljodirektoratet.no|Biocider som brukes til notimpregnering i oppdrett", "ilaks.no|HI advarer mot spyling av tralopyril-impregnerte nøter", "notboter.no|Oppdrett – impregnering (Øksningan Notbøteri)", "fhf.no|7 tips for å begrense kobberbruk i notimpregnering"] },
+    { k: "notimpregnering leverandør", r: ["veso.no|Notimpregnering fra Brynsløkken AS", "netkem.no/|Netkem AS: Hjem", "brynslokken.no/no/|Brynsløkken AS – Respect your nets", "steen-hansen.com/no/post|Først med miljømerking for notimpregnering", "netkem.no/kobber|Biocider i notimpregnering", "tralopyril.no|Tralopyril", "brynslokken.no/no/samfunnsansvar|Samfunnsansvar", "brynslokken.no/no/produkter|Våre produkter", "intrafish.no|Nytt selskap innen notimpregnering"] },
+    { k: "biocider notimpregnering", r: ["miljodirektoratet.no|Biocider som brukes til notimpregnering i oppdrett", "netkem.no/kobber|Biocider i notimpregnering", "brynslokken.no/no/produkter|Våre produkter", "biocide.no|Impregnering og biocider i havbruk", "miljodirektoratet.no|Biocider – produkter og regelverk", "bsky.app|Innlegg på Bluesky", "brynslokken.no/no/aktuelt|Impregnering i praksis", "tralopyril.no|Tralopyril", "sjomatnorge.no|Veileder for håndtering av impregnerte nøter"] },
+    { k: "miljøvennlig notimpregnering", r: ["steen-hansen.com/no/post|Først med miljømerking for notimpregnering", "netkem.no/kobber|Biocider i notimpregnering", "miljodirektoratet.no|Grundige vurderinger av notimpregnering", "ilaks.no|Dette mener Miljødirektoratet om notimpregnering", "tralopyril.no|Tralopyril", "miljodirektoratet.no|Biocider som brukes til notimpregnering i oppdrett", "veso.no|Notimpregnering fra Brynsløkken AS", "steen-hansen.com/no/post|Brukt riktig vil både kobber og tralopyril være gode løsninger", "brynslokken.no/no/samfunnsansvar|Samfunnsansvar"] },
+    { k: "impregnering oppdrettsnot", r: ["brynslokken.no/no/produkter|Våre produkter", "sjomatnorge.no|Veileder for håndtering av impregnerte nøter", "miljodirektoratet.no|Oppdrettsnøter – kommentarer til forskriften", "lovdata.no|Forskrift om forurensning fra vask og impregnering av oppdrettsnøter", "bellona.no|Kobberimpregnering av nøter", "retura.no|Kobberimpregnert nøter", "jobbpartner.no|Impregnering spray", "hi.no|HI tilrår oppdrettarane å finne giftfrie impregneringsmiddel", "facebook.com|Nofir om kobber fra gamle nøter"] },
+  ] },
+  { id: "kobberfri", navn: "Kobberfritt og alternativer", ord: [
+    { k: "kobberfri notimpregnering", r: ["veso.no|Notimpregnering fra Brynsløkken AS", "brynslokken.no/no/produkter|Våre produkter", "netkem.no/kobber|Biocider i notimpregnering", "kyst.no|Jakten på en kobberfri notimpregnering (Steen-Hansen)", "steen-hansen.com/no/copper-free-based|AquaNet Protect – kobberfri", "tralopyril.no|Tralopyril", "miljodirektoratet.no|Biocider som brukes til notimpregnering i oppdrett", "steen-hansen.com/no/post|Brukt riktig vil både kobber og tralopyril være gode løsninger"] },
+    { k: "kobberfri impregnering", r: ["brynslokken.no/no/kobberfri-impregnering|Kobberfri impregnering", "steen-hansen.com/no/copper-free-based|AquaNet Protect – kobberfri", "netkem.no/kobber|Biocider i notimpregnering", "veso.no|Notimpregnering fra Brynsløkken AS", "brynslokken.no/no/produkter|Våre produkter", "nibio.no|Konvensjonelle trebeskyttelsesmidler", "ilaks.no|Blom Fiskeoppdrett satser på kobberfrie nøter", "intrafish.no|Mørenot og Lingalaks tester kobberfri impregnering", "kyst.no|Jakten på en kobberfri notimpregnering (Steen-Hansen)"] },
+    { k: "biocidfri notimpregnering", r: ["brynslokken.no/no/produkter|Våre produkter", "veso.no|Notimpregnering fra Brynsløkken AS", "miljodirektoratet.no|Biocider som brukes til notimpregnering i oppdrett", "tralopyril.no|Tralopyril", "steen-hansen.com/no/post|Brukt riktig vil både kobber og tralopyril være gode løsninger", "netkem.no/kobber|Biocider i notimpregnering", "hardanger-folkeblad.no|Biocidfri strategi i Hardangerfjorden", "miljodirektoratet.no|Grundige vurderinger av notimpregnering", "sjomatnorge.no|Veileder for håndtering av impregnerte nøter"] },
+    { k: "tralopyril", r: ["tralopyril.no|Tralopyril", "miljodirektoratet.no|Miljøskadelige stoffer fra oppdrett og notvaskerier", "ilaks.no|HI advarer mot spyling av tralopyril-impregnerte nøter", "hi.no|HI tilrår oppdrettarane å finne giftfrie impregneringsmiddel", "stortinget.no|Skriftlig spørsmål fra Rasmus Hansson (MDG)", "miljodirektoratet.no|Biocider som brukes til notimpregnering i oppdrett", "europalov.no|Bruk av tralopyril i biocidholdige produkter", "chiron.no|Tralopyril – a potential new antifouling biocide"] },
+    { k: "econea", v: 30, r: ["brynslokken.no/no/kobberfri-impregnering|Kobberfri impregnering", "hi.no|Åtvarar om nytt impregneringsstoff", "janssenpmp.com|ECONEA: the sustainable antifouling solution", "steen-hansen.com/no/copper-free-based|AquaNet Protect – kobberfri", "brynslokken.no/no/biocider|Biocider", "ulprospector.com|ECONEA by Janssen PMP", "knowde.com|ECONEA – Janssen", "sciencedirect.com|Forskningsartikkel om antifouling"] },
+  ] },
+  { id: "begroing", navn: "Begroing og antifouling", ord: [
+    { k: "antifouling oppdrett", r: ["tralopyril.no|Tralopyril", "samthans.com|Anti-fouling-løsninger", "facebook.com|Video fra en leverandør", "sintef.no|Efficacy testing of novel antifouling coatings", "emsa.europa.eu|Anti-fouling – marine environment", "linkedin.com|Innlegg om antifouling og impregnering", "badinotti.com|Badinotti Services Antifouling", "dagogtid.no|Eit giftig miljøtiltak"] },
+    { k: "begroing not", r: ["fhf.no|Fjerning av begroing på nøter (prosjekt 901783)", "sintef.no|Testing av alternative antigroemidler for nøter", "sdir.no|Begroing på skip", "niva.no|Begroingsalger", "sjomatnorge.no|Høring – ny forskrift om håndtering av begroing", "facebook.com|Abyss: rene nøter, bedre flyt", "sdir.no|Ny forskrift skal hindre fremmede arter", "norskindustri.no|Ny forskrift om håndtering av begroing på skrog"] },
+    { k: "antifouling not", r: ["biltema.no|Antifouling paint – boat", "international-yachtpaint.com|Which type of antifouling should I use on my boat?", "imo.org|Convention on harmful anti-fouling systems", "rya.org.uk|Antifouling", "yachtingmonthly.com|How to antifoul your boat", "oria-marine.com|Everything you need to know about antifouling", "emsa.europa.eu|Anti-fouling – marine environment", "nordox.no|Antifouling"] },
+    { k: "groehindrende middel not", r: ["kyst.no|Antigroemiddel – sammensetning og virkemåte (1976)", "mattilsynet.no|Godkjente hobbypreparater", "batmagasinet.no|Bunnstoff: sparer deg for tid og penger", "kyst.no|Testing av begroingshindrende stoffer (1977)", "gjoco.no|Male ute", "woodtox.no|Treimpregnering", "jemogfix.no|Ugressmidler", "skadedyrbutikken.no|Middel mot muggsopp"] },
+    { k: "notcoating", r: ["not-as.no|Norsk Overflate Teknikk", "not-as.no|Powder coating", "not-as.no|Surface treatment", "facebook.com|Norsk Overflate Teknikk", "instagram.com|Norsk Overflate Teknikk", "not-as.no|Contact us", "brreg.no|Norsk Coating AS", "debio.no|Notorius Standard Coating (datablad)", "baforum.no|Norsk Coating AS"] },
+  ] },
+  { id: "vask", navn: "Vask og desinfeksjon", ord: [
+    { k: "grotanol", v: 30, r: ["netkem.no/produkter/grotanol-3025|Grotanol 3025", "eurol.com|Grotanol SR-2", "miljoindex.no|Grotanol 3025", "ulprospector.com|Grotanol SR-2", "galindberg.se|Grotanol FF 1 N", "fuchs.com|Grotanol FF 1 N", "vink-chemicals.com|EU-godkjenning for grotanol", "serva.de|Grotanol FF 1 N"] },
+    { k: "notvaskemaskin", r: ["netkem.no/produkter/gigant-universal-notvaskemaskin-|Gigant universal notvaskemaskin", "power.no|Toppmatet vaskemaskin", "hyttetorget.no|Vaskemaskin uten vanntilkobling", "skousen.no|Toppmatede vaskemaskiner", "prisjakt.no|Vaskemaskin", "banett.no|Politiet eskorterte gigantisk vaskemaskin", "hyttetorget.no|Vaskemaskin Brunner", "facebook.com|Vaskemaskin med sentrifuge"] },
+    { k: "vask og impregnering av not", r: ["sjomatnorge.no|Veileder for håndtering av impregnerte nøter", "vonin.com|Service", "akvagroup.no|Kunsten å vaske en notpose uten å stresse fisken", "netkem.no/kobber|Biocider i notimpregnering", "notboter.no|Oppdrett – impregnering (Øksningan Notbøteri)", "aquanor.no|Kontinuerlig notvask med selvstyrt vasker", "fiskeridir.no|Advarer mot spyling av impregnerte nøter", "lovdata.no|Forskrift om forurensning fra vask og impregnering", "bellona.no|Kobberimpregnering av nøter"] },
+    { k: "notvask", r: ["abyss.no|Notvask for havbruk", "akvagroup.no|Notvasksystemer", "ocein.no|StealthCleaner II – notvasker", "sintef.no|NOTVASK – integrasjon av teknologi og tjenester", "meox.no|Notvask", "akvagroup.no|Lavest mulig trykk og høyest mulig vannmengde", "watbots.com|Watbots AS", "aquanor.no|Kontinuerlig notvask med selvstyrt vasker", "facebook.com|Abyss: notvask"] },
+    { k: "notvaskeri", r: ["ilaks.no|Her monteres verdens største notvaskeri", "akvagroup.no|Notvasksystemer", "scaleaq.no|Notservice", "miljodirektoratet.no|Miljøskadelige stoffer fra oppdrett og notvaskerier", "returashmil.no|Avfall fra oppdrettsnæring", "nofioppdrettservice.no|Hva tilbyr vi?", "nationen.no|Miljølovbrot ved notvaskeri", "proff.no|«Notvask» i bedrifter – 70 treff"] },
+    { k: "desinfeksjon av not", r: ["lovdata.no|Forskrift om forurensning fra vask og impregnering av oppdrettsnøter", "miljodirektoratet.no|Oppdrettsnøter – kommentarer til forskriften", "cermaq.no|Prosedyre for vask av not og utstyr", "mattilsynet.no|Vedlikehold, renhold og desinfeksjon", "ous-hf.no|Kjemisk desinfeksjon av utstyr", "sjomatnorge.no|Veileder for håndtering av impregnerte nøter", "lovdata.no|Forskrift om desinfeksjon av fiskeoppdrettsanlegg", "helse-midt.no|Desinfeksjon av utstyr og overflater", "vetinst.no|Desinfeksjon"] },
+    { k: "notvaskemiddel", r: ["felleskjopet.no|Vaskemiddel Cid NonP 25 L", "reddit.com|Hvordan vasker du klær uten vaskemiddel?", "sunkost.no|Sonett vaskemiddel", "nor-solution.no|Vaskemiddel", "bondekompaniet.no|DeLaval vaskemiddel", "omo.no|OMO", "kvinneguiden.no|Forum om vask", "rusta.com|Vaskemidler"] },
+  ] },
+];
+
+// Hvorfor hvert ord ligger som det gjør, ut fra gjennomgangen av sidene.
+const HV = {
+  "kobberimpregnering": "NetKem ligger øverst uten at ordet står på siden. /kobber handler om kobber i notimpregnering fra første til siste linje, og ingen annen leverandør har en slik side. Brynsløkken skriver «kobberbasert impregnering».",
+  "kobberoksid": "Søket er generelt, så nettbutikker og leksikon ligger øverst. Brynsløkken ligger foran NetKem fordi beskrivelsen av siden deres begynner med ordet. NetKems side nevner det åtte ganger, men har ingen tittel.",
+  "kobberimpregnert not": "De som søker dette, skal oftest kvitte seg med nøter, så avfallsselskapene ligger øverst. /kobber er nummer to fordi den forklarer at kobberet i kasserte nøter gjenvinnes.",
+  "kobber i oppdrett": "Her viser Google nyheter og forskning: Havforskningsinstituttet, NRK og Intrafish. Ingen leverandør er med. NetKems spørsmål og svar om kobber dekker temaet, men siden mangler tittel.",
+  "notimpregnering": "Miljødirektoratet ligger øverst som myndighet. /kobber er den eneste leverandørsiden med ordet i tittelen. Brynsløkken ligger foran med en produktoversikt som viser hele utvalget, mens NetKems side bare handler om biocider.",
+  "impregnering av not": "/kobber ligger øverst fordi tittelen inneholder «notimpregnering» og teksten bruker ordet sju ganger. De andre leverandørene skriver «notbeskyttelse» og «antigroe».",
+  "notimpregnering leverandør": "Forsiden har hovedoverskriften «leverandør av coating og notimpregnering til oppdrettsnæringen», nesten ordrett det som søkes. VESO ligger over med en side som heter «Notimpregnering fra Brynsløkken AS».",
+  "biocider notimpregnering": "Tittelen på /kobber er «Biocider i notimpregnering», ordrett det samme som søket. Bare Miljødirektoratet, med samme ord i sin tittel, ligger foran.",
+  "miljøvennlig notimpregnering": "Steen-Hansen ligger øverst med en nyhet om miljømerking. /kobber er nummer to selv om ordet «miljøvennlig» ikke står der. Siden forklarer gjenvinning og godkjenning, og Google regner det som et svar.",
+  "impregnering oppdrettsnot": "Brynsløkken ligger øverst med produktoversikten sin. NetKems produktsider burde svart på dette, men de er korte, 60 til 280 ord, og mangler hovedoverskrift og beskrivelse.",
+  "kobberfri notimpregnering": "Ordet «kobberfri» står ikke noe sted på netkem.no. /kobber er likevel nummer tre fordi den er sterk på «notimpregnering». VESO og Brynsløkken ligger foran med sider som nevner kobberfritt direkte.",
+  "kobberfri impregnering": "Brynsløkken og Steen-Hansen har hver sin side med «Kobberfri» i tittelen. NetKem er nummer tre uten å bruke ordet. En egen side om biocidfri Netpolish kan ta denne.",
+  "biocidfri notimpregnering": "Ordet «biocidfri» står ikke på netkem.no, heller ikke på siden for Netpolish. Brynsløkken skriver «biocidfri coating» i beskrivelsen av produktoversikten og ligger øverst.",
+  "tralopyril": "tralopyril.no har ordet som adresse og bruker det 111 ganger på én side. netkem.no nevner det to ganger, i spørsmål og svar om kobber.",
+  "econea": "Brynsløkkens side om kobberfri impregnering bruker varemerket åtte ganger. netkem.no nevner det to ganger.",
+  "antifouling oppdrett": "Ordet «antifouling» står ikke på netkem.no. tralopyril.no bruker det 15 ganger og «oppdrett» 36 ganger.",
+  "begroing not": "Forskning og forvaltning ligger her. netkem.no bruker «begroing» 17 ganger, men spredt på seks sider. Ingen av dem handler om begroing.",
+  "antifouling not": "Google tolker dette som bunnstoff til båt. Ingen i bransjen er med, og ordet står ikke på netkem.no.",
+  "groehindrende middel not": "Google finner ingen gode svar og viser artikler fra 1970-tallet og hagemidler. Ordet brukes lite på nettet.",
+  "notcoating": "Google tror søket gjelder firmaet NOT, Norsk Overflate Teknikk. Ordet er for tvetydig til å satse på.",
+  "grotanol": "Produktnavnet står i tittel, adresse og overskrift på produktsiden.",
+  "notvaskemaskin": "Produktsiden er nesten alene om ordet. Den er på 60 ord, så plasseringen skyldes at ingen andre skriver om det.",
+  "vask og impregnering av not": "/kobber er nummer fire på grunn av «impregnering». Vask er ikke nevnt der. Produktsiden for Netkem notvask er på 87 ord.",
+  "notvask": "«Notvask» betyr i dag spyling i sjø. Abyss og AKVA group eier ordet med egne tjenestesider. NetKems notvask er et vaskemiddel til bruk på land, og siden er på 87 ord.",
+  "notvaskeri": "Nyheter og utstyrsleverandører ligger her. NetKem selger til notvaskeriene, men ordet står ikke på netkem.no.",
+  "desinfeksjon av not": "Lovdata og Miljødirektoratet ligger øverst. Grotanol-siden bruker «desinfeksjon» fem ganger, men handler om produktet og ikke om hvordan nøter desinfiseres.",
+  "notvaskemiddel": "Ordet står ikke på netkem.no. Google finner ingen som bruker det, og viser vanlig vaskemiddel.",
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const $ = (q, el = document) => el.querySelector(q);
+const dom = (r) => r.split("|")[0].split("/")[0];
+const pos = (o, a) => { const i = o.r.findIndex((r) => dom(r) === A[a][0]); return i < 0 ? 0 : i + 1; };
+const ORD = TEMA.flatMap((t) => t.ord);
+const tell = (a, f) => ORD.filter((o) => f(pos(o, a))).length;
+const S = Object.fromEntries(Object.keys(A).map((a) => [a, { side: tell(a, (p) => p > 0), topp: tell(a, (p) => p > 0 && p <= 3), forst: tell(a, (p) => p === 1) }]));
+const kl = (p) => (p === 0 ? "" : p <= 3 ? "t" : "s");
+const pille = (p, vi) => `<span class="p ${kl(p)}${vi ? " vi" : ""}">${p || "–"}</span>`;
+
+// NetKems egne sider: hvilke ord hver side ligger på første side for.
+const SIDER = {};
+for (const o of ORD) { const i = o.r.findIndex((r) => dom(r) === "netkem.no"); if (i < 0) continue; const sti = "/" + o.r[i].split("|")[0].split("/").slice(1).join("/"); (SIDER[sti] ??= []).push([o.k, i + 1]); }
+const tallene = { ant: ORD.length, "nk.side": S.nk.side, "nk.topp": S.nk.topp, "tr.side": S.tr.side, kobber: (SIDER["/kobber"] ?? []).length };
+document.querySelectorAll("[data-n]").forEach((el) => (el.textContent = tallene[el.dataset.n]));
+
+// Oversikten
+const ROLLE = { nk: "Kobber og coating", sh: "Markedsleder", br: "Leverandør", tr: "Janssen PMP" };
+const rekke = Object.keys(A).sort((a, b) => S[b].side - S[a].side);
+const tak = Math.ceil((S[rekke[0]].side + 2) / 5) * 5;
+$("#lys").innerHTML = rekke.map((a, i) =>
+  `<div class="l${a === "nk" ? " vi" : ""}"><i class="veke" style="height:${(S[a].side / tak) * 100}%;animation-delay:${i * 110}ms"></i>` +
+  `<span class="tall tnum" style="bottom:${(S[a].side / tak) * 100}%">${S[a].side}</span>` +
+  `<i class="kropp" style="height:${(S[a].topp / tak) * 100}%;animation-delay:${i * 110 + 150}ms">${S[a].topp > 1 ? `<span class="tt tnum">${S[a].topp}</span>` : ""}</i></div>`).join("");
+$("#lysnavn").innerHTML = rekke.map((a) => `<div class="${a === "nk" ? "vi" : ""}"><b>${A[a][1]}</b><small>${ROLLE[a]}</small></div>`).join("");
+
+// Fagordene
+$("#temaer").innerHTML = TEMA.map((t) => {
+  const vi = t.ord.filter((o) => pos(o, "nk")).length;
+  return `<details class="boks tema" id="tema-${t.id}" data-navn="${esc(t.navn)}"><summary><i class="pil"></i><span class="tit">${esc(t.navn)}<small>${t.ord.length} ord</small></span>` +
+    `<span class="ruter" aria-hidden="true">${t.ord.map((o) => `<i class="${kl(pos(o, "nk"))}"></i>`).join("")}</span>` +
+    `<span class="stand">NetKem <b>${vi}</b> av ${t.ord.length}</span></summary><div class="inni">` +
+    `<div class="hode"><span>Søkeord</span><span>Søk/mnd</span><span>NetKem</span><span>Steen-H.</span><span>Brynsl.</span><span>Øverst</span><span></span></div>` +
+    t.ord.map((o) => {
+      const d1 = dom(o.r[0]);
+      return `<details class="ord"><summary><span class="k">${esc(o.k)}</span><span class="v tnum">${o.v ?? "under 10"}</span>` +
+        pille(pos(o, "nk"), true) + pille(pos(o, "sh")) + pille(pos(o, "br")) +
+        `<span class="ov${d1 === "netkem.no" ? " vi" : ""}">${esc(d1)}</span><i class="liten"></i></summary>` +
+        `<p class="hvorfor"><b>Hvorfor</b>${esc(HV[o.k] ?? "")}</p><ol class="treff">${o.r.map((r) => { const [u, tt] = r.split("|"); const d = dom(r); const c = d === "netkem.no" ? "nk" : ["steen-hansen.com", "brynslokken.no", "tralopyril.no", "veso.no"].includes(d) ? "ko" : ""; return `<li class="${c}"><span class="d">${esc(d)}</span><span class="tt">${esc(tt)}</span></li>`; }).join("")}</ol></details>`;
+    }).join("") + `</div></details>`;
+}).join("");
+
+// Aktørene
+const ordliste = (a, f) => ORD.map((o) => [o.k, pos(o, a)]).filter(([, p]) => f(p)).sort((x, y) => x[1] - y[1]).map(([k, p]) => `<span>${esc(k)}<b>${p}</b></span>`).join("");
+const AKT = {
+  nk: { rolle: "Kobber, Greenline og biocidfri Netpolish", fakta: [["Autoritet", "12"], ["Lenkende nettsteder", "210"], ["Sider", "15"], ["Språk", "norsk"]],
+    tekst: "<p>Flest fagord på første side av alle fire. Styrken ligger i kobber og i de generelle ordene om notimpregnering.</p><p>Plasseringene hviler på to fagsider. Produktsidene bidrar bare på Grotanol og notvaskemaskinen.</p>" },
+  br: { rolle: "Leverandør, selger også gjennom VESO", fakta: [["Autoritet", "12"], ["Lenkende nettsteder", "289"], ["Sider", "56"], ["Språk", "no, en, es"]],
+    tekst: "<p>Nesten like mange fagord som NetKem, og øverst på flere. De har en egen side per tema: kobberbasert, kobberfri og biocider. Hver side ligger på første side for sitt ord.</p><p>Sterkest på kobberfritt, der de ligger øverst på tre av fem ord.</p>" },
+  sh: { rolle: "Markedsleder, AquaNet", fakta: [["Autoritet", "20"], ["Lenkende nettsteder", "483"], ["Sider", "ca. 100"], ["Språk", "no, en, es"]],
+    tekst: "<p>Sterkest nettsted og mest innhold, med 55 innlegg oppdatert i 2026. Likevel bare to fagord blant de tre øverste.</p><p>Synligheten deres ligger andre steder: 210 søk i måneden på firmanavnet, og de er alene blant leverandørene på engelske søk.</p>" },
+  tr: { rolle: "Informasjonsside fra produsenten Janssen PMP", fakta: [["Autoritet", "2"], ["Lenkende nettsteder", "277"], ["Sider", "1"], ["Språk", "norsk"]],
+    tekst: "<p>Én norsk side om tralopyril i oppdrett, med avsnitt om miljø, forskning, regulering og spørsmål og svar. Nederst står det at den er utviklet av Janssen PMP.</p><p>Den har nesten ingen autoritet, men ligger på første side på åtte fagord. Jeg synes det viser hvor lite som skal til i dette feltet når en side er grundig og smal.</p>" },
+};
+$("#akt").innerHTML = ["nk", "br", "sh", "tr"].map((a) =>
+  `<details class="boks akt${a === "nk" ? " vi" : ""}" id="akt-${a}" data-navn="${A[a][1]}"><summary><i class="pil"></i><span class="tit">${A[a][1]}<small>${AKT[a].rolle}</small></span>` +
+  `<span class="kpi"><b class="tnum">${S[a].side}</b><span>på første side</span></span><span class="kpi"><b class="tnum">${S[a].topp}</b><span>blant topp tre</span></span><span class="kpi"><b class="tnum">${S[a].forst}</b><span>øverst</span></span></summary>` +
+  `<div class="inni">${AKT[a].tekst}<dl class="fakta">${AKT[a].fakta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` +
+  `<h4>Ord på første side, med plass</h4><div class="merker${a === "nk" ? "" : " ko"}">${ordliste(a, (p) => p > 0)}</div></div></details>`).join("");
+
+// Sidene: sti, navn, ord i teksten, tittel, beskrivelse, hovedoverskrift, andre funn, hvorfor.
+const J = "", N = null;
+const PAGES = [
+  ["/kobber", "Biocider i notimpregnering", 397, "Biocider i notimpregnering", "Hvilke biocider benyttes i notimpregneringer?", N, ["Ny adresse i skissen: /kobber.html"],
+    "Tittelen er ordrett det bransjen søker på. «Notimpregnering» står sju ganger og «kobber» 17 ganger på under 400 ord, og siden lenkes fra menyen på alle sider. Den ligger også på ord den ikke nevner, som kobberfri, biocidfri og miljøvennlig, fordi få andre skriver om temaet. De plasseringene ryker først når noen lager en egen side. Bytter siden adresse uten videresending ved ny nettside, starter Google på nytt."],
+  ["/faq-kobber", "Spørsmål og svar om kobber og biocider", 1841, N, N, "Spørsmål og svar om kobber og biocider", [],
+    "Den grundigste siden på nettstedet. «Kobber» står 99 ganger, og spørsmålene er merket slik Google ønsker. Uten tittel og beskrivelse vet ikke Google hva siden skal hete i trefflisten. Derfor ligger den på ett fagord, mens den korte /kobber ligger på ti."],
+  ["/", "Forsiden", 25, "Hjem | Netkem AS", "NetKem AS er et firma som utvikler og leverer produkter til fiskeri- og oppdrettsnæringen …", "NetKem AS - leverandør av coating og notimpregnering til oppdrettsnæringen.", ["Tittelen sier bare «Hjem»"],
+    "Hovedoverskriften er god og gir andreplassen på «notimpregnering leverandør». Resten av siden er 25 ord, og tittelen «Hjem» sier ingenting om hva NetKem leverer."],
+  ["/produkter/grotanol-3025", "Grotanol 3025", 172, "Grotanol 3025 | Netkem AS", N, N, [],
+    "Ligger øverst på produktnavnet fordi navnet står i tittel, adresse og overskrift. Teksten bruker «desinfeksjon» fem ganger, men ikke «desinfeksjon av not»."],
+  ["/produkter/gigant-universal-notvaskemaskin-", "Gigant universal notvaskemaskin", 60, "Gigant universal notvaskemaskin | Netkem AS", N, N, [],
+    "Ligger øverst på «notvaskemaskin» fordi nesten ingen andre bruker ordet. Med 60 ord er plasseringen lett å ta for den som skriver mer."],
+  ["/produkter", "Produktoversikten", 44, "Produkter | Netkem AS", N, "Produkter", ["To lenker til sider som ikke finnes", "5 av 6 bilder mangler bildetekst"],
+    "Siden lister produktnavn uten å si hva produktene er til. Brynsløkkens tilsvarende side har 346 ord, nevner kobberfri og biocidfri, og ligger på første side for sju fagord. NetKems ligger ikke på noen."],
+  ["/produkter/netwax-ni-3", "Netwax NI 3", 169, "Netwax ni 3 | Netkem AS", N, N, [],
+    "Tittelen er bare produktnavnet. Den som ikke kjenner navnet fra før, finner ikke siden. «Impregneringsmiddel for notposer» står som underoverskrift, mens bransjen søker på «notimpregnering»."],
+  ["/produkter/netwax-ni-gold", "Netwax NI Gold", 162, "Netwax ni gold | Netkem AS", N, "Netwax NI Gold - Impregneringsmiddel for notposer", ["Ett bilde mangler bildetekst"],
+    "Eneste produktside med hovedoverskrift. Teksten nevner godkjenning etter BPR til 2033, men tittelen sier bare produktnavnet."],
+  ["/produkter/netwax-e5-greenline", "Netwax E5 Greenline", 266, "Netwax e5 greenline | Netkem AS", N, N, ["Én lenke til en side som ikke finnes", "3 av 4 bilder mangler bildetekst"],
+    "«Notimpregnering for grønne konsesjoner» står som underoverskrift. Det er en god formulering som burde stått i tittelen."],
+  ["/produkter/netwax-e8-greenline", "Netwax E8 Greenline", 99, "Netwax a7 microfino | Netkem AS", N, N, ["Feil tittel: «Netwax a7 microfino»"],
+    "Google viser navnet på et annet produkt enn det siden handler om. Siden er på 99 ord."],
+  ["/produkter/netpolish-np-super", "Netpolish NP Super", 280, "Netpolish np super | Netkem AS", N, N, ["Ordet «biocidfri» står ikke på siden"],
+    "Produktet er biocidfritt, men siden sier det ikke. Derfor er det /kobber, og ikke denne siden, som ligger på «biocidfri notimpregnering», på sjetteplass."],
+  ["/produkter/netkem-notvask", "Netkem notvask", 87, "Netkem notvask | Netkem AS", N, N, [],
+    "For kort til å ligge på «notvask» eller «notvaskemiddel». Ordet «notvaskemiddel» står ikke i teksten."],
+  ["/om-oss", "Om oss", 93, "Om oss | Netkem AS", N, "Om oss", [], "Kort firmaomtale. Den skal ikke ligge på fagord, men bør ha en beskrivelse."],
+  ["/kontakt", "Kontakt", 48, "Kontakt | Netkem AS", N, N, [], "Kontaktskjema og adresse. Bør ha hovedoverskrift og beskrivelse."],
+  ["/personvern", "Personvern", 331, "Personvern | Netkem AS", "Våre brukeres tillit er av største viktighet …", "Personvern", [], "I orden."],
+];
+const mangler = ([, , ord, t, d, h, andre]) => [...(t ? [] : ["Mangler tittel"]), ...(d ? [] : ["Mangler beskrivelse"]), ...(h ? [] : ["Mangler hovedoverskrift"]), ...andre];
+$("#helse").innerHTML = [[PAGES.filter((p) => !p[5]).length, "uten hovedoverskrift"], [PAGES.filter((p) => !p[4]).length, "uten beskrivelse"], [PAGES.filter((p) => p[2] < 300).length, "med under 300 ord"], [Object.keys(SIDER).length, "ligger på et fagord"]]
+  .map(([n, t]) => `<div><b class="tnum">${n}<small> av ${PAGES.length}</small></b><span>${t}</span></div>`).join("");
+const sjekk = (navn, verdi, tom) => `<li class="${verdi ? "" : "nei"}">${verdi ? esc(verdi) : tom}<span>${navn}</span></li>`;
+$("#sidene").innerHTML = PAGES.map((p) => {
+  const [sti, navn, ord, t, d, h, , hvorfor] = p, m = mangler(p), fag = (SIDER[sti] ?? []).sort((x, y) => x[1] - y[1]);
+  return `<details class="boks sidek" id="side-${sti}" data-navn="${esc(sti)}"><summary><i class="pil"></i><span class="url">${esc(sti)}<small>${esc(navn)}</small></span>` +
+    `<span class="tag ${m.length ? "r" : "g"}">${m.length ? m.length + (m.length === 1 ? " merknad" : " merknader") : "I orden"}</span><span class="n tnum${fag.length ? "" : " null"}">${fag.length}</span></summary>` +
+    `<div class="inni"><p class="hvorfor" style="margin:0 0 14px"><b>Hvorfor den ligger der den gjør</b>${esc(hvorfor)}</p>` +
+    `<ul class="sjekk">${sjekk("Tittel hos Google", t, "Mangler")}${sjekk("Beskrivelse", d, "Mangler")}${sjekk("Hovedoverskrift", h, "Mangler")}<li class="${ord < 300 ? "nei" : ""}">${ord.toLocaleString("nb-NO")} ord<span>Tekst på siden</span></li></ul>` +
+    m.filter((x) => !x.startsWith("Mangler")).map((x) => `<span class="mangel">${esc(x)}</span>`).join("") +
+    (fag.length ? `<h4>Fagord på første side, med plass</h4><div class="merker">${fag.map(([k, n]) => `<span>${esc(k)}<b>${n}</b></span>`).join("")}</div>` : "") + `</div></details>`;
+}).join("");
+
+const naa = (k) => pos(ORD.find((o) => o.k === k), "nk");
+// Konkurrentsidene: adresse (starten av den), eier, ord i teksten, dom (l/m/k), hvorfor.
+const KOMP = [
+  ["brynslokken.no/no/kobberbasert-impregnering", "Brynsløkken", "Kobberbasert impregnering", 245, "l", "245 ord. NetKems /kobber ligger alt foran på «kobberimpregnering». Får /faq-kobber tittel og beskrivelse, går NetKem trolig forbi også på «kobberoksid»."],
+  ["brynslokken.no/no/biocider", "Brynsløkken", "Biocider", 455, "l", "Ligger bare på «econea», som nummer fem. NetKems to kobbersider dekker temaet bedre allerede."],
+  ["brynslokken.no/no/|", "Brynsløkken", "Forsiden", 365, "l", "NetKem ligger foran på begge ordene der denne siden er med."],
+  ["brynslokken.no/no/aktuelt", "Brynsløkken", "Nyhet: Impregnering i praksis", 252, "l", "Kort nyhetssak på sjuendeplass. NetKem er nummer to på samme ord."],
+  ["brynslokken.no/no/samfunnsansvar", "Brynsløkken", "Samfunnsansvar", 375, "l", "Ligger nederst på første side på to ord. Handler ikke om det som søkes."],
+  ["steen-hansen.com/no/copper-based", "Steen-Hansen", "Kobberbasert notbeskyttelse", 116, "l", "116 ord, ingen hovedoverskrift, og beskrivelsen er på engelsk. Ligger på niendeplass på «kobberoksid»."],
+  ["steen-hansen.com/no/copper-free-based", "Steen-Hansen", "Kobberfri notbeskyttelse", 405, "l", "Tittelen sier «Kobberfri», men siden mangler hovedoverskrift, og beskrivelsen er engelsk og lik på alle sidene deres. De skriver «notbeskyttelse», ikke «notimpregnering». En egen NetKem-side om kobberfritt bør gå forbi."],
+  ["brynslokken.no/no/produkter", "Brynsløkken", "Produktoversikten", 346, "m", "Bare 346 ord, men den nevner kobber, kobberfri, biocidfri og notimpregnering på samme side, og ligger derfor på sju fagord. NetKems produktoversikt har 44 ord. Bygges den ut til å si hva hvert produkt er til, er dette den viktigste siden å gå forbi."],
+  ["brynslokken.no/no/kobberfri-impregnering", "Brynsløkken", "Kobberfri impregnering", 627, "m", "Den beste siden deres: riktig tittel, 627 ord, og «kobberfri» og «Econea» åtte ganger hver. Slås med en grundigere side, rundt tusen ord, som også forklarer biocidfritt."],
+  ["veso.no", "VESO (selger Brynsløkken)", "Notimpregnering fra Brynsløkken AS", 179, "m", "Bare 179 ord, men tittelen begynner med «Notimpregnering», og VESO er et stort og kjent nettsted i næringen. Ligger øverst på to ord. NetKem må vinne på innhold her."],
+  ["steen-hansen.com/no/post", "Steen-Hansen", "Nyheter: miljømerking, og kobber og tralopyril", 0, "m", "To nyhetssaker med «notimpregnering» og «miljøvennlige» i tittelen. Den ene ligger øverst på «miljøvennlig notimpregnering». Steen-Hansen har det sterkeste nettstedet av leverandørene, så NetKem trenger en egen side om Greenline med ordet i tittelen."],
+  ["tralopyril.no", "Janssen PMP", "Tralopyril i oppdrett", 3739, "k", "Én side på 3 700 ord med forskning, regulering og spørsmål og svar. Nettadressen er selve søkeordet. Førsteplassen på «tralopyril» er urealistisk. Av de sju andre ordene den er med på, ligger NetKem allerede foran på fem."],
+  ["miljodirektoratet.no", "Miljødirektoratet", "Biocider som brukes til notimpregnering", 0, "k", "Myndighet, og skal ligge øverst. Målet er plassen rett under, og den har NetKem på «biocider notimpregnering»."],
+];
+const DOM = { l: ["Lett", "g"], m: ["Middels", "r"], k: ["Krevende", ""] };
+const holder = (pre) => { const eks = pre.endsWith("|"), p0 = pre.replace("|", ""); return ORD.map((o) => { const i = o.r.findIndex((r) => { const u = r.split("|")[0]; return eks ? u === p0 : u.startsWith(p0); }); return [o.k, i + 1]; }).filter(([, n]) => n > 0).sort((x, y) => x[1] - y[1]); };
+$("#kompsum").innerHTML = ["l", "m", "k"].map((v) => `<div><b class="tnum">${KOMP.filter((k) => k[4] === v).length}<small> av ${KOMP.length}</small></b><span>${DOM[v][0].toLowerCase()} å slå</span></div>`).join("");
+$("#kompene").innerHTML = KOMP.map(([pre, eier, navn, ord, v, hvorfor], i) => {
+  const h = holder(pre), vis = pre.replace("|", "");
+  return `<details class="boks komp" id="komp-${i}" data-navn="${esc(eier)}"><summary><i class="pil"></i><span class="url">${esc(vis)}<small>${esc(eier)} · ${esc(navn)}</small></span>` +
+    `<span class="tag ${DOM[v][1]}">${DOM[v][0]}</span><span class="n tnum${h.length ? "" : " null"}">${h.length}</span></summary>` +
+    `<div class="inni"><p class="hvorfor" style="margin:0 0 14px"><b>${v === "l" ? "Hvorfor den er lett å slå" : v === "m" ? "Hva som skal til" : "Hvorfor den er krevende"}</b>${esc(hvorfor)}</p>` +
+    (ord ? `<ul class="sjekk"><li class="${ord < 300 ? "nei" : ""}">${ord.toLocaleString("nb-NO")} ord<span>Tekst på siden</span></li></ul>` : "") +
+    (h.length ? `<h4>Fagord på første side, med plass · NetKems plass i parentes</h4><div class="merker ko">${h.map(([k, n]) => `<span>${esc(k)}<b>${n}</b> <em style="font-style:normal;color:var(--green);font-weight:600">(${naa(k) || "–"})</em></span>`).join("")}</div>` : "") + `</div></details>`;
+}).join("");
+
+// Muligheter: ord NetKem kan ta. Plassen i dag regnes ut fra trefflistene.
+const NIVA = { l: ["Lett", ""], m: ["Middels", " m"], k: ["Krevende", " k"] };
+const MUL = [
+  ["Flytt opp", "NetKem er på første side, men ikke øverst", "Nærmest", [
+    ["biocider notimpregnering", "Miljødirektoratet", "Gi /kobber hovedoverskrift og en fyldigere beskrivelse.", "l"],
+    ["notimpregnering leverandør", "VESO", "Bytt forsidetittelen fra «Hjem» til det hovedoverskriften sier.", "l"],
+    ["kobberimpregnert not", "Retura", "Eget avsnitt om gjenvinning av kobberimpregnerte nøter.", "l"],
+    ["notimpregnering", "Miljødirektoratet, Brynsløkken", "Produktoversikten må si hva produktene er til, med ordet i tittelen.", "m"],
+    ["miljøvennlig notimpregnering", "Steen-Hansen", "Egen side om Greenline med «miljøvennlig» og «grønne konsesjoner» i tittelen.", "m"],
+    ["kobberfri notimpregnering", "VESO, Brynsløkken", "Egen side om biocidfri Netpolish. Ordet «kobberfri» finnes ikke på netkem.no i dag.", "m"],
+    ["kobberfri impregnering", "Brynsløkken, Steen-Hansen", "Samme side som over.", "m"],
+    ["biocidfri notimpregnering", "Brynsløkken, VESO", "Skriv «biocidfri» på Netpolish-siden og i tittelen.", "l"],
+    ["vask og impregnering av not", "Sjømat Norge, Vónin", "Fagside om vask og desinfeksjon som lenker til produktene.", "m"],
+    ["kobberoksid", "Nettbutikker, leksikon", "Gi /faq-kobber tittel og beskrivelse.", "l"],
+  ]],
+  ["Ledige ord", "Ingen leverandør ligger blant de tre øverste", "Åpent", [
+    ["notvaskemiddel", "Vanlige vaskemidler", "Bruk ordet på siden for Netkem notvask. Ingen i bransjen gjør det.", "l"],
+    ["desinfeksjon av not", "Lovdata, Miljødirektoratet", "Fagside om hvordan nøter desinfiseres, med Grotanol som eksempel.", "m"],
+    ["begroing not", "FHF, SINTEF", "Fagside om begroing: hva som gror, og hva det gjør med vannstrøm og fiskehelse.", "m"],
+    ["notvaskeri", "iLaks, AKVA group", "Side rettet mot notvaskeriene: hva NetKem leverer til dem.", "m"],
+    ["kobber i oppdrett", "HI, NRK, Intrafish", "Krever at NetKem siteres eller skriver selv i fagpressen. Kan ikke tas med en side alene.", "k"],
+    ["antifouling not", "Båtbutikker", "Google misforstår ordet. Ikke verdt innsatsen.", "k"],
+  ]],
+  ["Ta fra andre", "En konkurrent eller produsent ligger øverst", "Tatt", [
+    ["antifouling oppdrett", "tralopyril.no", "Bruk ordet «antifouling» på fagsiden om begroing. Det står ikke på netkem.no i dag.", "m"],
+    ["impregnering oppdrettsnot", "Brynsløkken", "Skriv «oppdrettsnot» på produktsidene, som i dag sier «notposer».", "l"],
+    ["econea", "Brynsløkken", "Saklig side om kobber og de kobberfrie virkestoffene side om side.", "m"],
+    ["tralopyril", "tralopyril.no", "Samme side. Førsteplassen er urealistisk, første side er mulig.", "k"],
+  ]],
+];
+const FELT = MUL;
+$("#feltene").innerHTML = MUL.map(([n, u, t, rader], i) => `<details class="boks felt" id="felt-${i}" data-navn="${esc(n)}"><summary><i class="pil"></i><span class="tit">${esc(n)}<small>${esc(u)} · ${rader.length} ord</small></span><span class="tag${i < 2 ? " g" : ""}">${t}</span></summary><div class="inni">` +
+  `<table class="mul"><thead><tr><th>Søkeord</th><th>I dag</th><th>Foran nå</th><th>Hva som skal til</th><th></th></tr></thead><tbody>` +
+  rader.map(([k, foran, hva, v]) => `<tr><td>${esc(k)}</td><td>${pille(naa(k), true)}</td><td>${esc(foran)}</td><td>${esc(hva)}</td><td><span class="niva${NIVA[v][1]}">${NIVA[v][0]}</span></td></tr>`).join("") +
+  `</tbody></table></div></details>`).join("") +
+  `<details class="boks felt" id="felt-en" data-navn="Engelske søk"><summary><i class="pil"></i><span class="tit">Engelske søk<small>Steen-Hansen alene blant leverandørene</small></span><span class="tag">Tatt</span></summary><div class="inni"><p>På «aquaculture net antifouling» ligger Steen-Hansen øverst. På «copper antifouling fish farm nets» ligger de som nummer fire. netkem.no finnes bare på norsk og er ikke med.</p><p>Den nye nettsiden er planlagt på engelsk, spansk og tyrkisk. Fagsidene bør oversettes sammen med resten.</p></div></details>`;
+
+// Annonser: hvem som annonserer, og hva det vil koste per produkt.
+const HVEM = [
+  ["Steen-Hansen", "Én bildekampanje og én liten søkeannonse", "Anslag 15 000–50 000 kr",
+    "<p><b>Bildeannonser, «Frisk fisk i ren not».</b> Kjørt fra 1. oktober 2025 til 10. februar 2026, i tre varianter. Google oppgir at de ble vist mellom 1 og 1,25 millioner ganger i Norge. Målgruppen var satt med kundelister, interesser, geografi og alder.</p><p>Dette er annonser som vises på nettaviser og andre nettsteder, ikke i søk. Med vanlig pris for slike visninger, 15 til 40 kr per tusen, har kampanjen kostet et sted mellom 15 000 og 50 000 kr.</p><p><b>Søkeannonse, «Antifouling for havbruk».</b> Satt opp gjennom nettsideverktøyet Wix og kjørt fra desember 2024 til juli 2026. Vist under tusen ganger på 19 måneder, altså noen hundre kroner til sammen.</p><p>Ingen annonser på Facebook eller Instagram.</p>"],
+  ["Brynsløkken", "Ingen annonser hos Google eller Meta", "0 kr", "<p>Verken brynslokken.no eller VESO sin produktside har hatt annonser i Googles arkiv. Ingen treff hos Meta.</p>"],
+  ["Janssen PMP (tralopyril.no)", "Ingen annonser", "0 kr", "<p>tralopyril.no og janssenpmp.com har ingen annonser i Googles arkiv for Norge.</p>"],
+  ["Andre som dukker opp i samme søk", "Abyss, Optimar og Dag og Tid", "Varierer",
+    "<ul><li><b>Abyss</b>, som vasker nøter i sjø, har 60 annonser i Googles arkiv.</li><li><b>Optimar</b>, som selger impregneringsanlegg, har rundt 400 annonser hos Google og to aktive på Facebook siden 3. september 2026. De handler om at ScaleAQ har flyttet notimpregneringen innendørs.</li><li><b>Dag og Tid</b> betalte for å spre en kritisk artikkel om tralopyril på Facebook 19.–26. november 2025. Meta oppgir 5 000–6 000 kr og 100 000–125 000 visninger.</li><li>AKVA group, ScaleAQ og Nordox har ingen annonser i Googles arkiv på sine norske nettsteder.</li></ul>"],
+];
+const PROD = [
+  ["Netpolish (biocidfri)", "kobberfri notimpregnering, kobberfri impregnering, biocidfri notimpregnering, econea, tralopyril", "50–70", "150–400 kr", "Best mulighet. Brynsløkken ligger øverst uten å betale, og en annonse legger NetKem over dem fra første dag."],
+  ["Netwax NI 3 og NI Gold (kobber)", "kobberimpregnering, notimpregnering, impregnering av not", "40–60", "150–300 kr", "NetKem ligger alt øverst på to av ordene. Annonsen sikrer plassen på «notimpregnering», der NetKem er nummer tre."],
+  ["Konkurrentnavn", "steen hansen, aquanet, brynsløkken", "250–280", "200–500 kr", "Ingen annonserer på disse navnene i dag. Flest søk av alle gruppene, men færre klikker på en annen leverandør enn den de søkte etter."],
+  ["Netwax Greenline", "miljøvennlig notimpregnering, notimpregnering grønne konsesjoner", "under 20", "under 100 kr", "Lite søk. Verdt å ha med fordi klikkene koster nesten ingenting."],
+  ["Netkem notvask", "notvaskemiddel, vaskemiddel not", "under 20", "under 100 kr", "På «notvaskemiddel» viser Google i dag handleannonser for husholdningsvask. En annonse fra NetKem blir den eneste relevante."],
+  ["Grotanol 3025", "grotanol, grotanol 3025, desinfeksjon av not", "70–80", "0–100 kr", "NetKem ligger øverst på produktnavnet uten annonse. Bare «desinfeksjon av not» er verdt å kjøpe."],
+  ["Gigant notvaskemaskin", "notvaskemaskin", "under 10", "under 50 kr", "Ligger øverst fra før. «Gigant» alene søkes 480 ganger, men gjelder verktøymerket og bør ikke kjøpes."],
+];
+$("#annonsene").innerHTML =
+  `<details class="boks felt" id="ann-hvem" data-navn="Hvem annonserer"><summary><i class="pil"></i><span class="tit">Hvem annonserer<small>Steen-Hansen er den eneste leverandøren som har brukt penger</small></span><span class="tag">4 aktører</span></summary><div class="inni">` +
+  HVEM.map(([n, u, pris, h]) => `<details class="ord"><summary style="grid-template-columns:minmax(0,1fr) auto 18px"><span class="k">${esc(n)}<small style="display:block;font-weight:400;color:var(--muted);font-size:13.5px">${esc(u)}</small></span><span class="pris" style="font:600 14px/1 var(--disp);color:var(--green7);white-space:nowrap">${esc(pris)}</span><i class="liten"></i></summary><div style="padding:4px 12px 14px">${h}</div></details>`).join("") + `</div></details>` +
+  `<details class="boks felt" id="ann-prod" data-navn="Per produkt"><summary><i class="pil"></i><span class="tit">Annonser per produkt<small>Alt samlet: anslagsvis 700–1 500 kr i måneden</small></span><span class="tag g">${PROD.length} grupper</span></summary><div class="inni">` +
+  `<table class="mul"><thead><tr><th>Produkt</th><th>Søk per måned</th><th>Søkeord å kjøpe</th><th>Vurdering</th><th>Per måned</th></tr></thead><tbody>` +
+  PROD.map(([n, ord, sok, pris, v]) => `<tr><td>${esc(n)}</td><td>${sok}<span class="mob"> søk per måned</span></td><td>${esc(ord)}</td><td>${esc(v)}</td><td class="pris">${pris}</td></tr>`).join("") + `</tbody></table>` +
+  `<p style="margin-top:14px">Annonsene bør gå til produktsiden, ikke forsiden. Produktsidene er i dag korte, så de bør bygges ut først. Ellers betaler vi for klikk til en side på 87 ord.</p></div></details>` +
+  `<details class="boks felt" id="ann-pris" data-navn="Prisgrunnlag"><summary><i class="pil"></i><span class="tit">Slik er prisene anslått<small>Klikkpris, visningspris og hvor mange som klikker</small></span><span class="tag">Les mer</span></summary><div class="inni"><ul>` +
+  `<li><b>Pris per klikk i søk: 10–20 kr.</b> NetKems gamle konto betalte rundt 14 kr per klikk på relevante oppdrettssøk (190 klikk for 2 640 kr). Semrush oppgir 12–22 kr på de få fagordene som har pris.</li>` +
+  `<li><b>Hvor mange som klikker: 20–30 prosent</b> på fagord når annonsen ligger øverst og treffer det som søkes. På konkurrentnavn regner jeg 4–8 prosent.</li>` +
+  `<li><b>Bildeannonser hos Google: 15–40 kr per tusen visninger.</b> Det er vanlig nivå i Norge, ikke et tall fra Steen-Hansens konto.</li>` +
+  `<li><b>Facebook og Instagram: rundt 50 kr per tusen visninger.</b> Det er det Dag og Tid betalte for tralopyril-saken, ifølge Metas arkiv.</li>` +
+  `<li><b>LinkedIn</b> kan rettes mot stillinger i havbruk, men koster mer: gjerne 300–600 kr per tusen visninger.</li>` +
+  `<li>Søkevolumet er lavt, så summene blir små. Det som begrenser er antall søk, ikke budsjettet.</li></ul></div></details>`;
+
+// Tiltak
+const TILTAK = [
+  ["Behold adressen til /kobber i ny nettside", "Beskytter 10 plasseringer", "<p>I skissen heter siden /kobber.html. Enten beholder vi /kobber, eller så settes det opp fast videresending fra gammel til ny adresse for alle sidene før lansering.</p><p>Det samme gjelder /faq-kobber og produktsidene.</p>"],
+  ["Gi fagsidene tittel, beskrivelse og overskrift", "Noen timer", "<p>/faq-kobber mangler tittel og beskrivelse. /kobber mangler hovedoverskrift. Forsiden heter «Hjem | Netkem AS». Siden for E8 Greenline har tittelen til et annet produkt. Ni av femten sider mangler hovedoverskrift, og tolv mangler beskrivelse.</p><p>Dette er teksten Google viser i trefflisten, og det første innkjøperen leser.</p>"],
+  ["Del /kobber i flere sider", "Flere førsteplasser", "<p>Én side svarer i dag på kobber, kobberfritt og biocidfritt. Brynsløkken har en side per tema og ligger øverst på kobberfritt.</p><p>NetKem har både Greenline og biocidfri Netpolish, og bør ha en egen side for hver. /kobber blir stående og lenker videre.</p>"],
+  ["Skriv fagside om vask og desinfeksjon", "Åpent felt", "<p>Ingen leverandør ligger på «notvaskemiddel» eller «desinfeksjon av not». NetKem selger produktene og kan regelverket.</p>"],
+  ["Skriv fagside om begroing", "Åpent felt", "<p>Det er her kundens problem starter. I dag går søkene til forskning, forvaltning og tralopyril.no.</p>"],
+  ["Sett opp annonser per produkt", "700–1 500 kr/mnd", "<p>Ingen leverandør annonserer på fagordene i dag. Biocidfritt og kobberfritt er første gruppe å sette opp, fordi NetKem der ligger bak Brynsløkken i det vanlige søket.</p><p>Produktsidene bør bygges ut før annonsene sender folk dit.</p>"],
+  ["Få lenker fra bransjen", "Løpende", "<p>18 norske nettsteder lenker til netkem.no. Noen få lenker fra kunder, serviceleverandører, bransjeforeninger og fagpresse vil telle mer enn alt som ligger der nå.</p>"],
+];
+$("#tiltakene").innerHTML = TILTAK.map(([n, u, h], i) => `<details class="boks tiltak" id="tiltak-${i}" data-navn="${esc(n)}"><summary><i class="pil"></i><span class="nr">${i + 1}</span><span class="tit">${esc(n)}</span><span class="tag g">${esc(u)}</span></summary><div class="inni">${h}</div></details>`).join("");
+
+// Sidemenyen og «Du er her».
+const moduler = [...document.querySelectorAll("section.modul, section.kaviar")];
+const TAL = { konkurrentsider: KOMP.length, fagord: ORD.length, aktorer: 4, sider: PAGES.length, felt: MUL.reduce((n, m) => n + m[3].length, 0), tiltak: TILTAK.length };
+$("#nav").innerHTML = moduler.map((m, i) => `<li><a href="#${m.id}"><span class="nr">${String(i + 1).padStart(2, "0")}</span><span>${m.dataset.navn}</span><span class="tal">${TAL[m.id] ?? ""}</span></a></li>`).join("");
+const lenker = [...document.querySelectorAll("#nav a")];
+let aktiv = null;
+function settSti() {
+  const m = moduler.find((x) => x.id === aktiv) ?? moduler[0];
+  $("#sti1").textContent = m.dataset.navn;
+  const apen = [...m.querySelectorAll("details.boks[open]")].pop();
+  $("#sti2").textContent = apen ? apen.dataset.navn ?? "" : "";
+  $("#stis").hidden = !apen || !apen.dataset.navn;
+}
+function finnAktiv() {
+  const y = innerHeight * 0.3;
+  let her = moduler[0];
+  for (const m of moduler) if (m.getBoundingClientRect().top <= y) her = m;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) her = moduler[moduler.length - 1];
+  if (her.id !== aktiv) {
+    aktiv = her.id;
+    lenker.forEach((a) => { const pa = a.hash === "#" + aktiv; a.classList.toggle("her", pa); if (pa) { a.setAttribute("aria-current", "true"); if (matchMedia("(max-width:980px)").matches) { const n = $("#nav"); n.scrollTo({ left: a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2, behavior: "smooth" }); } } else a.removeAttribute("aria-current"); });
+    settSti();
+  }
+  $("#fram").style.width = Math.min(100, (scrollY / (document.documentElement.scrollHeight - innerHeight)) * 100) + "%";
+}
+// Én oppdatering per bilde, så scrolling på mobil ikke hakker.
+let venter = false;
+addEventListener("scroll", () => { if (venter) return; venter = true; requestAnimationFrame(() => { venter = false; finnAktiv(); }); }, { passive: true });
+addEventListener("resize", finnAktiv);
+document.addEventListener("toggle", (e) => { if (e.target.matches?.("details.boks")) settSti(); }, true);
+finnAktiv();
+
+// Kortene i oversikten åpner riktig boks.
+document.querySelectorAll("[data-apne]").forEach((a) => a.addEventListener("click", () => { const d = document.getElementById(a.dataset.apne); if (d) d.open = true; }));
+// Linsen over kaviarbildet: driver rolig av seg selv, og følger pekeren eller fingeren når noen tar over.
+(() => {
+  const el = $("#kbilde"); if (!el) return;
+  const rolig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let styrt = false, x = 66, y = 48, mx = 66, my = 48, synlig = false;
+  const sett = () => { el.style.setProperty("--x", x + "%"); el.style.setProperty("--y", y + "%"); };
+  const fra = (e) => { const r = el.getBoundingClientRect(); mx = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)); my = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)); };
+  el.addEventListener("pointermove", (e) => { styrt = true; fra(e); });
+  el.addEventListener("pointerdown", (e) => { styrt = true; fra(e); });
+  el.addEventListener("pointerleave", () => { styrt = false; });
+  new IntersectionObserver(([i]) => { synlig = i.isIntersecting; if (synlig && !rolig) requestAnimationFrame(steg); }).observe(el);
+  const merker = [...el.querySelectorAll(".merke")].map((m) => [m, +m.dataset.x, +m.dataset.y]);
+  const naer = () => { const f = el.clientWidth / el.clientHeight; for (const [m, hx, hy] of merker) m.classList.toggle("pa", Math.hypot(x - hx, (y - hy) / f) < 6.5); };
+  function steg(t) {
+    if (!synlig) return;
+    if (!styrt) { mx = 48 + 34 * Math.sin(t / 4200); my = 58 + 26 * Math.sin(t / 2900 + 1); }
+    x += (mx - x) * (styrt ? 0.22 : 0.04); y += (my - y) * (styrt ? 0.22 : 0.04);
+    sett(); naer(); requestAnimationFrame(steg);
+  }
+  sett();
+})();
+
+</script>
+</body>
+</html>

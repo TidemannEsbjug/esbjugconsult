@@ -1,0 +1,1250 @@
+<!doctype html>
+<!--
+  Hei, du som leser kildekoden. Det var deg vi håpet på.
+
+  Klart lover at dokumentene aldri forlater maskinen. Et sånt løfte skal ikke
+  tas på ordet, så sjekk det:
+
+  - Programmet: /diafano/es/para-ti.html har kommandoene som viser hva det snakker med.
+  - Denne siden: se svarhodene. CSP-en tillater bare filer fra dette domenet,
+    uten inline-skript. Koden er ikke minifisert, så den kan leses som den er.
+  - Fant du noe? Skriv til tidemann@esbjugconsult.com (se /.well-known/security.txt).
+    Vi vil heller høre det fra deg enn fra en kunde.
+-->
+<html lang="es-419">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/diafano/favicon.png" />
+    <title>Diáfano - oculta los datos personales de sus documentos, en su propia computadora</title>
+    <meta
+      name="description"
+      content="Diáfano es un programa desarrollado en Noruega para Windows, Mac y Linux: una IA local oculta los datos personales de una carpeta entera de archivos Word, Excel, PowerPoint, PDF y correo electrónico. Para solicitudes de acceso, envíos a terceros, archivo, formación o herramientas de IA, sin internet y sin cuenta."
+    />
+    <!-- Himmelen øverst i heroen; forside.js bytter til sidens lyse farge når man har blat forbi. -->
+    <meta name="theme-color" content="#6593c3" />
+    <meta
+      property="og:title"
+      content="Diáfano - oculta los datos personales de sus documentos, en su propia computadora"
+    />
+    <meta
+      property="og:description"
+      content="Programa desarrollado en Noruega para Windows, Mac y Linux. Una IA local lee Word, Excel, PowerPoint, PDF, correo y texto, encuentra los datos personales y escribe una copia limpia que usted revisa. Nada sale de la computadora."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_419" />
+    <meta property="og:url" content="https://esbjugconsult.com/diafano/es/" />
+    <!-- Delingsbildet (Snapchat, iMessage, Facebook): krystallen på vinterbildet, 1200 × 630.
+         Uten det tok Snapchat et tilfeldig bilde fra siden, mappeikonet (eieren 11.11.2026). -->
+    <meta property="og:image" content="https://esbjugconsult.com/alles-klar/assets/klart-deling.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Diáfano: el cristal plateado sobre un paisaje de invierno con una huella de esquí" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://esbjugconsult.com/alles-klar/assets/klart-deling.jpg" />
+    <link rel="apple-touch-icon" href="/diafano/diafano-ikon.png" />
+    <!-- Ikke indekser før nedlastingene er på plass. Fjern når Klart lanseres. -->
+    <meta name="robots" content="noindex" />
+    <!-- Fontene ligger på siden selv. Henter vi dem fra Google, får Google
+         IP-adressen til hver besøkende - ikke noe en GDPR-side skal gjøre. -->
+    <link rel="stylesheet" href="/diafano/fonts.css" />
+    <link rel="stylesheet" href="/diafano/styles.css" />
+    <link rel="stylesheet" href="/diafano/videre.css" />
+    <link rel="stylesheet" href="/diafano/de.css" />
+    <link rel="stylesheet" href="/spiller/spiller.css" />
+    <link rel="stylesheet" href="/diafano/film/film.css" />
+      <link rel="stylesheet" href="/diafano/es/pais.css" />
+  </head>
+  <body>
+    <!-- Filtype-ikoner: dokumentark bak, appflis foran. -->
+    <svg class="ikonark" width="0" height="0" aria-hidden="true">
+      <defs>
+        <g id="page">
+          <rect
+            x="16"
+            y="2"
+            width="26"
+            height="32"
+            rx="3.5"
+            fill="#fff"
+            stroke="#dcdfda"
+            stroke-width="1.3"
+          />
+          <g fill="#e4e7e2">
+            <rect x="26" y="9" width="12" height="2.4" rx="1.2" />
+            <rect x="26" y="15" width="12" height="2.4" rx="1.2" />
+          </g>
+        </g>
+
+        <symbol id="i-word" viewBox="0 0 44 44">
+          <use href="#page" />
+          <rect x="2" y="11" width="31" height="31" rx="7.5" fill="#185abd" />
+          <text x="17.5" y="33" text-anchor="middle" font-size="19">W</text>
+        </symbol>
+
+        <symbol id="i-excel" viewBox="0 0 44 44">
+          <use href="#page" />
+          <rect x="2" y="11" width="31" height="31" rx="7.5" fill="#107c41" />
+          <text x="17.5" y="33" text-anchor="middle" font-size="19">X</text>
+        </symbol>
+
+        <symbol id="i-ppt" viewBox="0 0 44 44">
+          <use href="#page" />
+          <rect x="2" y="11" width="31" height="31" rx="7.5" fill="#c43e1c" />
+          <text x="17.5" y="33" text-anchor="middle" font-size="19">P</text>
+        </symbol>
+
+        <symbol id="i-pdf" viewBox="0 0 44 44">
+          <use href="#page" />
+          <rect x="2" y="11" width="31" height="31" rx="7.5" fill="#c8322b" />
+          <text x="17.5" y="31" text-anchor="middle" font-size="11">PDF</text>
+        </symbol>
+
+        <symbol id="i-mail" viewBox="0 0 44 44">
+          <use href="#page" />
+          <rect x="2" y="11" width="31" height="31" rx="7.5" fill="#0f6cbd" />
+          <rect
+            x="8.5"
+            y="20"
+            width="18"
+            height="13.5"
+            rx="1.8"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2.1"
+          />
+          <path
+            d="M9.2 21.2l8.3 6.4 8.3-6.4"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2.1"
+          />
+        </symbol>
+
+        <symbol id="i-bilde" viewBox="0 0 44 44">
+          <use href="#page" />
+          <rect x="2" y="11" width="31" height="31" rx="7.5" fill="#7a4fd6" />
+          <circle cx="23" cy="20" r="3" fill="#fff" />
+          <path d="M7.5 36l7.5-10 5.5 6.5 3.5-4 6.5 7.5z" fill="#fff" />
+        </symbol>
+
+        <symbol id="i-text" viewBox="0 0 44 44">
+          <use href="#page" />
+          <rect x="2" y="11" width="31" height="31" rx="7.5" fill="#5b6569" />
+          <g fill="#fff">
+            <rect x="9" y="19.5" width="17" height="2.4" rx="1.2" />
+            <rect x="9" y="25.3" width="17" height="2.4" rx="1.2" />
+            <rect x="9" y="31.1" width="10" height="2.4" rx="1.2" />
+          </g>
+        </symbol>
+
+        <!-- Mac Studio for skreddersydd oppsett. Ligger her én
+             gang, så de to nedlastingsfeltene kan bruke den uten like id-er. -->
+        <linearGradient id="mac-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f3f5f8" />
+          <stop offset="0.55" stop-color="#e1e6ec" />
+          <stop offset="1" stop-color="#c4cbd4" />
+        </linearGradient>
+        <linearGradient id="mac-kant" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#6d7783" stop-opacity="0.28" />
+          <stop offset="0.08" stop-color="#6d7783" stop-opacity="0" />
+          <stop offset="0.92" stop-color="#6d7783" stop-opacity="0" />
+          <stop offset="1" stop-color="#6d7783" stop-opacity="0.32" />
+        </linearGradient>
+        <linearGradient id="mac-topp" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e9edf2" />
+          <stop offset="1" stop-color="#fbfcfd" />
+        </linearGradient>
+        <radialGradient id="mac-skygge" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#050d1f" stop-opacity="0.45" />
+          <stop offset="1" stop-color="#050d1f" stop-opacity="0" />
+        </radialGradient>
+        <symbol id="mac-studio" viewBox="60 80 440 240">
+          <ellipse cx="280" cy="292" rx="236" ry="26" fill="url(#mac-skygge)" />
+          <rect x="122" y="262" width="316" height="24" rx="9" fill="#8d96a1" />
+          <rect x="128" y="276" width="304" height="6" rx="3" fill="#6e7782" />
+          <path d="M96 150 L128 104 Q134 96 146 96 L414 96 Q426 96 432 104 L464 150 Z" fill="url(#mac-topp)" stroke="#d3d9e1" stroke-width="1.2" />
+          <path d="M96 150 H464 V252 Q464 270 446 270 H114 Q96 270 96 252 Z" fill="url(#mac-front)" />
+          <path d="M96 150 H464 V252 Q464 270 446 270 H114 Q96 270 96 252 Z" fill="url(#mac-kant)" />
+          <path d="M96 150.5 H464" stroke="#ffffff" stroke-width="1.6" />
+          <g fill="#2b3139">
+            <rect x="128" y="200" width="22" height="8" rx="4" />
+            <rect x="162" y="200" width="22" height="8" rx="4" />
+            <rect x="386" y="202" width="42" height="4" rx="2" />
+          </g>
+          <circle cx="114" cy="254" r="2.4" fill="#ffffff" />
+          <circle cx="114" cy="254" r="5" fill="#ffffff" opacity="0.25" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ================= Toppbar ================= -->
+    <header class="topbar">
+      <a class="wordmark" href="#top">
+        <b>Diáfano</b>
+        <span>v0.1.0</span>
+      </a>
+      <nav class="topnav">
+        <a href="#hva">Qué es Diáfano</a>
+        <a href="#kjernen">Cómo funciona</a>
+        <a href="#nokkel">La clave</a>
+        <a href="#trygt">Seguridad</a>
+        <a href="#dybde">En detalle</a>
+        <a href="#ansvar">Responsabilidad</a>
+      </nav>
+      <a class="btn sm topp-last" href="#top">Descargar</a>
+      <!-- Mobil og nettbrett: e-post med lenken i stedet for «Last ned» (eieren 11.11.2026). -->
+      <a class="btn sm topp-send" href="mailto:?subject=Di%C3%A1fano&amp;body=https%3A%2F%2Fesbjugconsult.com%2Fdiafano%2Fes">Envíemelo</a>
+    </header>
+    <div class="pais-velg">
+      <p id="pais-tittel">País</p>
+      <div class="pais-velg-knapper" role="group" aria-labelledby="pais-tittel">
+        <button type="button" data-pais-btn="ar" aria-pressed="true">Argentina</button>
+        <button type="button" data-pais-btn="cl" aria-pressed="false">Chile</button>
+        <button type="button" data-pais-btn="co" aria-pressed="false">Colombia</button>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- ================= Hero ================= -->
+      <section class="hero" id="programmet">
+        <!-- Scenen: vinterbildet fra appen. Skisporet leder opp mot hytta,
+             teksten står i himmelen og knappene nede i snøen. -->
+        <div class="scene">
+          <img class="scene-bilde" src="/alles-klar/assets/hero-vinter.jpg" width="2400" height="1600" fetchpriority="high" alt="" aria-hidden="true" />
+          <!-- Øverst toner himmelen over i én farge, den samme som linjen øverst på telefonen (eieren 11.11.2026). -->
+          <div class="scene-himmel" aria-hidden="true"></div>
+          <!-- Snøen fra forsiden på esbjugconsult.com, bak «Klart» og kortet (forside.js). -->
+          <canvas class="scene-sno" aria-hidden="true"></canvas>
+          <!-- Fnuggene som faller over kortets glass, bak innholdet i kortet. -->
+          <canvas class="scene-sno-midt" aria-hidden="true"></canvas>
+          <!-- Snøen som legger seg på «Klart» og kortet, foran innholdet. -->
+          <canvas class="scene-sno-lag" aria-hidden="true"></canvas>
+          <!-- Lett snø på mobil og nettbrett, bak «Klart» og kortet (forside.js). -->
+          <canvas class="scene-sno-mobil" aria-hidden="true"></canvas>
+
+          <!-- All teksten samlet, nede i snøen. Himmelen, hytta og sporet står fritt over. -->
+          <div class="scene-tekst">
+            <h1 class="rise d-60 hero-logo">
+              <!-- Krystallen over ordet på mobil, som på nedtellingssiden (eieren 11.11.2026). -->
+              <img class="hero-ikon" src="/diafano/diafano-ikon.png" width="256" height="256" alt="" aria-hidden="true" />
+              <span class="logo-ord">Diáfano</span>
+            </h1>
+            <!-- Privatpersoner laster ned og bruker Klart gratis; de skal ikke gjennom noe felt.
+                 Virksomheter går gjennom feltet under: 30 dager, så lisens. Blokka ligger rett over
+                 feltet (transform: translateY(-100%)), så feltet blir stående ved hytta som før,
+                 og viker når de begynner å skrive virksomhetsnavnet. -->
+            <div class="privat rise d-120">
+              <p class="privat-linje">
+                <span><b>Gratis para particulares.</b></span>
+              </p>
+              <!-- Mobil og nettbrett: Klart kjører ikke der, så i stedet for nedlasting en e-post med lenken
+                   til seg selv eller andre (eieren 11.11.2026). Vises bare på berøringsskjermer (styles.css). -->
+              <div class="mobil-send">
+                <p class="mobil-send-tittel">Diáfano es un programa para computadora.</p>
+                <p class="mobil-send-tekst">Envíese el enlace por correo electrónico y descargue el programa en el Mac, en Windows o en Linux.</p>
+                <a class="btn" href="mailto:?subject=Di%C3%A1fano&amp;body=https%3A%2F%2Fesbjugconsult.com%2Fdiafano%2Fes">Envíemelo</a>
+                <p class="mobil-send-andre">(¿O a otra persona?)</p>
+              </div>
+              <p class="last-ned-tittel">Descargar</p>
+              <div class="get">
+                <!-- Hver knapp får sitt systems kjennetegn når man holder over, uten logoer:
+                     Windows en ring i de fire fargene rundt knappen (en ring,
+                     ikke logoens ruter), Mac glass etter Apples egen beskrivelse, Linux en pingvin (egen tegning). -->
+                <a class="btn ghost os os-win" data-dl="windows" data-rotulo="Windows" href="/diafano/download/ar-windows" download aria-label="Descargar para Windows · Argentina"><span class="os-navn">Windows · <span data-pais-nome>Argentina</span></span></a>
+                <a class="btn ghost os os-mac" data-dl="mac" data-rotulo="Mac" href="/diafano/download/ar-mac" download aria-label="Descargar para Mac · Argentina"><span class="os-glass" aria-hidden="true"></span><span class="os-navn">Mac · <span data-pais-nome>Argentina</span></span></a>
+                <a class="btn ghost os os-lin" data-dl="linux" data-rotulo="Linux" href="/diafano/download/ar-linux" download aria-label="Descargar para Linux · Argentina"><span class="os-figur os-pingvin" aria-hidden="true"><svg viewBox="0 0 24 28" width="24" height="28" focusable="false"><g class="os-pingvin-kropp"><ellipse cx="8.4" cy="26.4" rx="3.3" ry="1.4" fill="#f5a524"/><ellipse cx="15.6" cy="26.4" rx="3.3" ry="1.4" fill="#f5a524"/><ellipse cx="3.9" cy="17" rx="1.9" ry="5.4" transform="rotate(16 3.9 17)" fill="#0f2147"/><ellipse cx="20.1" cy="17" rx="1.9" ry="5.4" transform="rotate(-16 20.1 17)" fill="#0f2147"/><ellipse cx="12" cy="15" rx="8.4" ry="11.2" fill="#0f2147"/><ellipse cx="12" cy="18.4" rx="5.5" ry="7.6" fill="#fff"/><circle cx="9.7" cy="8.6" r="2" fill="#fff"/><circle cx="14.3" cy="8.6" r="2" fill="#fff"/><circle cx="10.1" cy="8.9" r="0.95" fill="#0f2147"/><circle cx="13.9" cy="8.9" r="0.95" fill="#0f2147"/><path d="M9.9 11.4 Q12 10.5 14.1 11.4 Q12 13.9 9.9 11.4Z" fill="#f5a524"/></g></svg></span><span class="os-navn">Linux · <span data-pais-nome>Argentina</span></span></a>
+              </div>
+              <p class="privat-fin">Sin registro. Mac 288 MB · Windows 273 MB · Linux 271 MB. Elija el país: cada archivo es distinto.</p>
+              <p class="eller"><span>o</span></p>
+            </div>
+            <!-- Virksomheter: ingen registeroppslag i den tyske utgaven. Knappen fører til prisen og bestillingen på faktura (pris/). -->
+            <div class="orgport de-pris rise d-180">
+              <div>
+                <p class="virk-linje">
+                  <span>Para organizaciones: <b>30 días gratis</b>. Sin registro. Después, la licencia se pide por correo a diafano@esbjugconsult.com.</span>
+                </p>
+              </div>
+            </div>
+            <!-- Nedlastingen: kortet blir et eget nedlastingskort når de har valgt system.
+                 Lyset rundt kanten følger hvor langt nedlastingen har kommet (forside.js). -->
+            <div class="nedlasting" data-nedlasting hidden aria-live="polite">
+              <div class="nedlasting-topp">
+                <span class="nedlasting-merke" data-merke aria-hidden="true"></span>
+                <div>
+                  <p class="nedlasting-tittel">Diáfano para <span data-os></span></p>
+                  <p class="nedlasting-fil" data-fil></p>
+                </div>
+              </div>
+              <p class="nedlasting-prosent"><span data-prosent>0</span><span class="nedlasting-pst">%</span></p>
+              <p class="nedlasting-status" data-status></p>
+              <div class="nedlasting-ferdig" data-ferdig hidden>
+                <span class="nedlasting-hake" aria-hidden="true"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" pathLength="1" /><path d="M17 29l8 8 15-17" pathLength="1" /></svg></span>
+                <p class="nedlasting-ferdig-tittel">Descargado</p>
+                <p class="nedlasting-neste" data-neste></p>
+              </div>
+              <button type="button" class="nedlasting-tilbake" data-tilbake>Volver</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vis først, forklar etterpå: programvinduet rett under bildet, så filtypene,
+             og til slutt hva Klart er (boksen «om»). -->
+
+        <!-- Forklaringsvideoen der programvinduet sto (eieren 25.11.2026). Laget i GDPR Clean/video-forklaring, nettutgave fra bygg/nett.sh. -->
+        <figure class="film rise">
+          <div class="spl" data-kapitler="14.0,23.7,40.4,47.6,59.5,77.8,91.7,113.1,128.0,143.9" data-lengde="160.5">
+            <video preload="metadata" playsinline width="1920" height="1080" poster="/clarisimo/film/forklaring.jpg"><source src="/clarisimo/film/forklaring.mp4" type="video/mp4" /></video>
+          </div>
+        </figure>
+
+        <!-- Filtypene under programvinduet, over boksen. -->
+        <div class="formats rise">
+          <p>Lee los archivos con los que ya trabaja</p>
+          <ul>
+            <li>
+              <svg class="ficon"><use href="#i-word" /></svg>
+              <span class="fname">Word</span>
+              <span class="fext">.docx</span>
+            </li>
+            <li>
+              <svg class="ficon"><use href="#i-excel" /></svg>
+              <span class="fname">Excel</span>
+              <span class="fext">.xlsx · .xls · .csv</span>
+            </li>
+            <li>
+              <svg class="ficon"><use href="#i-ppt" /></svg>
+              <span class="fname">PowerPoint</span>
+              <span class="fext">.pptx</span>
+            </li>
+            <li>
+              <svg class="ficon"><use href="#i-pdf" /></svg>
+              <span class="fname">PDF</span>
+              <span class="fext">.pdf</span>
+            </li>
+            <li>
+              <svg class="ficon"><use href="#i-mail" /></svg>
+              <span class="fname">Correo</span>
+              <span class="fext">.eml</span>
+            </li>
+            <li>
+              <svg class="ficon"><use href="#i-bilde" /></svg>
+              <span class="fname">Imágenes</span>
+              <span class="fext">.jpg · .png · .tiff</span>
+            </li>
+            <li>
+              <svg class="ficon"><use href="#i-text" /></svg>
+              <span class="fname">Texto</span>
+              <span class="fext">.txt · .md</span>
+            </li>
+          </ul>
+          <!-- Eierens tekst (GDPR/index.html, 20.11.2026), på tysk. -->
+          <p class="formats-unik"><b>Función destacada:</b> Diáfano copia los archivos en el formato en que están, para que pueda seguir trabajando con los documentos limpios.</p>
+        </div>
+
+      </section>
+
+      <!-- =====================================================================
+           Resten av siden (videre.css og videre.js). Skrevet 11.11.2026 for
+           Klart slik programmet er nå: koder med faste numre, nøkkelen,
+           tilbakeføring, gjennomgangen, kopikontrollen og de fire kopiformene.
+
+           Rekkefølgen er lagt for en leser uten teknisk bakgrunn: først én idé
+           per skjerm, med et bilde og få ord. Så «I dybden», der hvert emne
+           kan åpnes av den som vil vite mer. Ordene er appens egne.
+           Bildene i krom er appens ikoner og velkomstbilder (assets/krom/),
+           og fire nye laget i Midjourney med mappeikonet som stilreferanse.
+           ===================================================================== -->
+      <div class="videre">
+        <!-- ============ Hva Klart gir deg (før hva det gjør; eieren 11.11.2026: selg ferien,
+             ikke flyturen) ============ -->
+        <section class="v-del v-hva" id="hva">
+          <div class="v-hode rise">
+            <h2 class="v-tittel">Comparta el caso. Guarde los nombres.</h2>
+            <p class="v-ingress">
+              Envíe documentos a una asesora, responda a una solicitud de acceso o consulte a una herramienta de IA
+              sin que los nombres salgan con ellos. Es mucho más rápido que tachar manualmente,
+              página por página.
+            </p>
+          </div>
+          <ul class="v-tre-ord rise">
+            <li><b>Use la IA con casos reales.</b> La herramienta ve códigos en lugar de personas.</li>
+            <li><b>Diga sí a compartir.</b> Con el auditor, la abogada u otra administración, el mismo día.</li>
+            <li><b>Recupere los nombres cuando quiera.</b> Solo usted tiene la clave.</li>
+          </ul>
+          <p class="v-hva-er rise">Diáfano es un programa en su propia computadora. Los documentos nunca salen de él.</p>
+        </section>
+
+        <!-- ============ 1. Kjernen: navn blir koder ============ -->
+        <section class="v-del v-kjerne" id="kjernen">
+          <div class="v-hode rise">
+            <h2 class="v-tittel">Los nombres se convierten en códigos.</h2>
+            <p class="v-ingress">
+              Diáfano crea una copia de sus documentos. Donde había un nombre, un DNI u otro dato
+              sobre una persona, la copia lleva un código.
+            </p>
+          </div>
+
+          <!-- To ark fra samme mappe. Bryteren viser originalen eller kopien; den går av seg
+               selv til noen tar i den (videre.js). Uten JS står arkene som kopi. -->
+          <figure class="v-ark-scene rise" data-v-bytt data-vis="kopi">
+            <div class="v-bryter" role="group" aria-label="Mostrar el original o la copia">
+              <button type="button" data-v-vis="original" aria-pressed="false">Original</button>
+              <button type="button" data-v-vis="kopi" aria-pressed="true">Copia</button>
+            </div>
+            <div class="v-ark-par" aria-hidden="true">
+              <article class="v-ark v-ark-a">
+                <header class="v-ark-topp">
+                  <svg class="v-ark-ikon"><use href="#i-pdf" /></svg>
+                  <span>resolucion-curatela.pdf</span>
+                </header>
+                <p class="v-ark-h">Resolución de curatela</p>
+                <dl class="v-ark-rader">
+                  <div>
+                    <dt>Persona afectada</dt>
+                    <dd><span class="v-bytt v-samme"><span class="v-o"><i>Lucía Fernández</i></span><span class="v-k"><i>[Persona 4829133]</i></span></span></dd>
+                  </div>
+                  <div>
+                    <dt>DNI</dt>
+                    <dd><span class="v-bytt"><span class="v-o"><i>41.827.365</i></span><span class="v-k"><i>[DNI 2204716]</i></span></span></dd>
+                  </div>
+                  <div>
+                    <dt>Dirección</dt>
+                    <dd><span class="v-bytt"><span class="v-o"><i>Calle Los Álamos 480</i></span><span class="v-k"><i>[Dirección 3310482]</i></span></span></dd>
+                  </div>
+                  <div>
+                    <dt>Curador</dt>
+                    <dd><span class="v-bytt"><span class="v-o"><i>Lucas Herrera</i></span><span class="v-k"><i>[Persona 6071542]</i></span></span></dd>
+                  </div>
+                </dl>
+                <p class="v-ark-p">
+                  El curador presta apoyo en asuntos económicos.
+                  <span class="v-bytt"><span class="v-o"><i>Carmen está de baja hasta el 30 de abril.</i></span><span class="v-k"><i>[Nota 2760056]</i></span></span>
+                </p>
+              </article>
+              <article class="v-ark v-ark-b">
+                <header class="v-ark-topp">
+                  <svg class="v-ark-ikon"><use href="#i-mail" /></svg>
+                  <span>respuesta-del-banco.eml</span>
+                </header>
+                <p class="v-ark-h">RE: Disposición de la cuenta</p>
+                <p class="v-ark-p">
+                  Buenos días: nos referimos a la conversación con
+                  <span class="v-bytt v-samme"><span class="v-o"><i>Lucía Fernández</i>.</span><span class="v-k"><i>[Persona 4829133]</i>.</span></span>
+                </p>
+                <p class="v-ark-p">
+                  La cuenta ya está configurada como pidió el curador. Puede contactarnos en el
+                  <span class="v-bytt"><span class="v-o"><i>912 555 334</i>.</span><span class="v-k"><i>[Teléfono 7745190]</i>.</span></span>
+                </p>
+                <p class="v-ark-p v-ark-hilsen">
+                  Un cordial saludo<br />
+                  <span class="v-bytt"><span class="v-o"><i>Inés Lozano</i></span><span class="v-k"><i>[Persona 5530871]</i></span></span><br />
+                  Gestora de clientes
+                </p>
+              </article>
+            </div>
+            <figcaption class="v-samme-linje">
+              <span class="v-kode">[Persona 4829133]</span>
+              <span>La misma persona recibe siempre el mismo código, en todos los documentos.</span>
+            </figcaption>
+          </figure>
+
+          <ul class="v-tre-ord rise">
+            <li><b>La copia se parece al original.</b> Se mantienen el diseño, las tablas y los logotipos.</li>
+            <li><b>Quien la lee entiende el caso.</b> Solo que no sabe de quién se trata.</li>
+            <li><b>Los originales no se tocan.</b> Diáfano crea archivos nuevos al lado.</li>
+          </ul>
+        </section>
+
+        <!-- ============ 2. De tre tingene på startskjermen ============ -->
+        <section class="v-del v-verktoy" id="verktoy">
+          <div class="v-hode rise">
+            <h2 class="v-tittel">Tres cosas que puede hacer.</h2>
+          </div>
+          <div class="v-kort-rad">
+            <article class="v-kort rise">
+              <img src="/alles-klar/assets/krom/rens.webp" width="512" height="512" alt="" loading="lazy" decoding="async" />
+              <h3>Ocultar</h3>
+              <p>Elija una carpeta o documentos sueltos. Recibirá copias con códigos en lugar de datos personales.</p>
+            </article>
+            <article class="v-kort rise d-60">
+              <img src="/alles-klar/assets/krom/tilbakefor.webp" width="512" height="512" alt="" loading="lazy" decoding="async" />
+              <h3>Restaurar</h3>
+              <p>Convierta los códigos de nuevo en nombres cuando los necesite.</p>
+            </article>
+            <article class="v-kort rise d-120">
+              <img src="/alles-klar/assets/krom/tekst.webp" width="512" height="512" alt="" loading="lazy" decoding="async" />
+              <h3>Herramienta de texto</h3>
+              <p>Escriba o pegue un texto. Se oculta mientras usted mira.</p>
+            </article>
+          </div>
+
+          <!-- Rens, steg for steg. Streken mellom stegene er et skispor. -->
+          <ol class="v-steg rise">
+            <li><b>Elija una carpeta</b><span>O arrástrela a la ventana.</span></li>
+            <li><b>Diáfano lee</b><span>Puede seguir trabajando mientras tanto.</span></li>
+            <li><b>Usted revisa</b><span>Ocultar o dejar.</span></li>
+            <li><b>Diáfano comprueba</b><span>Vuelve a leer cada copia.</span></li>
+            <li><b>Las copias están listas</b><span>En una carpeta propia, al lado.</span></li>
+          </ol>
+        </section>
+
+        <!-- ============ 3. Nøkkelen ============ -->
+        <section class="v-del v-nokkel" id="nokkel">
+          <div class="v-nokkel-inn">
+            <img class="v-nokkel-bilde rise" src="/alles-klar/assets/krom/nokkel-blaa.webp" width="800" height="386" alt="" loading="lazy" decoding="async" />
+            <div class="v-hode rise">
+              <h2 class="v-tittel">Solo la clave convierte los códigos de nuevo en nombres.</h2>
+              <p class="v-ingress">
+                La clave se crea en su computadora la primera vez que abre Diáfano, y solo es suya.
+                Sin ella, un código es solo un código.
+              </p>
+              <!-- Viktig (eieren 11.11.2026): ingen skal tro at alle med Klart kan gjøre om kodene. -->
+              <p class="v-nokkel-bare">
+                <b>Otras personas con Diáfano no pueden convertir sus códigos.</b>
+                Tienen su propia clave, y con ella sus códigos siguen siendo solo códigos.
+              </p>
+            </div>
+
+            <!-- Hvorfor det er nyttig at kodene kan gjøres om: runden ut og hjem igjen. -->
+            <ol class="v-runde rise">
+              <li>
+                <span class="v-runde-nr">1</span>
+                <b>Ocultar</b>
+                <span class="v-linje">Persona afectada: <i class="v-kode lys">[Persona 4829133]</i></span>
+              </li>
+              <li>
+                <span class="v-runde-nr">2</span>
+                <b>Compartir la copia</b>
+                <span class="v-runde-tekst">Con una asesora, otra administración o una herramienta de IA.</span>
+              </li>
+              <li>
+                <span class="v-runde-nr">3</span>
+                <b>Restaurar la respuesta</b>
+                <span class="v-linje">Persona afectada: <i class="v-navn">Lucía Fernández</i></span>
+              </li>
+            </ol>
+
+            <div class="v-nokkel-par rise">
+              <img src="/alles-klar/assets/krom/skrin-blaa.webp" width="640" height="630" alt="" loading="lazy" decoding="async" />
+              <div>
+                <article>
+                  <h3>Guarde bien la clave</h3>
+                  <p>24 palabras en papel o un archivo de clave. Así los códigos siempre podrán volver a ser nombres.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Én nøkkel for hele virksomheten ============ -->
+        <section class="v-del v-kontor" id="virksomhet">
+          <div class="v-hode rise">
+            <h2 class="v-tittel">El mismo código para todos los compañeros.</h2>
+            <p class="v-ingress">
+              Con una clave para toda la organización, Lucía Fernández es el mismo código en todos los
+              computadoras. Una compañera puede restaurar una copia que ha creado usted.
+            </p>
+          </div>
+          <div class="v-nett rise" aria-hidden="true">
+            <img src="/alles-klar/assets/krom/nokkel.webp" width="800" height="386" alt="" loading="lazy" decoding="async" />
+            <div class="v-nett-rad">
+              <p><span>Tramitación</span><i class="v-kode">[Persona 4829133]</i></p>
+              <p><span>Personal</span><i class="v-kode">[Persona 4829133]</i></p>
+              <p><span>Archivo</span><i class="v-kode">[Persona 4829133]</i></p>
+            </div>
+          </div>
+          <ul class="v-tre-ord rise">
+            <li><b>Una persona es la responsable.</b> Crea la clave y la reparte entre los compañeros.</li>
+            <li><b>La clave se envía en dos partes.</b> Un paquete de clave y un código de clave, por separado.</li>
+            <li><b>TI puede fijar reglas comunes.</b> Por ejemplo, qué se oculta siempre.</li>
+          </ul>
+          <!-- Samarbeid på tvers: nøkler fra andre legges inn ved siden av ens egen. -->
+          <div class="v-andres rise">
+            <img src="/alles-klar/assets/krom/nokkel-blaa.webp" width="800" height="386" alt="" loading="lazy" decoding="async" />
+            <div>
+              <h3>También puede añadir claves de otros</h3>
+              <p>
+                Si trabaja con otra organización, esta puede compartir su clave con usted.
+                Así usted restaura sus copias, y ella las suyas si usted comparte la suya.
+                Su propia clave no cambia, y usted decide quién la recibe.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Dette ser Klart etter ============ -->
+        <!-- Oversikten over hva skanningen ser etter. Ansikter står her, som én av gruppene
+             (eieren 11.11.2026), ikke som en egen omtale under kopiformene. -->
+        <section class="v-del v-ser" id="ser-etter">
+          <div class="v-hode rise">
+            <h2 class="v-tittel">Esto es lo que busca Diáfano.</h2>
+            <p class="v-ingress">Diez tipos de datos están activos desde el principio. Usted elige qué incluir.</p>
+          </div>
+          <ul class="v-ser-liste rise">
+            <li><b>Nombres</b><span>Nombres de personas</span></li>
+            <li><b>Números de identidad</b><span><span data-pais-bloco="ar">DNI, CUIL, CUIT, CBU y CVU</span><span data-pais-bloco="cl" hidden>RUN, RUT, ficha clínica y FONASA</span><span data-pais-bloco="co" hidden>cédula, NIT, SISBÉN, EPS y PPT</span></span></li>
+            <li><b>Teléfono y correo</b><span>Números y direcciones</span></li>
+            <li><b>Dirección y lugar</b><span>Calle, código postal y municipio</span></li>
+            <li><b>Sensible</b><span>Salud, sindicato, religión y condenas</span></li>
+            <li><b>Frases privadas</b><span>Frases enteras y notas sobre una persona</span></li>
+            <li><b>Cuentas</b><span data-pais-bloco="ar">CBU, CVU y tarjeta</span><span data-pais-bloco="cl" hidden>Cuenta bancaria y tarjeta</span><span data-pais-bloco="co" hidden>Cuenta bancaria y tarjeta</span></li>
+            <li><b>Secretos</b><span>Contraseñas y claves</span></li>
+            <li><b>Matrículas</b><span>En textos y en imágenes</span></li>
+            <li class="v-ser-ansikt">
+              <b>Caras</b><span>Se pixelan en imágenes y páginas escaneadas</span>
+            </li>
+          </ul>
+          <p class="v-ser-fot rise">El ejemplo de arriba es de <span data-pais-nome>Argentina</span>. Lo que Diáfano reconoce, en el recuadro, cambia con el país.</p>
+          <p class="v-ser-fot rise">
+            Fechas, empleador y números de expediente se activan cuando los necesite.
+            <a class="v-lenke" href="que-detecta.html">Vea qué detecta Diáfano y qué no</a>
+          </p>
+        </section>
+
+        <!-- ============ 4. Du bestemmer ============ -->
+        <section class="v-del v-avgjor" id="du-bestemmer">
+          <div class="v-to">
+            <div class="v-hode rise">
+              <h2 class="v-tittel">Usted decide qué se oculta.</h2>
+              <p class="v-ingress">
+                Diáfano marca lo que encuentra. Si duda, se lo pregunta.
+              </p>
+              <ul class="v-punkter">
+                <li>Un clic en una palabra la oculta en toda la carpeta.</li>
+                <li>Diáfano recuerda lo que usted marca. La siguiente carpeta se lee con sus palabras.</li>
+                <li>Los datos propios de su organización se quedan visibles.</li>
+                <li>Todo se puede deshacer.</li>
+              </ul>
+            </div>
+
+            <!-- Gjennomgangen slik den ser ut i appen: tre slags merker og linjen nederst
+                 som spør. Fargene og strekene er appens (heltrukket, stiplet, prikket). -->
+            <figure class="v-gjennom rise" aria-hidden="true">
+              <div class="v-gjennom-ark">
+                <p>El superior directo es <span class="v-m skjul">Lucas Herrera</span>.</p>
+                <p><span class="v-m uavklart">Rosa</span> recomendó una reincorporación progresiva a partir de mayo.</p>
+                <p>Citas a través del conmutador, en el <span class="v-m staa">11 5555-3344</span>.</p>
+              </div>
+              <div class="v-spor">
+                <p class="v-spor-topp">
+                  <span class="v-kode">Persona 5530871</span>
+                  <b>Pendiente</b>
+                  <span class="v-spor-tall">1 de 5</span>
+                </p>
+                <p class="v-spor-grunn">Está al principio de la frase. ¿Es el nombre o el color «rosa»?</p>
+                <p class="v-spor-knapper">
+                  <span class="v-knapp">Ocultar <kbd>↵</kbd></span>
+                  <span class="v-knapp lys">Dejar <kbd>B</kbd></span>
+                  <span class="v-knapp lys">Siguiente <kbd>→</kbd></span>
+                </p>
+              </div>
+              <p class="v-forklaring">
+                <span><i class="v-m skjul">Aa</i> Se oculta</span>
+                <span><i class="v-m uavklart">Aa</i> Pendiente</span>
+                <span><i class="v-m staa">Aa</i> Se queda visible</span>
+              </p>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ============ 5. Trygt ============ -->
+        <!-- Hytta fra heroen, på nært hold: dokumentene blir hjemme. Bildet er laget i Midjourney
+             med vinterbildet fra heroen som stilreferanse. -->
+        <section class="v-del v-trygt" id="trygt">
+          <figure class="v-plate rise">
+            <img src="/alles-klar/assets/foto/hytte.webp" width="2200" height="1232" alt="Una pequeña cabaña roja en la nieve profunda bajo un cielo azul." loading="lazy" decoding="async" />
+            <figcaption>
+              <h2 class="v-tittel">Los documentos se quedan en la computadora.</h2>
+            </figcaption>
+          </figure>
+          <div class="v-kort-rad">
+            <article class="v-kort v-hvit rise">
+              <img src="/alles-klar/assets/krom/laas.webp" width="720" height="720" alt="" loading="lazy" decoding="async" />
+              <h3>Ningún camino hacia fuera</h3>
+              <p>Diáfano no puede conectarse a internet.</p>
+              <p><a class="v-lenke" href="para-ti.html">El departamento de TI puede comprobarlo</a></p>
+            </article>
+            <article class="v-kort v-hvit rise d-60">
+              <img src="/alles-klar/assets/krom/maskin.webp" width="720" height="720" alt="" loading="lazy" decoding="async" />
+              <h3>La IA va incluida</h3>
+              <p>Va dentro del programa y es pequeña. Basta una computadora de oficina normal, sin tarjeta gráfica.</p>
+            </article>
+            <article class="v-kort v-hvit rise d-120">
+              <img src="/alles-klar/assets/krom/hvelv.webp" width="720" height="720" alt="" loading="lazy" decoding="async" />
+              <h3>Los originales no se tocan</h3>
+              <p>Diáfano solo escribe copias nuevas, en una carpeta propia. Antes de empezar puede crear una copia de seguridad cifrada.</p>
+            </article>
+            <article class="v-kort v-hvit rise d-180">
+              <img src="/alles-klar/assets/krom/lupe.webp" width="720" height="720" alt="" loading="lazy" decoding="async" />
+              <h3>Comprobación antes de crear</h3>
+              <p>Diáfano lee cada copia como lo haría un destinatario. Si queda algo, el archivo no se crea.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ 6. Slik kan kopien se ut ============ -->
+        <section class="v-del v-former" id="kopien">
+          <div class="v-hode rise">
+            <h2 class="v-tittel">Elija cómo queda la copia.</h2>
+            <p class="v-ingress">Cuatro variantes. Usted elige justo antes de crear las copias.</p>
+          </div>
+          <div class="v-form-rad">
+            <article class="v-form rise">
+              <p class="v-form-merke">La más habitual</p>
+              <div class="v-prove">
+                <span>Persona afectada: <i class="v-kode">[Persona 4829133]</i></span>
+                <span class="v-prove-liste">+ lista de códigos al final</span>
+              </div>
+              <h3>Código corto y lista de códigos</h3>
+              <p>Fácil de leer. Reversible con la clave.</p>
+            </article>
+            <article class="v-form rise d-60">
+              <div class="v-prove">
+                <span>Persona afectada: <i class="v-kode lang">[PERSON_VBTF60YD0E-Q7MZ2KXA4RWN]</i></span>
+              </div>
+              <h3>Código completo en el texto</h3>
+              <p>Sin lista. Reversible, pero más difícil de leer.</p>
+            </article>
+            <article class="v-form rise d-120">
+              <div class="v-prove">
+                <span>Persona afectada: <i class="v-kode">[Persona 4829133]</i></span>
+              </div>
+              <h3>Solo etiquetas</h3>
+              <p>Fácil de leer. No reversible.</p>
+            </article>
+            <article class="v-form rise d-180">
+              <div class="v-prove">
+                <span>Persona afectada: <i class="v-sladd"><i><span data-pais-bloco="ar">Ley 27.275, art. 8°, inc. i</span><span data-pais-bloco="cl" hidden>Ley N° 20.285, art. 21 N° 2</span><span data-pais-bloco="co" hidden>Ley 1712 de 2014, art. 18</span></i></i></span>
+              </div>
+              <h3>Tachado en negro (PDF)</h3>
+              <p>Lo que había desaparece para siempre. El fundamento jurídico puede figurar en el recuadro negro.</p>
+            </article>
+          </div>
+
+        </section>
+
+        <!-- ============ 7. Brukes til ============ -->
+        <section class="v-del v-bruk" id="bruk">
+          <div class="v-hode rise">
+            <h2 class="v-tittel">Cuando los documentos salen de la oficina.</h2>
+          </div>
+          <ul class="v-bruk-liste rise">
+            <li><b>Derecho de acceso</b><span>Responder a solicitudes de acceso sin tachar página por página.</span></li>
+            <li><b>Envíos</b><span>A auditores, abogados, proveedores u otras administraciones.</span></li>
+            <li><b>Herramientas de IA</b><span>La misma persona tiene el mismo código, así la herramienta entiende el contexto.</span></li>
+            <li><b>Formación</b><span>Casos reales como ejemplo, sin que nadie sea reconocible.</span></li>
+            <li><b>Datos de prueba</b><span>Documentos realistas para sistemas nuevos.</span></li>
+            <li><b>Estadística</b><span>Aprovechar el contenido sin ver a quién se refiere.</span></li>
+          </ul>
+        </section>
+
+        <!-- ============ Vanlige spørsmål ============ -->
+        <section class="v-del v-spm" id="sporsmal">
+          <div class="v-hode rise">
+            <h2 class="v-tittel">Preguntas frecuentes.</h2>
+          </div>
+          <dl class="v-spm-liste rise">
+            <div>
+              <dt>¿La copia es anónima?</dt>
+              <dd>No. Quien tiene la clave puede convertir los códigos de nuevo en nombres. Elija «Solo etiquetas» o «Tachado en negro (PDF)» si la copia no debe poder revertirse nunca, y léala siempre antes de compartirla.</dd>
+            </div>
+            <div>
+              <dt>¿Pueden otras personas con Diáfano revertir mis códigos?</dt>
+              <dd>No. Los códigos solo se revierten con su clave. Los demás tienen su propia clave, y con ella sus códigos son solo códigos. Si quiere que alguien pueda restaurar sus copias, comparta su clave con esa persona.</dd>
+            </div>
+            <div>
+              <dt>¿Y si pierdo la clave?</dt>
+              <dd>Entonces nadie podrá convertir los códigos de nuevo en nombres. Sus originales no se tocan. Por eso Diáfano le pide que guarde la clave, con 24 palabras en papel o un archivo de clave.</dd>
+            </div>
+            <div>
+              <dt>¿Diáfano necesita internet?</dt>
+              <dd>No. Diáfano nunca se conecta a internet y funciona igual de bien sin conexión.</dd>
+            </div>
+            <div>
+              <dt>¿Funciona en mi computadora?</dt>
+              <dd>Probablemente. Diáfano funciona en computadoras de oficina normales, sin tarjeta gráfica. <a class="v-lenke" href="#maskin">Compruebe su computadora</a></dd>
+            </div>
+            <div>
+              <dt>¿Puede una compañera restaurar una copia que he creado yo?</dt>
+              <dd>Sí, si tienen la misma clave o si la compañera ha añadido la suya.</dd>
+            </div>
+            <div>
+              <dt>¿Diáfano aprende de mí?</dt>
+              <dd>Sí, de lo que usted hace. Si marca un nombre, un apodo o una palabra que Diáfano pasó por alto, lo recuerda y lo oculta en todo lo que lea después. La lista se llama «Ocultar siempre». Está cifrada en su computadora, y puede quitar entradas. No se nos envía nada, y sus documentos no se usan para entrenar ningún modelo.</dd>
+            </div>
+            <div>
+              <dt>¿Y si Diáfano pasa algo por alto?</dt>
+              <dd>Puede pasar. Por eso usted revisa lo que encuentra Diáfano, y Diáfano comprueba cada copia antes de crearla. <a class="v-lenke" href="que-detecta.html">Vea qué detecta Diáfano y qué no</a></dd>
+            </div>
+            <div>
+              <dt>¿Qué pasa con los originales?</dt>
+              <dd>Nada. Diáfano solo escribe archivos nuevos, en una carpeta propia al lado.</dd>
+            </div>
+            <div>
+              <dt>¿Cuánto cuesta?</dt>
+              <dd>Para particulares, Diáfano es gratis. Empresas, municipios y administraciones lo prueban 30 días gratis. Después, la licencia de la organización se pide por correo a diafano@esbjugconsult.com.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- ============ 8. I dybden ============ -->
+        <section class="v-del v-dybde" id="dybde">
+          <div class="v-hode rise">
+            <h2 class="v-tittel">En detalle.</h2>
+            <p class="v-ingress">Para quien quiera saber más. Abra lo que le interese.</p>
+          </div>
+
+          <div class="v-fag rise">
+            <details name="v-dybde">
+              <summary><span>Qué busca Diáfano</span></summary>
+              <div class="v-fag-inn">
+                <p>Usted elige qué busca el análisis. Los diez grupos activos desde el principio están en <a class="v-lenke" href="#ser-etter">Esto es lo que busca Diáfano</a>.</p>
+                <p>Estos se activan cuando los necesite: <b>Fechas</b>, <b>Empleador</b> (organización y identificador de la empresa, que se conserva) y <b>Números de expediente</b>.</p>
+                <p>
+                  <span data-pais-bloco="ar">El CUIL y el CUIT de persona se comprueban con el dígito verificador. El DNI se oculta cuando lleva etiqueta. El CBU y el CVU tienen dígito de control. No hay IBAN.</span><span data-pais-bloco="cl" hidden>El RUN y el RUT se comprueban con el módulo 11 (el dígito puede ser K). La ficha clínica se oculta con la etiqueta. FONASA se identifica con el RUN. No hay IBAN. La Ley 21.719 está publicada y rige desde el 15 de octubre de 2027; hoy rige la Ley 19.628.</span><span data-pais-bloco="co" hidden>La cédula se oculta con la etiqueta, porque no tiene dígito de control. El NIT de persona natural se comprueba con el dígito de verificación. El NIT de empresa se conserva. No hay IBAN.</span>
+                </p>
+                <p>
+                  Los datos propios de su organización se quedan visibles: dirección, conmutador y la cuenta de la empresa. El CUIT, el RUT o el NIT de la persona jurídica se conserva.
+                </p>
+                <p><a class="v-lenke" href="que-detecta.html">Qué detecta Diáfano y qué no</a></p>
+              </div>
+            </details>
+
+            <details name="v-dybde">
+              <summary><span>Qué archivos lee Diáfano y cómo queda la copia</span></summary>
+              <div class="v-fag-inn">
+                <dl class="v-tabell">
+                  <div>
+                    <dt>Word, Excel y PowerPoint</dt>
+                    <dd>El mismo archivo, con los códigos en lugar de los datos. Se mantienen el diseño, los logotipos y las tablas. Se quitan los comentarios, las macros, los archivos incrustados y los datos ocultos de las imágenes.</dd>
+                  </div>
+                  <div>
+                    <dt>PDF, también escaneados</dt>
+                    <dd>Cada página se convierte en una imagen con los códigos pintados sobre los datos. Debajo hay una capa de texto invisible, para que la copia se pueda buscar.</dd>
+                  </div>
+                  <div>
+                    <dt>Imágenes</dt>
+                    <dd>Diáfano lee el texto de la imagen. Los datos se tapan y las caras se pixelan.</dd>
+                  </div>
+                  <div>
+                    <dt>Correo</dt>
+                    <dd>Lee .eml, Outlook (.msg), Apple Mail (.emlx) y .mbox. La copia es un .eml. Los adjuntos se quitan, y la copia lo indica.</dd>
+                  </div>
+                  <div>
+                    <dt>Texto</dt>
+                    <dd>.txt, .md, .csv, .json y .rtf.</dd>
+                  </div>
+                </dl>
+                <p>También se limpian los nombres de archivos y carpetas. Las copias van, junto con un informe, a una carpeta nueva al lado del original, con «-limpio» al final del nombre.</p>
+                <p>Diáfano abre archivos protegidos con contraseña si usted indica la contraseña. Los archivos .ppt antiguos no se pueden leer; Diáfano lo indica.</p>
+              </div>
+            </details>
+
+            <details name="v-dybde">
+              <summary><span>Cómo lee Diáfano los documentos</span></summary>
+              <div class="v-fag-inn">
+                <dl class="v-tabell">
+                  <div>
+                    <dt>Primero, reglas</dt>
+                    <dd>Reglas del país, dígitos de control, listas de nombres y direcciones. Las reglas recorren cada archivo.</dd>
+                  </div>
+                  <div>
+                    <dt>Después, un pequeño modelo de lenguaje en español</dt>
+                    <dd>DistilBERT en español (distilbert-base-es-cased, de Geotrend), ajustado para Diáfano. Valora si una frase revela algo privado sobre una persona. Ocupa unos 250 MB y no necesita tarjeta gráfica.</dd>
+                  </div>
+                  <div>
+                    <dt>Texto en imágenes</dt>
+                    <dd>Las páginas escaneadas y las imágenes se leen con reconocimiento de texto en la computadora.</dd>
+                  </div>
+                  <div>
+                    <dt>Caras</dt>
+                    <dd>Diáfano encuentra las caras y las pixela. También puede dejar una cara visible.</dd>
+                  </div>
+                </dl>
+                <p>Diáfano no tiene chatbot y no envía nada a ningún servicio de IA.</p>
+                <p>También puede abrir una carpeta sin análisis. Entonces usted marca lo que quiere ocultar.</p>
+              </div>
+            </details>
+
+            <details name="v-dybde">
+              <summary><span>Los códigos y la clave</span></summary>
+              <div class="v-fag-inn">
+                <dl class="v-tabell">
+                  <div>
+                    <dt>Números fijos</dt>
+                    <dd>El número del código se calcula a partir de la clave y del dato. Por eso Lucía Fernández es <i class="v-kode">[Persona 4829133]</i> en todas las carpetas y para todos los compañeros con la misma clave.</dd>
+                  </div>
+                  <div>
+                    <dt>El nombre va cifrado en la copia</dt>
+                    <dd>La lista de códigos al final de la copia contiene los códigos completos. En ellos va el texto original, cifrado con AES-SIV. Solo la clave lo vuelve legible. No hay ningún libro de códigos que custodiar.</dd>
+                  </div>
+                  <div>
+                    <dt>Solo su clave</dt>
+                    <dd>Cada instalación genera su propia clave. Otra persona con Diáfano no puede revertir sus códigos: sin su clave son solo códigos, también para nosotros.</dd>
+                  </div>
+                  <div>
+                    <dt>Dónde vive la clave</dt>
+                    <dd>La protege el sistema operativo: en el Mac, el llavero.</dd>
+                  </div>
+                  <div>
+                    <dt>Reserva</dt>
+                    <dd>24 palabras en papel o un archivo de clave, protegido con una frase de contraseña que usted elige.</dd>
+                  </div>
+                  <div>
+                    <dt>En la organización</dt>
+                    <dd>Una persona es responsable de la clave y la reparte a los compañeros como paquete de clave. El paquete y el código de clave se envían por separado. TI puede bloquear la exportación de la clave.</dd>
+                  </div>
+                  <div>
+                    <dt>Claves de otros</dt>
+                    <dd>En «Clave» › Colaboración añade la clave de otra organización. Queda junto a la suya. La copia indica con qué clave se creó, así Diáfano elige la correcta al restaurar.</dd>
+                  </div>
+                  <div>
+                    <dt>Restaurar</dt>
+                    <dd>Diáfano crea una carpeta nueva con «-restaurado» al final del nombre. La copia no se toca. En imágenes y páginas PDF, lo que había bajo los recuadros va cifrado en la copia y se vuelve a colocar.</dd>
+                  </div>
+                </dl>
+                <p>Los códigos no son anonimización. Quien tiene la clave puede revertirlos, así que una copia con códigos sigue conteniendo datos personales (seudonimización según el art. 4.5 del RGPD).</p>
+              </div>
+            </details>
+
+            <details name="v-dybde">
+              <summary><span>Derecho de acceso y tachado</span></summary>
+              <div class="v-fag-inn">
+                <dl class="v-tabell">
+                  <div>
+                    <dt>Tachado en negro (PDF)</dt>
+                    <dd>Cada copia es un PDF con recuadros negros. El resto del texto se puede seguir seleccionando y buscando.</dd>
+                  </div>
+                  <div>
+                    <dt>Fundamento jurídico en el tachado</dt>
+                    <dd>Cada recuadro puede llevar el fundamento en que se basa, por ejemplo «<span data-pais-bloco="ar">Ley 27.275, art. 8°, inc. i</span><span data-pais-bloco="cl" hidden>Ley N° 20.285, art. 21 N° 2</span><span data-pais-bloco="co" hidden>Ley 1712 de 2014, art. 18</span>» o «<span data-pais-bloco="ar">Ley 25.326, art. 7</span><span data-pais-bloco="cl" hidden>Ley 19.628</span><span data-pais-bloco="co" hidden>Ley 1581 de 2012</span>». Los fundamentos completos se escriben en un archivo aparte para la respuesta.</dd>
+                  </div>
+                  <div>
+                    <dt>Dejar visible solo a esta persona</dt>
+                    <dd>Para el acceso de una persona a sus propios datos: mantener a la persona afectada y ocultar a todas las demás.</dd>
+                  </div>
+                  <div>
+                    <dt>Varias versiones de la misma carpeta</dt>
+                    <dd>Una para la persona afectada, otra para la prensa, cada una con sus propios ajustes.</dd>
+                  </div>
+                  <div>
+                    <dt>Difuminar</dt>
+                    <dd>Dibuje un rectángulo, un óvalo o una forma libre sobre parte de una imagen o de una página.</dd>
+                  </div>
+                </dl>
+              </div>
+            </details>
+
+            <details name="v-dybde">
+              <summary><span>Mientras trabaja</span></summary>
+              <div class="v-fag-inn">
+                <dl class="v-tabell">
+                  <div>
+                    <dt>Guardado automático</dt>
+                    <dd>Sus decisiones se guardan cifradas en la computadora. Sigue donde lo dejó.</dd>
+                  </div>
+                  <div>
+                    <dt>Cambios</dt>
+                    <dd>Cada cambio figura en una lista. Deshaga uno o vuelva al estado inicial. La lista se puede guardar como PDF o CSV.</dd>
+                  </div>
+                  <div>
+                    <dt>Sus marcas</dt>
+                    <dd>Lo que usted marca se tiene en cuenta en todas las carpetas y textos. La lista se puede compartir con compañeros.</dd>
+                  </div>
+                  <div>
+                    <dt>Búsqueda</dt>
+                    <dd>Busque en todos los archivos de la carpeta a la vez.</dd>
+                  </div>
+                  <div>
+                    <dt>Copia de seguridad</dt>
+                    <dd>Una copia cifrada de la carpeta, creada antes del análisis. Diáfano se lo recuerda a los 30 días.</dd>
+                  </div>
+                  <div>
+                    <dt>Desde el Finder</dt>
+                    <dd>En el Mac: clic derecho en un archivo o una carpeta y elija «Ocultar con Diáfano».</dd>
+                  </div>
+                </dl>
+              </div>
+            </details>
+
+            <details name="v-dybde">
+              <summary><span>Para TI</span></summary>
+              <div class="v-fag-inn">
+                <dl class="v-tabell">
+                  <div>
+                    <dt>Sin código de red</dt>
+                    <dd>El programa no tiene TLS, no puede resolver nombres en la red y no escucha en ningún puerto. <a class="v-lenke" href="para-ti.html">Comprobaciones que puede hacer usted mismo</a></dd>
+                  </div>
+                  <div>
+                    <dt>Directivas en un archivo</dt>
+                    <dd>Fije qué se oculta siempre, bloquee la variante de copia, exija un análisis y decida si la clave se puede exportar.</dd>
+                  </div>
+                  <div>
+                    <dt>Registro de auditoría</dt>
+                    <dd>Se puede activar. No contiene nombres de archivo ni datos de los documentos.</dd>
+                  </div>
+                  <div>
+                    <dt>Línea de comandos</dt>
+                    <dd><code>diafano clean</code> y <code>diafano restore</code>, con salida en JSON. Diáfano también puede vigilar una carpeta.</dd>
+                  </div>
+                  <div>
+                    <dt>Licencia sin internet</dt>
+                    <dd>Un código firmado que se comprueba en la computadora. Una licencia vale para toda la organización.</dd>
+                  </div>
+                </dl>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ============ Full nerd-out ============ -->
+        <!-- Hele programmet, forklart for den som vil vite hvordan det virker. Veien en fil går
+             står alltid framme; resten åpnes. Tallene og navnene er fra appens kildekode. -->
+        <section class="v-del v-nerd" id="nerd">
+          <div class="v-hode rise">
+            <p class="v-nerd-over">Para los más curiosos</p>
+            <h2 class="v-tittel">Para los amantes de la técnica.</h2>
+            <p class="v-ingress">Todo el recorrido de un archivo por Diáfano y lo que pasa en cada paso.</p>
+          </div>
+
+          <ol class="v-ror rise">
+            <li><b>Leer</b><span>Word, Excel, PDF, correo e imágenes se descomponen en texto y posición en la página.</span></li>
+            <li><b>Reglas</b><span>Patrones, letras y dígitos de control, listas de nombres y de palabras.</span></li>
+            <li><b>Frases</b><span>Un pequeño modelo de lenguaje en español valora frases enteras.</span></li>
+            <li><b>Imágenes</b><span>Reconocimiento de texto y de caras, en la computadora.</span></li>
+            <li><b>Registro</b><span>Los hallazgos se reúnen para toda la carpeta. Misma persona, mismo código.</span></li>
+            <li><b>Usted</b><span>Oculta, deja y decide lo pendiente.</span></li>
+            <li><b>Escribir</b><span>Cada tipo de archivo se reescribe a su manera.</span></li>
+            <li><b>Control</b><span>La copia se vuelve a leer. Si queda algo, se detiene.</span></li>
+          </ol>
+
+          <details class="v-nerd-alt rise">
+            <summary><span><i class="v-nar-lukket">Abrir la sala de máquinas</i><i class="v-nar-aapen">Cerrar la sala de máquinas</i></span></summary>
+            <div class="v-nerd-inn">
+              <article>
+                <h3>Qué hay en el paquete</h3>
+                <p>
+                  Diáfano es un programa de escritorio corriente. La envoltura está escrita en Rust (Tauri), y la ventana
+                  es una vista web con una interfaz en TypeScript. Todo lo necesario va en el archivo de instalación.
+                  No se descarga nada después.
+                </p>
+                <dl class="v-spek">
+                  <div><dt>Motor de reglas</dt><dd>TypeScript. Funciona dentro del programa, sin servidor.</dd></div>
+                  <div><dt>Modelo de frases</dt><dd>DistilBERT en español (distilbert-base-es-cased de Geotrend, Apache 2.0), ajustado para Diáfano, unos 250 MB. Funciona en el procesador, sin tarjeta gráfica.</dd></div>
+                  <div><dt>Texto en imágenes</dt><dd>Apple Vision en el Mac, en español.</dd></div>
+                  <div><dt>Caras</dt><dd>Apple Vision en el Mac.</dd></div>
+                  <div><dt>PDF</dt><dd>PDFium dibuja las páginas y lee la capa de texto.</dd></div>
+                  <div><dt>Ningún modelo de lenguaje grande</dt><dd>Diáfano no tiene LLM ni chatbot. La compilación se detiene si hay uno en el paquete.</dd></div>
+                </dl>
+              </article>
+
+              <article>
+                <h3>Del archivo al hallazgo</h3>
+                <p>
+                  Cada archivo se divide en trozos de texto que saben dónde están: párrafo, celda, cuadro de texto,
+                  encabezado o un punto de una página PDF. Después, tres lectores recorren el texto.
+                </p>
+                <dl class="v-spek">
+                  <div><dt>Las reglas</dt><dd>Los identificadores del país elegido se comprueban con su propio dígito. <span data-pais-bloco="ar">El CUIL y el CUIT de persona se comprueban con el dígito verificador. El DNI se oculta cuando lleva etiqueta. El CBU y el CVU tienen dígito de control. No hay IBAN.</span><span data-pais-bloco="cl" hidden>El RUN y el RUT se comprueban con el módulo 11 (el dígito puede ser K). La ficha clínica se oculta con la etiqueta. FONASA se identifica con el RUN. No hay IBAN. La Ley 21.719 está publicada y rige desde el 15 de octubre de 2027; hoy rige la Ley 19.628.</span><span data-pais-bloco="co" hidden>La cédula se oculta con la etiqueta, porque no tiene dígito de control. El NIT de persona natural se comprueba con el dígito de verificación. El NIT de empresa se conserva. No hay IBAN.</span> Los nombres se encuentran con listas de nombres y por su posición, por ejemplo detrás de «Nombre:» o en una firma.</dd></div>
+                  <div><dt>Palabras sensibles</dt><dd>Una lista de palabras de salud, origen racial, religión, sindicato y datos biométricos, con sus formas de género y número.</dd></div>
+                  <div><dt>El lector de frases</dt><dd>El modelo de lenguaje da a cada frase sobre una persona un valor de lo privada que es. Junto con un lector basado en palabras, eso decide si la frase pasa a ser una «Nota».</dd></div>
+                  <div><dt>Datos propios de la organización</dt><dd>La dirección del membrete, el conmutador, el identificador de la empresa, que se conserva, y su cuenta se reconocen y se quedan visibles. Las direcciones de correo se ocultan igualmente.</dd></div>
+                </dl>
+                <p>
+                  Al final, los hallazgos se reúnen en el registro de la carpeta. «Carmen», «Lucía Fernández» y «CARMEN NAVARRO»
+                  son una sola persona, en todos los archivos. Lo que Diáfano no sabe con seguridad va, con su motivo, a la cola «Pendiente»:
+                  el nombre está al principio de la frase, dos personas se llaman igual o la palabra se añadió después.
+                </p>
+              </article>
+
+              <article>
+                <h3>Los códigos</h3>
+                <p>Un código tiene dos partes. Una dice quién es. La otra es el texto original, cifrado.</p>
+                <p class="v-kodelinje"><code>[PERSON_VBTF60YD0E-J94DW5ZFTYA2GWTWAXFKK0XYBF1KTY19BED6E5TJ832VZ00]</code></p>
+                <dl class="v-spek">
+                  <div><dt>El código de persona</dt><dd>HMAC-SHA256 del tipo y el valor, acortado a diez caracteres. Igual para todas las grafías del mismo nombre, para que una herramienta de IA sepa que es la misma persona.</dd></div>
+                  <div><dt>La parte cifrada</dt><dd>AES-SIV (RFC 5297) del texto tal como estaba. El mismo texto da siempre el mismo código. Un código alterado o creado con otra clave se rechaza. Diáfano nunca inserta nada erróneo.</dd></div>
+                  <div><dt>El número corto</dt><dd>El número de <code>[Persona 4829133]</code> se calcula a partir de la clave y del valor. Por eso es igual en todos las computadoras con la misma clave, sin que se comuniquen entre sí.</dd></div>
+                  <div><dt>La lista de códigos</dt><dd>En la variante de copia habitual, el número corto va en el texto y los códigos completos en una lista al final. Junto con la clave, la lista es todo lo que hace falta para restaurar la copia.</dd></div>
+                </dl>
+              </article>
+
+              <article>
+                <h3>La clave</h3>
+                <dl class="v-spek">
+                  <div><dt>Qué es</dt><dd>32 bytes aleatorios, generados en la computadora la primera vez que se inicia Diáfano. Las subclaves para códigos, números e imágenes se derivan con HKDF-SHA256.</dd></div>
+                  <div><dt>Dónde está</dt><dd>Protegida por el sistema operativo: el llavero y el Secure Enclave en el Mac. La clave se guarda en la parte Rust del programa. La ventana solo la recibe si usted quiere ver las 24 palabras.</dd></div>
+                  <div><dt>24 palabras</dt><dd>La clave se puede anotar como 24 palabras de una lista de 2048.</dd></div>
+                  <div><dt>Archivo de clave</dt><dd>La clave, cifrada con una frase de contraseña de al menos doce caracteres (Argon2id y AES-256-GCM).</dd></div>
+                  <div><dt>Huella de la clave</dt><dd>Un identificador corto como <code>WJ0R-Q3R5</code>. Muestra con qué clave se creó una copia, pero no es la clave.</dd></div>
+                  <div><dt>Varias claves</dt><dd>Si cambia de clave, la antigua se guarda aparte. Al restaurar, Diáfano prueba primero la clave actual y después las anteriores.</dd></div>
+                </dl>
+              </article>
+
+              <article>
+                <h3>Así se escribe la copia</h3>
+                <dl class="v-spek">
+                  <div><dt>Word, Excel, PowerPoint</dt><dd>El archivo es un ZIP con XML. Diáfano sustituye los valores en su sitio, aunque Word haya partido un nombre en varios trozos. Después limpia el archivo: se quitan los comentarios, las macros, los archivos incrustados, la vista previa y los datos ocultos de las imágenes.</dd></div>
+                  <div><dt>PDF</dt><dd>Cada página se dibuja como imagen a 200 ppp, o a 300 si la letra es pequeña. Los códigos se pintan sobre los datos, y el texto limpio va invisible debajo, para que la copia se pueda buscar.</dd></div>
+                  <div><dt>Imágenes</dt><dd>Los recuadros se tapan y las caras se pixelan.</dd></div>
+                  <div><dt>Lo que había debajo</dt><dd>Si la copia debe poder revertirse, Diáfano guarda cifrados en la copia los píxeles originales de cada recuadro (AES-256-GCM). Los programas normales los ignoran.</dd></div>
+                  <div><dt>Correo</dt><dd>La copia es un .eml limpio. Se quitan los encabezados técnicos sobre el recorrido del correo.</dd></div>
+                  <div><dt>Nombres de archivo</dt><dd>Si hay un nombre en el nombre de un archivo o de una carpeta, también se sustituye.</dd></div>
+                </dl>
+              </article>
+
+              <article>
+                <h3>La comprobación antes de crear</h3>
+                <p>
+                  Antes de escribir una copia, Diáfano la lee como lo haría otro programa: cada parte del ZIP,
+                  cada atributo XML, cada objeto del PDF y el texto de cada imagen. Si encuentra algo que debería ocultarse,
+                  o una parte que no puede leer, el archivo no se crea. Usted ve de qué se trata.
+                </p>
+              </article>
+
+              <article>
+                <h3>Qué guarda Diáfano</h3>
+                <dl class="v-spek">
+                  <div><dt>El proyecto</dt><dd>Sus decisiones sobre una carpeta se guardan cifradas en la computadora y quedan fuera de Spotlight y Time Machine. Un proyecto sin usar se descarta a los 30 días.</dd></div>
+                  <div><dt>La copia de seguridad</dt><dd>Una copia de los originales. El contenido está cifrado con AES-256-GCM y solo se puede leer en la computadora donde se creó. Los nombres de archivo no cambian.</dd></div>
+                  <div><dt>Sus marcas</dt><dd>La lista de lo que Diáfano oculta porque usted lo pidió se guarda cifrada.</dd></div>
+                  <div><dt>Los originales</dt><dd>Diáfano solo escribe en carpetas que ha creado él mismo. Cada punto del código que borra o mueve un archivo necesita una justificación escrita; si no, una prueba detiene la compilación.</dd></div>
+                </dl>
+              </article>
+
+              <article>
+                <h3>Lo que no hay</h3>
+                <p>
+                  El programa no tiene TLS, no puede resolver nombres en la red y no escucha en ningún puerto.
+                  No hay cuenta, ni estadísticas de uso, ni informes de errores, ni actualizaciones automáticas.
+                  La licencia es un código firmado (Ed25519) que se comprueba en la computadora.
+                  Lo único que Diáfano hace hacia internet: abre nuestra web en su propio navegador cuando usted hace clic en «Comprar una licencia».
+                </p>
+                <p><a class="v-lenke" href="para-ti.html">Comprobaciones que el departamento de TI puede hacer por sí mismo</a></p>
+              </article>
+            </div>
+          </details>
+        </section>
+
+        <!-- ============ 9. Ansvar ============ -->
+        <section class="v-del v-ansvar" id="ansvar">
+          <div class="v-hode rise">
+            <h2 class="v-tittel">Una herramienta. Sin garantías.</h2>
+          </div>
+          <ul class="v-ansvar-liste rise">
+            <li><b>Diáfano puede pasar algo por alto.</b> Lea las copias antes de compartirlas.</li>
+            <li><b>Los códigos no son anonimización.</b> Quien tiene la clave puede revertirlos.</li>
+            <li><b>La responsabilidad es suya.</b> Diáfano no es asesoramiento jurídico, y usted decide qué se comparte.</li>
+          </ul>
+          <p class="rise"><a class="v-lenke" href="que-detecta.html">Vea qué detecta Diáfano y qué no</a></p>
+        </section>
+
+        <!-- ============ Går Klart på maskinen din? ============ -->
+        <!-- Et praktisk oppslag rett før nedlastingen, ikke et salgspunkt. Søket spør
+             GET /klart/api/maskin?q=… (.worker/klart-maskin.js): en liste hos oss over et par tusen
+             maskiner. Svaret bygger på systemkravene, ikke på at hver modell er prøvd. -->
+        <section class="v-del v-maskin" id="maskin">
+          <div class="v-sjekk rise" data-v-maskin>
+            <h2 id="v-sjekk-tittel">¿Funciona Diáfano en su computadora?</h2>
+            <p class="v-sjekk-om">Diáfano funciona en computadoras de oficina normales. Escriba el suyo y compruébelo.</p>
+            <form class="v-sjekk-felt" role="search" aria-labelledby="v-sjekk-tittel" novalidate>
+              <input type="search" name="q" autocomplete="off" spellcheck="false" maxlength="80" placeholder="Escriba marca y modelo" aria-label="Marca y modelo" />
+            </form>
+            <p class="v-sjekk-forslag">
+              <button type="button" data-v-prov="MacBook Air">MacBook Air</button>
+              <button type="button" data-v-prov="ThinkPad T14">ThinkPad T14</button>
+              <button type="button" data-v-prov="EliteBook 840">EliteBook 840</button>
+              <button type="button" data-v-prov="Latitude 5420">Latitude 5420</button>
+            </p>
+            <p class="v-sjekk-melding" data-v-melding hidden></p>
+            <ul class="v-sjekk-svar" data-v-svar aria-live="polite"></ul>
+            <p class="v-sjekk-fot">
+              ¿No lo encuentra? Diáfano funciona en el Mac desde macOS 13, en el PC con Windows 10 u 11 y en Linux. Recomendamos 8 GB de memoria.
+            </p>
+          </div>
+        </section>
+
+        <!-- ============ 10. Last ned ============ -->
+        <section class="v-hent" id="last-ned">
+          <img class="v-hent-bilde" src="/alles-klar/assets/klart-vinter.jpg" width="1600" height="1067" alt="" loading="lazy" decoding="async" />
+          <div class="v-hent-kort rise">
+            <!-- Samme nedlastingskort som i heroen; vises her når de velger system (forside.js). -->
+            <div class="nedlasting" data-nedlasting hidden aria-live="polite">
+              <div class="nedlasting-topp">
+                <span class="nedlasting-merke" data-merke aria-hidden="true"></span>
+                <div>
+                  <p class="nedlasting-tittel">Diáfano para <span data-os></span></p>
+                  <p class="nedlasting-fil" data-fil></p>
+                </div>
+              </div>
+              <p class="nedlasting-prosent"><span data-prosent>0</span><span class="nedlasting-pst">%</span></p>
+              <p class="nedlasting-status" data-status></p>
+              <div class="nedlasting-ferdig" data-ferdig hidden>
+                <span class="nedlasting-hake" aria-hidden="true"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" pathLength="1" /><path d="M17 29l8 8 15-17" pathLength="1" /></svg></span>
+                <p class="nedlasting-ferdig-tittel">Descargado</p>
+                <p class="nedlasting-neste" data-neste></p>
+              </div>
+              <button type="button" class="nedlasting-tilbake" data-tilbake>Volver</button>
+            </div>
+            <div class="v-hent-inn">
+            <!-- Mobil og nettbrett: samme e-post som i heroen i stedet for nedlastingen (eieren 11.11.2026). -->
+            <div class="mobil-send">
+              <p class="mobil-send-tittel">Diáfano es un programa para computadora.</p>
+              <p class="mobil-send-tekst">Envíese el enlace por correo electrónico y descargue el programa en el Mac, en Windows o en Linux.</p>
+              <a class="btn" href="mailto:?subject=Di%C3%A1fano&amp;body=https%3A%2F%2Fesbjugconsult.com%2Fdiafano%2Fes">Envíemelo</a>
+              <p class="mobil-send-andre">(¿O a otra persona?)</p>
+            </div>
+            <h2>Pruebe Diáfano con una carpeta.</h2>
+            <p class="v-hent-privat"><b>Gratis para particulares.</b></p>
+            <!-- Samme knapper som i heroen (kjennetegnene når man holder over). Ved et klikk
+                 vises nedlastingen vises her i kortet (forside.js). -->
+            <div class="v-hent-knapper get" data-v-hent>
+              <a class="btn ghost os os-win" data-dl="windows" data-rotulo="Windows" href="/diafano/download/ar-windows" download aria-label="Descargar para Windows · Argentina"><span class="os-navn">Windows · <span data-pais-nome>Argentina</span></span></a>
+              <a class="btn ghost os os-mac" data-dl="mac" data-rotulo="Mac" href="/diafano/download/ar-mac" download aria-label="Descargar para Mac · Argentina"><span class="os-glass" aria-hidden="true"></span><span class="os-navn">Mac · <span data-pais-nome>Argentina</span></span></a>
+              <a class="btn ghost os os-lin" data-dl="linux" data-rotulo="Linux" href="/diafano/download/ar-linux" download aria-label="Descargar para Linux · Argentina"><span class="os-figur os-pingvin" aria-hidden="true"><svg viewBox="0 0 24 28" width="24" height="28" focusable="false"><g class="os-pingvin-kropp"><ellipse cx="8.4" cy="26.4" rx="3.3" ry="1.4" fill="#f5a524"/><ellipse cx="15.6" cy="26.4" rx="3.3" ry="1.4" fill="#f5a524"/><ellipse cx="3.9" cy="17" rx="1.9" ry="5.4" transform="rotate(16 3.9 17)" fill="#0f2147"/><ellipse cx="20.1" cy="17" rx="1.9" ry="5.4" transform="rotate(-16 20.1 17)" fill="#0f2147"/><ellipse cx="12" cy="15" rx="8.4" ry="11.2" fill="#0f2147"/><ellipse cx="12" cy="18.4" rx="5.5" ry="7.6" fill="#fff"/><circle cx="9.7" cy="8.6" r="2" fill="#fff"/><circle cx="14.3" cy="8.6" r="2" fill="#fff"/><circle cx="10.1" cy="8.9" r="0.95" fill="#0f2147"/><circle cx="13.9" cy="8.9" r="0.95" fill="#0f2147"/><path d="M9.9 11.4 Q12 10.5 14.1 11.4 Q12 13.9 9.9 11.4Z" fill="#f5a524"/></g></svg></span><span class="os-navn">Linux · <span data-pais-nome>Argentina</span></span></a>
+            </div>
+            <!-- Linux på ARM64 har egen pakke, som på den tyske siden. Samme nedlastingskort (forside.js). -->
+            <p class="v-hent-arm" data-v-hent><a data-dl="linux-arm" data-rotulo="Linux ARM64" href="/diafano/download/ar-linux-arm" download aria-label="Descargar para Linux ARM64 · Argentina">Linux en ARM64 · <span data-pais-nome>Argentina</span> (.deb, 270 MB)</a></p>
+            <p class="v-hent-virk">Para organizaciones: <b>30 días gratis</b>. Sin registro. Después, la licencia se pide por correo a diafano@esbjugconsult.com.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ================= Bunn ================= -->
+    <footer class="v-bunn">
+      <p class="v-bunn-merke"><i>Diáfano</i> <span>de Tidemann Esbjug</span></p>
+      <nav class="v-bunn-lenker" aria-label="Más sobre Diáfano">
+        <a href="que-detecta.html">Qué detecta Diáfano</a>
+        <a href="para-ti.html">Para TI</a>
+        <a href="condiciones/">Condiciones</a>
+        <a href="privacidad/">Privacidad</a>
+      </nav>
+      <nav class="v-bunn-lenker v-bunn-land" aria-label="Otros países">
+        <a href="/klart/" hreflang="no" lang="no">Norge · Klart</a>
+        <a href="/alles-klar/" hreflang="de" lang="de">Deutschland · Alles Klar</a>
+        <a href="/glockenklar/" hreflang="de-AT" lang="de-AT">Österreich · Glockenklar</a>
+        <a href="/frostcopy/" hreflang="en-US" lang="en-US">United States · FrostCopy</a>
+        <a href="/frostcopy-uk/" hreflang="en-GB" lang="en-GB">United Kingdom · FrostCopy UK</a>
+        <a href="/cest-clair/" hreflang="fr" lang="fr">France · C’est Clair</a>
+        <a href="/clair-klaar/" hreflang="nl-BE" lang="nl-BE">België · Belgique · Clair &amp; Klaar</a>
+        <a href="/diafano/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        <a href="/diafano/es/" hreflang="es-419" lang="es-419" aria-current="page">Español (Argentina, Chile, Colombia)</a>
+        <a href="/chiarissimo/" hreflang="it" lang="it">Italia · Chiarissimo</a>
+        <a href="/klip-en-klaar/" hreflang="nl" lang="nl">Nederland · Klip en Klaar</a>
+        <a href="/wszystko-jasne/" hreflang="pl" lang="pl">Polska · Wszystko Jasne</a>
+        <a href="/klappatochklart/" hreflang="sv" lang="sv">Sverige · Klappat och Klart</a>
+        <a href="/krystallklart/" hreflang="da" lang="da">Danmark · Krystallklart</a>
+        <a href="/frostcopy-in/" hreflang="en-IN" lang="en-IN">India · FrostCopy</a>
+      </nav>
+      <p class="v-bunn-liten">Desarrollado en Noruega · Sin asesoramiento jurídico</p>
+    </footer>
+
+    <script src="/diafano/es/forside.js"></script>
+    <script src="/diafano/es/videre.js"></script>
+      <script src="/spiller/spiller.js"></script>
+      <script src="/diafano/es/pais.js"></script>
+  </body>
+</html>

@@ -96,6 +96,8 @@ import utgaveSe from "./utgaver/se.js";
 import utgaveDk from "./utgaver/dk.js";
 import utgaveAt from "./utgaver/at.js";
 import utgaveBe from "./utgaver/be.js";
+import utgaveDiafano from "./utgaver/diafano.js";
+import utgaveIn from "./utgaver/in.js";
 
 const NADE_DAGER = 14; // lisensen varer så mange dager etter at perioden er betalt til
 const MASKINKODE = /^[0-9A-HJKMNP-TV-Z]{4}(-[0-9A-HJKMNP-TV-Z]{4}){3}$/;
@@ -717,7 +719,7 @@ async function deBetalt(request, env, url) {
 // Samme løp som Alles Klar, men koden er felles og alt utgaven har for seg selv (adresse, navn, lisensprefiks,
 // pris og tekstene kunden ser) står i .worker/utgaver/<kode>.js. Se README.md der.
 
-export const UTGAVER = { gb: utgaveGb, fr: utgaveFr, es: utgaveEs, it: utgaveIt, nl: utgaveNl, pl: utgavePl, se: utgaveSe, dk: utgaveDk, at: utgaveAt, be: utgaveBe };
+export const UTGAVER = { gb: utgaveGb, fr: utgaveFr, es: utgaveEs, it: utgaveIt, nl: utgaveNl, pl: utgavePl, se: utgaveSe, dk: utgaveDk, at: utgaveAt, be: utgaveBe, diafano: utgaveDiafano, in: utgaveIn };
 
 /** Utgaver med to språk (Belgia: nederlandsk, og fransk under `u.fr`): bestillingen sier `lang`, og fakturaen og
  * lisens-e-posten skrives på det språket. Uten `u.fr` eller med et annet språk er utgaven som før. */
@@ -734,6 +736,8 @@ export function utgaveFraSti(pathname) {
 
 export async function handleUtgave(request, env, url, u) {
   const sti = url.pathname.slice(`/${u.sti}/api/`.length);
+  // Utgaver uten pris ennå (Diáfano, FrostCopy India): ingen bestilling.
+  if (!u.pris) return json({ error: u.t.ikkeFunnet }, 404);
   try {
     if (sti === "order" && request.method === "POST") return await utBestill(request, env, u);
     if (sti === "paid" && ["GET", "POST"].includes(request.method)) return await utBetalt(request, env, url, u);

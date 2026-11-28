@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es-419">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Diáfano: qué detecta y qué no</title>
+    <meta
+      name="description"
+      content="Un resumen honesto de los datos que Diáfano oculta en sus documentos, de lo que se le escapa con más facilidad y de lo que tiene que revisar usted. Con ejemplos ficticios de Argentina, Chile y Colombia."
+    />
+    <!--
+      Un solo archivo. Sin fuentes, imágenes ni scripts de fuera, como para-ti.html.
+      Tres capas: lo breve y fácil de leer arriba, la lista completa en una tabla y la parte
+      técnica plegada abajo. El contenido describe las reglas del motor para Argentina, Chile y Colombia
+      (noviembre de 2026). Todavía no hay cifras medidas de esta edición, así que la página no da porcentajes.
+    -->
+    <link rel="icon" type="image/png" href="/diafano/favicon.png" />
+    <link rel="stylesheet" href="/diafano/fonts.css" />
+    <link rel="stylesheet" href="/diafano/sider.css" />
+    <link rel="stylesheet" href="/diafano/hva-klart-tar.css" />
+      <link rel="stylesheet" href="/diafano/es/pais.css" />
+  </head>
+  <body>
+    <header class="s-topp">
+      <div class="s-linje-topp">
+        <a class="s-merke" href="./">Diáfano</a>
+        <nav class="s-nav" aria-label="Páginas">
+          <a href="./">Inicio</a>
+          <a href="para-ti.html">Para TI</a>
+          <a href="que-detecta.html" aria-current="page">Qué detecta Diáfano</a>
+          <a href="privacidad/">Privacidad</a>
+        </nav>
+      </div>
+      <div class="s-hode">
+        <p class="s-over">Resumen honesto</p>
+        <h1>Qué detecta Diáfano y qué no</h1>
+        <p class="s-ingress">
+          Diáfano oculta los datos personales en una copia limpia de sus documentos, en su propia computadora.
+          Algunos datos los reconoce con una comprobación matemática; otros, por su forma, por la etiqueta que llevan
+          delante o por las palabras que los rodean. Esta página explica cada caso, empezando por lo más seguro.
+        </p>
+      </div>
+    </header>
+    <div class="pais-velg">
+      <p id="pais-tittel">País</p>
+      <div class="pais-velg-knapper" role="group" aria-labelledby="pais-tittel">
+        <button type="button" data-pais-btn="ar" aria-pressed="true">Argentina</button>
+        <button type="button" data-pais-btn="cl" aria-pressed="false">Chile</button>
+        <button type="button" data-pais-btn="co" aria-pressed="false">Colombia</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <p class="stempel">Válido para Diáfano en la versión de noviembre de 2026. Una sola página para Argentina, Chile y Colombia. El recuadro sigue el país elegido arriba. Todavía no publicamos porcentajes medidos. Todos los ejemplos son ficticios.</p>
+      <p>Ahora los ejemplos son de <span data-pais-nome>Argentina</span>. Municipios, salud, defensoría, estudios jurídicos y contables usan estos datos cada día. El archivo no sale de la computadora.</p>
+      <main>
+        <section id="texto">
+          <h2>Qué reconoce en el texto</h2>
+          <div class="graf"><button type="button" class="rad" aria-describedby="t-0"><span class="navn">Identificador de la persona</span><span class="verdi">Según el país</span><span class="forklaring" id="t-0" role="tooltip"><strong>Cambia con el país elegido</strong>Argentina: DNI con etiqueta, CUIL y CUIT de persona. Chile: RUN y RUT. Colombia: cédula con etiqueta y NIT de persona natural. El recuadro de abajo tiene la cuenta de cada país.<em>El ejemplo largo de la portada es de Argentina: Lucía Fernández, DNI 41.827.365.</em></span></button><button type="button" class="rad" aria-describedby="t-1"><span class="navn">Identificador de la empresa</span><span class="verdi">Se conserva</span><span class="forklaring" id="t-1" role="tooltip"><strong>No es un dato de una persona</strong>El CUIT, el RUT o el NIT de una persona jurídica se queda. Un MEI o un nombre comercial que es solo el nombre de una persona se revisa con ese nombre.<em>30-71482936-6 y 900456123-1 permanecen.</em></span></button><button type="button" class="rad" aria-describedby="t-2"><span class="navn">Cuenta y pago</span><span class="verdi">Con dígito o con etiqueta</span><span class="forklaring" id="t-2" role="tooltip"><strong>Sin IBAN en estos tres países</strong>Argentina comprueba CBU y CVU. Chile y Colombia ocultan la cuenta bancaria con la etiqueta. Un IBAN español no es un identificador de estos países.<em>CBU 0110004400012345678907 es un ejemplo de forma.</em></span></button><button type="button" class="rad" aria-describedby="t-3"><span class="navn">Salud y ficha</span><span class="verdi">Por las palabras</span><span class="forklaring" id="t-3" role="tooltip"><strong>No basta la tarja para enviarlo</strong>Historia clínica, ficha clínica, EPS, diagnóstico. Una tarja no autoriza a entregar el archivo de salud, de un niño o de un caso reservado a un tercero.<em>«Ficha clínica» junto al RUN, o «EPS» junto a la cédula, va a revisión.</em></span></button><button type="button" class="rad" aria-describedby="t-4"><span class="navn">Nombres</span><span class="verdi">Listas y lugar en la frase</span><span class="forklaring" id="t-4" role="tooltip"><strong>La misma persona, el mismo código</strong>Dos apellidos y el mismo código en toda la carpeta. Un apellido solo, sin contexto, puede quedar en la cola de revisión.<em>Lucía Fernández en el informe y en el correo recibe el mismo código.</em></span></button><button type="button" class="rad" aria-describedby="t-5"><span class="navn">Teléfono y correo</span><span class="verdi">Por la forma</span><span class="forklaring" id="t-5" role="tooltip"><strong>Ejemplos ficticios</strong>Teléfono con el indicativo del país elegido y correo en .example o .test. El 11 5555-3344 es de Buenos Aires y es ficticio.<em>lucia.fernandez@example.test se oculta.</em></span></button></div>
+          <div class="pais-caja"><div data-pais-bloco="ar"><h3>Argentina</h3><div class="punkt"><h3>DNI</h3><p>El DNI no tiene dígito propio. Se oculta con etiqueta o cuando los mismos ocho dígitos están dentro de un CUIL válido. Ejemplo ficticio: 41.827.365.</p></div><div class="punkt"><h3>CUIL y CUIT</h3><p>Pesos 5, 4, 3, 2, 7, 6, 5, 4, 3, 2 sobre los diez primeros. Si el resto de dividir por 11 es 0, el dígito es 0. Si es 1, el número se rechaza. Si no, el dígito es 11 menos el resto. Persona: prefijos 20, 23, 24, 27. Empresa (30, 33, 34) se conserva. 20-41827365-9 es válido y ficticio; 27-39284716-8 también, de otra persona ficticia. El CUIT de empresa 30-71482936-6 se conserva.</p></div><div class="punkt"><h3>CBU y CVU</h3><p>El CBU tiene 22 dígitos y dígito de control. Ejemplo de forma: 0110004400012345678907. El CVU de una billetera tiene otra forma, por ejemplo 0000003110000001234562. No hay IBAN.</p></div><div class="punkt"><h3>Ley</h3><p>Los datos sensibles siguen la Ley 25.326, art. 7. El tachado de un pedido de acceso puede citar la Ley 27.275, art. 8°, inc. i. Una ficha con código estable y clave no es «disociación»: quien tiene la clave vuelve al dato.</p></div></div><div data-pais-bloco="cl" hidden><h3>Chile</h3><div class="punkt"><h3>RUN y RUT</h3><p>Módulo 11, pesos 2, 3, 4, 5, 6 y 7 desde la derecha. Si el resultado es 11, el dígito es 0; si es 10, es K. Ejemplo ficticio de persona: 18.765.432-7. El RUT de una persona jurídica se conserva. 11.111.111-1 pasa la cuenta y no se trata como número emitido.</p></div><div class="punkt"><h3>Ficha clínica y FONASA</h3><p>No hay un número de FONASA distinto del RUN: FONASA usa el RUN. La ficha clínica se oculta por la etiqueta y por las palabras de salud. No hay IBAN chileno.</p></div><div class="punkt"><h3>Ley</h3><p>Hoy rige la Ley 19.628. La Ley 21.719 está publicada y entra en vigor el 15 de octubre de 2027; esta página no cita sus artículos como fundamento actual. El tachado de transparencia puede citar la Ley N° 20.285, art. 21 N° 2, con el art. 11 letra e).</p></div></div><div data-pais-bloco="co" hidden><h3>Colombia</h3><div class="punkt"><h3>Cédula</h3><p>La cédula de ciudadanía no tiene dígito de control publicado. Hace falta la etiqueta. Ejemplo de forma, ficticio: 1.023.456.789.</p></div><div class="punkt"><h3>NIT</h3><p>Los pesos, desde la derecha, son 3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67 y 71. El resto de dividir por 11 es el dígito si es 0 o 1; si no, el dígito es 11 menos el resto. Persona natural, ejemplo ficticio: 1023456789-4 y 52345678-3. Empresa, se conserva: 900456123-1. 900456123-2 es inválido. El PPT se menciona solo con etiqueta; no tiene dígito publicado.</p></div><div class="punkt"><h3>Ley</h3><p>Los datos personales siguen la Ley 1581 de 2012. El tachado de una versión pública puede citar la Ley 1712 de 2014, art. 18. No se usa un artículo del RGPD como fundamento local del tachado. SISBÉN, EPS y alcaldías aparecen por la etiqueta del trámite, no por un número mágico.</p></div></div></div>
+        </section>
+        <section id="imagenes">
+          <h2>… y en imágenes y páginas escaneadas</h2>
+          <div class="graf"><button type="button" class="rad" aria-describedby="b-0"><span class="navn">Texto en la imagen</span><span class="verdi">Las mismas reglas</span><span class="forklaring" id="b-0" role="tooltip"><strong>Lee primero, oculta después</strong>Diáfano lee la imagen en la computadora y aplica las reglas del país. Lo que no lee, no lo oculta.<em>En una foto de un formulario, el DNI, el RUN o la cédula se cubren cuando la lectura está completa.</em></span></button><button type="button" class="rad" aria-describedby="b-1"><span class="navn">Caras</span><span class="verdi">Pixeladas</span><span class="forklaring" id="b-1" role="tooltip"><strong>Por defecto</strong>Las caras se pixelan. Una cara pequeña, de perfil o tapada puede pasar sin aviso.<em>Las fotos diminutas de una lista pueden quedar sin pixelar.</em></span></button><button type="button" class="rad" aria-describedby="b-2"><span class="navn">Patente o placa</span><span class="verdi">Si la lectura acierta</span><span class="forklaring" id="b-2" role="tooltip"><strong>Según el país</strong>Argentina y Chile dicen patente; Colombia, placa. El ejemplo argentino AE123QR se cubre cuando el texto de la foto está entero.<em>Una foto de estacionamiento con la patente a medias puede escapar.</em></span></button></div>
+        </section>
+        <section class="bra">
+          <h2><i aria-hidden="true">✓</i> Lo hace bien</h2>
+          <ul>
+            <li>CUIL, CUIT de persona, RUN y NIT de persona natural cuando el dígito cierra.</li>
+            <li>El mismo código para la misma persona en toda la carpeta.</li>
+            <li>Comentarios, control de cambios, propiedades y metadatos de las fotos.</li>
+            <li>Lo de la organización: CUIT, RUT o NIT de la persona jurídica puede quedar.</li>
+            <li>Todo ocurre en su computadora. Los originales no se modifican.</li>
+          </ul>
+        </section>
+        <section class="daarlig">
+          <h2><i aria-hidden="true">!</i> Lo hace peor</h2>
+          <ul>
+            <li>DNI, cédula o ficha sin etiqueta.</li>
+            <li>Apellido solo en medio de una frase.</li>
+            <li>Foto borrosa, sello o letra manuscrita.</li>
+            <li>Un archivo de salud, de un niño o reservado: la tarja no alcanza para enviarlo.</li>
+          </ul>
+        </section>
+        <section class="lesmer">
+          <h2>Más información</h2>
+          <details class="sek ok" id="comprobado">
+            <summary><span class="merke">Con control</span>La cuenta, país por país</summary>
+            <p class="intro">Elija el país. La cuenta de un país no sirve para el documento de otro. Un número válido no se confunde con un número de pedido.</p>
+            <div data-pais-bloco="ar"><h3>Argentina</h3><div class="punkt"><h3>DNI</h3><p>El DNI no tiene dígito propio. Se oculta con etiqueta o cuando los mismos ocho dígitos están dentro de un CUIL válido. Ejemplo ficticio: 41.827.365.</p></div><div class="punkt"><h3>CUIL y CUIT</h3><p>Pesos 5, 4, 3, 2, 7, 6, 5, 4, 3, 2 sobre los diez primeros. Si el resto de dividir por 11 es 0, el dígito es 0. Si es 1, el número se rechaza. Si no, el dígito es 11 menos el resto. Persona: prefijos 20, 23, 24, 27. Empresa (30, 33, 34) se conserva. 20-41827365-9 es válido y ficticio; 27-39284716-8 también, de otra persona ficticia. El CUIT de empresa 30-71482936-6 se conserva.</p></div><div class="punkt"><h3>CBU y CVU</h3><p>El CBU tiene 22 dígitos y dígito de control. Ejemplo de forma: 0110004400012345678907. El CVU de una billetera tiene otra forma, por ejemplo 0000003110000001234562. No hay IBAN.</p></div><div class="punkt"><h3>Ley</h3><p>Los datos sensibles siguen la Ley 25.326, art. 7. El tachado de un pedido de acceso puede citar la Ley 27.275, art. 8°, inc. i. Una ficha con código estable y clave no es «disociación»: quien tiene la clave vuelve al dato.</p></div></div><div data-pais-bloco="cl" hidden><h3>Chile</h3><div class="punkt"><h3>RUN y RUT</h3><p>Módulo 11, pesos 2, 3, 4, 5, 6 y 7 desde la derecha. Si el resultado es 11, el dígito es 0; si es 10, es K. Ejemplo ficticio de persona: 18.765.432-7. El RUT de una persona jurídica se conserva. 11.111.111-1 pasa la cuenta y no se trata como número emitido.</p></div><div class="punkt"><h3>Ficha clínica y FONASA</h3><p>No hay un número de FONASA distinto del RUN: FONASA usa el RUN. La ficha clínica se oculta por la etiqueta y por las palabras de salud. No hay IBAN chileno.</p></div><div class="punkt"><h3>Ley</h3><p>Hoy rige la Ley 19.628. La Ley 21.719 está publicada y entra en vigor el 15 de octubre de 2027; esta página no cita sus artículos como fundamento actual. El tachado de transparencia puede citar la Ley N° 20.285, art. 21 N° 2, con el art. 11 letra e).</p></div></div><div data-pais-bloco="co" hidden><h3>Colombia</h3><div class="punkt"><h3>Cédula</h3><p>La cédula de ciudadanía no tiene dígito de control publicado. Hace falta la etiqueta. Ejemplo de forma, ficticio: 1.023.456.789.</p></div><div class="punkt"><h3>NIT</h3><p>Los pesos, desde la derecha, son 3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67 y 71. El resto de dividir por 11 es el dígito si es 0 o 1; si no, el dígito es 11 menos el resto. Persona natural, ejemplo ficticio: 1023456789-4 y 52345678-3. Empresa, se conserva: 900456123-1. 900456123-2 es inválido. El PPT se menciona solo con etiqueta; no tiene dígito publicado.</p></div><div class="punkt"><h3>Ley</h3><p>Los datos personales siguen la Ley 1581 de 2012. El tachado de una versión pública puede citar la Ley 1712 de 2014, art. 18. No se usa un artículo del RGPD como fundamento local del tachado. SISBÉN, EPS y alcaldías aparecen por la etiqueta del trámite, no por un número mágico.</p></div></div>
+          </details>
+          <details class="sek" id="lista">
+            <summary><span class="merke">Lista</span>Resumen</summary>
+            <table>
+              <thead><tr><th scope="col">Dato</th><th scope="col">Dónde</th><th scope="col">Ejemplo ficticio</th><th scope="col">Fuerza</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">CUIL / CUIT de persona</th><td>Argentina</td><td class="tall">20-41827365-9</td><td><span class="styrke sterk">Control</span></td></tr>
+                <tr><th scope="row">DNI con etiqueta</th><td>Argentina</td><td class="tall">41.827.365</td><td><span class="styrke god">Etiqueta</span></td></tr>
+                <tr><th scope="row">RUN / RUT de persona</th><td>Chile</td><td class="tall">18.765.432-7</td><td><span class="styrke sterk">Control</span></td></tr>
+                <tr><th scope="row">Cédula con etiqueta</th><td>Colombia</td><td class="tall">1.023.456.789</td><td><span class="styrke god">Etiqueta</span></td></tr>
+                <tr><th scope="row">NIT de persona natural</th><td>Colombia</td><td class="tall">1023456789-4</td><td><span class="styrke sterk">Control</span></td></tr>
+                <tr><th scope="row">NIT de empresa</th><td>Colombia</td><td class="tall">900456123-1</td><td><span class="styrke svak">Se conserva</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details class="sek" id="tecnico">
+            <summary><span class="merke">Técnico</span>El motor, en breve</summary>
+            <div class="teknisk-innhold">
+              <p>Reglas con dígito, listas de nombres y un lector de frases. Las imágenes se leen en la computadora. No publicamos porcentajes medidos.</p>
+              <p>El código con clave no es anónimo: quien tiene la clave vuelve al dato. En Argentina eso no es disociación. En Chile no cite la Ley 21.719 como ley vigente antes del 15 de octubre de 2027. En Colombia el fundamento del tachado es la Ley 1712 de 2014, no un artículo del RGPD.</p>
+            </div>
+          </details>
+        </section>
+      </main>
+      <p>Si quiere comprobar que Diáfano no envía nada, las instrucciones están <a href="para-ti.html">en la página para TI</a>.</p>
+      <p class="slutt-linje">Si encuentra algo que Diáfano debía haber ocultado, le agradeceremos que nos lo diga. Actualizamos esta página cuando cambia el motor.</p>
+    </div>
+    <script src="/diafano/hva-klart-tar.js"></script>
+    <footer class="s-bunn">
+      <p class="s-bunn-merke"><i>Diáfano</i> <span>de Tidemann Esbjug</span></p>
+      <nav aria-label="Más sobre Diáfano">
+        <a href="./">Inicio</a>
+        <a href="para-ti.html">Para TI</a>
+        <a href="que-detecta.html">Qué detecta Diáfano</a>
+        <a href="privacidad/">Privacidad</a>
+        <a href="condiciones/">Condiciones</a>
+              <a href="/diafano/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+      </nav>
+    </footer>
+      <script src="/diafano/es/pais.js"></script>
+  </body>
+</html>
