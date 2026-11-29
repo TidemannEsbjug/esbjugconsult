@@ -126,6 +126,10 @@ export default {
       url.pathname = url.pathname.startsWith("/ny/en") ? "/en/" : "/";
       return Response.redirect(url.toString(), 301);
     }
+    // Klart i nettleseren (eieren 29.11.2026): hele programmet kjører hos den besøkende; ingenting av filene,
+    // nøklene eller listene sendes hit. Siden ligger i klart-web/ (bygget fra Klart-web, `vite build --mode web`);
+    // modellene er for store for de statiske filene (25 MiB) og hentes fra R2, klart-nedlasting/klart-web/modell/.
+    if (/^\/klart-web(\/|$)/.test(url.pathname)) return await klartWeb(request, env, ctx, url);
     // Klart bor på /klart/. Filene ligger i mappa GDPR/, men adressen i nettleseren blir stående på
     // /klart/. Gamle lenker til /gdpr, /GDPR, /Klart osv. sendes til /klart/, med spørrestrengen.
     const klart = url.pathname.match(/^\/(?:klart|gdpr)(\/.*)?$/i);
@@ -326,4 +330,62 @@ async function versjonFil(env, sha, sti) {
     return new Response(data, { headers: hoder });
   }
   return env.ASSETS.fetch(new Request(new URL("/" + sti, "https://esbjugconsult.com")));
+}
+
+// Hodene for Klart i nettleseren. connect-src 'self': siden kan bare hente fra dette domenet (modellene), og
+// ingenting kan sendes noe annet sted. COOP/COEP gir crossOriginIsolated, så modellen kan kjøre i flere tråder.
+// 'wasm-unsafe-eval': onnxruntime-web og tesseract.js er WebAssembly. Stiler inline: dokumentvisningen (docx-preview)
+// og React setter style-attributter.
+const KLART_WEB_HODER = {
+  "Strict-Transport-Security": "max-age=31536000",
+  "Content-Security-Policy": [
+    "default-src 'none'", "script-src 'self' 'wasm-unsafe-eval'", "worker-src 'self' blob:", "style-src 'self' 'unsafe-inline'",
+    "font-src 'self' data:", "img-src 'self' data: blob:", "media-src 'self' blob:", "connect-src 'self' blob: data:",
+    "form-action 'none'", "base-uri 'none'", "frame-ancestors 'none'", "manifest-src 'self'",
+  ].join("; "),
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "no-referrer",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Cross-Origin-Embedder-Policy": "require-corp",
+  "Cross-Origin-Resource-Policy": "same-origin",
+};
+const KLART_WEB_TYPER = { onnx: "application/octet-stream", wasm: "application/wasm", json: "application/json", mjs: "text/javascript", js: "text/javascript", gz: "application/gzip", traineddata: "application/octet-stream", bin: "application/octet-stream" };
+
+async function klartWeb(request, env, ctx, url) {
+  if (url.pathname === "/klart-web") { url.pathname = "/klart-web/"; return Response.redirect(url.toString(), 301); }
+  const medWebHoder = (svar, cache) => {
+    const h = new Headers(svar.headers);
+    for (const [n, v] of Object.entries(KLART_WEB_HODER)) h.set(n, v);
+    if (cache) h.set("Cache-Control", cache);
+    return new Response(svar.body, { status: svar.status, statusText: svar.statusText, headers: h });
+  };
+  const modell = url.pathname.match(/^\/klart-web\/modell\/([A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*)$/);
+  if (modell) {
+    if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405 });
+    const obj = await env.KLART_FILER.get("klart-web/modell/" + modell[1], { range: request.headers, onlyIf: request.headers });
+    if (!obj) return medWebHoder(new Response("Not found", { status: 404 }), "no-store");
+    const h = new Headers();
+    obj.writeHttpMetadata(h);
+    h.set("etag", obj.httpEtag);
+    h.set("Accept-Ranges", "bytes");
+    const ext = modell[1].split(".").pop().toLowerCase();
+    h.set("Content-Type", KLART_WEB_TYPER[ext] || "application/octet-stream");
+    if (!("body" in obj) || !obj.body) return medWebHoder(new Response(null, { status: 304, headers: h }), "public, max-age=31536000, immutable");
+    let status = 200;
+    if (obj.range && request.headers.get("Range")) {
+      const r = obj.range; const fra = r.offset ?? 0; const len = r.length ?? (obj.size - fra);
+      h.set("Content-Range", `bytes ${fra}-${fra + len - 1}/${obj.size}`); h.set("Content-Length", String(len)); status = 206;
+    } else h.set("Content-Length", String(obj.size));
+    return medWebHoder(new Response(request.method === "HEAD" ? null : obj.body, { status, headers: h }), "public, max-age=31536000, immutable");
+  }
+  let svar = await env.ASSETS.fetch(request);
+  // Én side: alt som ikke er en fil, får programmet.
+  if (svar.status === 404 && !/\.[a-z0-9]+$/i.test(url.pathname)) {
+    const inn = new URL(url); inn.pathname = "/klart-web/"; svar = await env.ASSETS.fetch(new Request(inn, request));
+  }
+  const side = /\/$|\.html$/.test(url.pathname);
+  if (side && svar.status === 200) try { const visit = pageVisit(request, env, url); if (visit) ctx.waitUntil(visit); } catch {}
+  return medWebHoder(svar, side ? "no-cache" : /\/assets\//.test(url.pathname) ? "public, max-age=31536000, immutable" : null);
 }
