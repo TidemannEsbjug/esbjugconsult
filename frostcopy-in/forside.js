@@ -775,10 +775,10 @@ function nedlastingskort(tekst, kort, knapper) {
   var SIMULER = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]nedlasting=sim\b/.test(location.search);
 
   var SYSTEM = {
-    windows: { navn: "Windows", fil: "FrostCopy.exe", mb: 560, neste: "Open the file to install FrostCopy." },
+    windows: { navn: "Windows", fil: "FrostCopy.exe", mb: 581, neste: "Open the file to install FrostCopy." },
     mac: { navn: "Mac", fil: "FrostCopy.dmg", mb: 576, neste: "Open the file and drag FrostCopy to Applications." },
-    linux: { navn: "Linux", fil: "FrostCopy_0.1.0_amd64.deb", mb: 559, neste: "Open the file to install FrostCopy." },
-    "linux-arm": { navn: "Linux (ARM)", fil: "FrostCopy_0.1.0_arm64.deb", mb: 559, neste: "Open the file to install FrostCopy." },
+    linux: { navn: "Linux", fil: "FrostCopy_0.1.0_amd64.deb", mb: 581, neste: "Open the file to install FrostCopy." },
+    "linux-arm": { navn: "Linux (ARM)", fil: "FrostCopy_0.1.0_arm64.deb", mb: 581, neste: "Open the file to install FrostCopy." },
   };
   var merke = kort.querySelector("[data-merke]");
   var prosentEl = kort.querySelector("[data-prosent]");

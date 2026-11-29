@@ -1,6 +1,6 @@
 // FrostCopy India (en-IN). Pages in frostcopy-in/, served at /frostcopy-in/. The app opens /frostcopy-in/activate.
 // No prices or orders yet (prices are hidden in every edition outside Norway): only routes, downloads and the API's error texts.
-const P = "2026-11-28/in";
+const P = "2026-11-29/in";
 export default {
   kode: "in",
   land: "India",

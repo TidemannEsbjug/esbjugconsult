@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/frostcopy-in/ikon.png" />
+    <title>IT के लिए · FrostCopy भारत</title>
+    <meta
+      name="description"
+      content="वे जाँच जो दिखाती हैं कि FrostCopy नेटवर्क से बात नहीं करता, पैकेज और डिस्क में क्या है, और IT FrostCopy को केंद्र से कैसे चलाता है। कमांड, उम्मीद के जवाब, और हर जाँच से क्या पता चलता है।"
+    />
+    <meta name="robots" content="noindex" />
+    <script src="/frostcopy-in/til-it-tidlig.js"></script>
+    <link rel="stylesheet" href="/frostcopy-in/fonts.css" />
+    <link rel="stylesheet" href="/frostcopy-in/sider.css" />
+    <link rel="stylesheet" href="/frostcopy-in/hi/hi.css" />
+    <link rel="alternate" hreflang="en-IN" href="/frostcopy-in/for-it.html" />
+    <link rel="alternate" hreflang="hi" href="/frostcopy-in/hi/it-ke-liye.html" />
+  </head>
+  <body>
+    <header class="s-topp">
+      <div class="s-linje-topp">
+        <a class="s-merke" href="/frostcopy-in/hi/">FrostCopy</a>
+        <nav class="s-nav" aria-label="पेज">
+          <a href="/frostcopy-in/hi/">मुखपृष्ठ</a>
+          <a href="/frostcopy-in/hi/it-ke-liye.html" aria-current="page">IT के लिए</a>
+          <a href="/frostcopy-in/privacy/">गोपनीयता (अंग्रेज़ी में)</a>
+          <span class="sprak-bytt"><a href="/frostcopy-in/for-it.html" hreflang="en-IN" lang="en">English</a></span>
+        </nav>
+      </div>
+      <div class="s-hode">
+        <p class="s-over">IT विभाग के लिए</p>
+        <h1>हम पर भरोसा न करें। खुद जाँचें।</h1>
+        <p class="s-ingress">
+          FrostCopy वादा करता है कि दस्तावेज़ कंप्यूटर से बाहर नहीं जाते। यहाँ वे कमांड हैं जो यह दिखाती हैं, उन्हें क्या जवाब देना चाहिए, और हर जाँच से असल में क्या पता चलता है।
+        </p>
+      </div>
+    </header>
+
+    <div class="s-kropp">
+      <nav class="s-innhold" aria-label="विषय">
+        <p>इस पेज पर</p>
+        <ol>
+          <li><a href="#kort">संक्षेप में</a></li>
+          <li><a href="#fil">1 क्या यह हमारी फ़ाइल है?</a></li>
+          <li><a href="#signert">2 हस्ताक्षरित और बिना छेड़छाड़?</a></li>
+          <li><a href="#rettigheter">3 इसे क्या करने की अनुमति है?</a></li>
+          <li><a href="#snakker">4 क्या यह किसी से बात करता है?</a></li>
+          <li><a href="#laget">5 यह किससे बना है?</a></li>
+          <li><a href="#steng">खुद रोक दें</a></li>
+          <li><a href="#disk">डिस्क पर क्या है</a></li>
+          <li><a href="#styring">FrostCopy को केंद्र से चलाएँ</a></li>
+          <li><a href="#nokkel">संस्था में चाबी</a></li>
+          <li><a href="#logg">ऑडिट लॉग</a></li>
+          <li><a href="#kommando">कमांड लाइन</a></li>
+          <li><a href="#krypto">क्रिप्टोग्राफ़ी</a></li>
+          <li><a href="#krav">सिस्टम की ज़रूरतें</a></li>
+          <li><a href="#si-fra">कुछ मिला?</a></li>
+        </ol>
+      </nav>
+
+      <main class="s-tekst" id="innhold">
+        <section class="s-kort" id="kort">
+          <h2>संक्षेप में</h2>
+          <ul>
+            <li><b>बाहर निकलने का रास्ता नहीं।</b> प्रोग्राम में TLS नहीं है, वह नेटवर्क पर नाम नहीं ढूँढ सकता और किसी पोर्ट पर नहीं सुनता।</li>
+            <li><b>सब पैकेज में है।</b> इंस्टॉल के बाद कुछ डाउनलोड नहीं होता। कोई अपडेटर नहीं, इस्तेमाल के आँकड़े नहीं, गलती की रिपोर्ट नहीं।</li>
+            <li><b>आप इसे रोक सकते हैं।</b> FrostCopy का सारा बाहर जाने वाला ट्रैफ़िक रोक दें। प्रोग्राम उतना ही अच्छा चलता है।</li>
+            <li><b>आप इसे चला सकते हैं।</b> एक फ़ाइल तय करती है कि उपयोगकर्ता खुद क्या चुन सकते हैं।</li>
+          </ul>
+        </section>
+
+        <div class="s-velg">
+          <p id="velg-tittel">आप कौन सा सिस्टम जाँच रहे हैं?</p>
+          <div class="s-velg-knapper" role="group" aria-labelledby="velg-tittel">
+            <button type="button" data-velg="mac" aria-pressed="false">Mac</button>
+            <button type="button" data-velg="windows" aria-pressed="false">Windows</button>
+          </div>
+        </div>
+        <p class="s-skjult" id="melding" role="status" aria-live="polite"></p>
+
+        <section class="s-del" id="fil">
+          <h2><span class="s-nr">1</span>क्या यह हमारी फ़ाइल है?</h2>
+          <div class="os" data-os="mac" data-navn="Mac">
+            <div class="cmd"><pre>shasum -a 256 ~/Downloads/FrostCopy*.dmg</pre></div>
+          </div>
+          <div class="os" data-os="windows" data-navn="Windows">
+            <div class="cmd"><pre>Get-FileHash "$HOME\Downloads\FrostCopy*.exe"</pre></div>
+          </div>
+          <p class="s-fasit"><b>उम्मीद:</b> अंकों और अक्षरों की लंबी लड़ी इस फ़ाइल की यहाँ दी गई चेकसम जैसी हो। आकार बाइट को 1,048,576 से बाँटकर, निकटतम MB तक।</p>
+          <dl class="s-tabell">
+            <div><dt>FrostCopy.dmg · 576 MB</dt><dd><code>60c7a6a7bd0b138a<wbr />f910fe61f3d88e01<wbr />b3349f8607840edd<wbr />e4b8837b57185871</code></dd></div>
+            <div><dt>FrostCopy.exe · 581 MB</dt><dd><code>9590ba9a27bf7613<wbr />b1e2e6f2c8daaad7<wbr />5933e640129f4b42<wbr />69d9bd490f9ba72a</code></dd></div>
+            <div><dt>FrostCopy_0.1.0_amd64.deb · 581 MB</dt><dd><code>0239f8570174b097<wbr />d77c5150ec569646<wbr />757c861b3574fef0<wbr />cbbbc4d6ecdd7c34</code></dd></div>
+            <div><dt>FrostCopy_0.1.0_arm64.deb · 581 MB</dt><dd><code>dacc9d95f7770ce4<wbr />5a5808d69feb7504<wbr />7a6adef35875fd71<wbr />ce780056f4fa3e7a</code></dd></div>
+          </dl>
+          <p class="s-beviser"><b>पता चलता है:</b> कि फ़ाइल वही है जो हमने जारी की। इससे ज़्यादा नहीं। चेकसम यह नहीं बताती कि प्रोग्राम क्या करता है।</p>
+        </section>
+
+        <section class="s-del" id="signert">
+          <h2><span class="s-nr">2</span>क्या इस पर हमारा हस्ताक्षर है, और यह बिना छेड़छाड़ है?</h2>
+          <div class="os" data-os="mac" data-navn="Mac">
+            <div class="cmd"><pre>codesign -dv --verbose=4 /Applications/FrostCopy.app 2>&amp;1 | grep -E "Format|TeamIdentifier|flags|Notarization"</pre></div>
+            <p class="s-fasit">
+              <b>उम्मीद:</b> <code>Format=app bundle with Mach-O universal (x86_64 arm64)</code>,
+              <code>flags=0x10000(runtime)</code>, <code>Notarization Ticket=stapled</code> और
+              <code>TeamIdentifier=N5BKVM258S</code>।
+            </p>
+            <div class="cmd"><pre>spctl -a -vv /Applications/FrostCopy.app</pre></div>
+            <p class="s-fasit"><b>उम्मीद:</b> <code>accepted</code> और <code>source=Notarized Developer ID</code>।</p>
+            <p>पैकेज में दो और एक्ज़ीक्यूटेबल फ़ाइलें हैं: चाबी संभालने वाला हेल्पर, और PDF लाइब्रेरी। हेल्पर एक बार और है, Contents/Helpers/FrostCopy.app के अंदर। उन्हें भी जाँचें:</p>
+            <div class="cmd"><pre>codesign -dv /Applications/FrostCopy.app/Contents/MacOS/klart-hvelv 2>&amp;1 | grep TeamIdentifier
+codesign -dv /Applications/FrostCopy.app/Contents/Resources/bundled/engine/pdfium/libpdfium.dylib 2>&amp;1 | grep TeamIdentifier</pre></div>
+            <p class="s-fasit"><b>उम्मीद:</b> दोनों पर वही <code>TeamIdentifier=N5BKVM258S</code>।</p>
+          </div>
+          <div class="os" data-os="windows" data-navn="Windows">
+            <p>Windows संस्करण पर ESBJUG CONSULT का हस्ताक्षर है, टाइमस्टैम्प के साथ।</p>
+            <div class="cmd"><pre>Get-AuthenticodeSignature "$HOME\Downloads\FrostCopy*.exe" | Format-List Status, SignerCertificate</pre></div>
+            <p class="s-fasit"><b>उम्मीद:</b> <code>Valid</code>, और <code>SignerCertificate</code> में हमारा नाम, ESBJUG CONSULT।</p>
+          </div>
+          <p class="s-beviser">
+            <b>पता चलता है:</b> कि कोड हमारा है और बाद में बदला नहीं गया। यह दोबारा बनी कॉपी के खिलाफ़ जाँच है। जिसमें नेटवर्क कनेक्शन जोड़ दिया गया हो वह दूसरा प्रोग्राम है, और हस्ताक्षर ही उसे पकड़ता है।
+          </p>
+        </section>
+
+        <section class="s-del" id="rettigheter">
+          <h2><span class="s-nr">3</span>इसे क्या करने की अनुमति है?</h2>
+          <div class="os" data-os="mac" data-navn="Mac">
+            <div class="cmd"><pre>codesign -d --entitlements - --xml /Applications/FrostCopy.app 2>/dev/null | plutil -p -</pre></div>
+            <p class="s-fasit">
+              <b>उम्मीद:</b> पाँच पंक्तियाँ, सब <code>false</code>: <code>automation.apple-events</code>,
+              <code>cs.allow-dyld-environment-variables</code>, <code>cs.allow-jit</code>,
+              <code>cs.allow-unsigned-executable-memory</code> और <code>cs.disable-library-validation</code>। कोई iCloud entitlement नहीं, और न <code>network.client</code> न <code>network.server</code>।
+            </p>
+            <p>
+              <b>यह भी पढ़ें:</b> FrostCopy App Sandbox में नहीं चलता। इसलिए गायब नेटवर्क entitlement सिर्फ़ एक जानकारी है। बिना सैंडबॉक्स macOS उन्हें लागू नहीं करता, और Hardened Runtime वाला प्रोग्राम सिद्धांत में फिर भी कनेक्शन खोल सकता है। हम खुद बताना पसंद करते हैं, बजाय इसके कि आप खुद ढूँढें। जो बात असल में तय करता है वह कदम 4 और 5 हैं, और जो नियम आप खुद लगाते हैं।
+            </p>
+            <p class="s-beviser"><b>पता चलता है:</b> कि प्रोग्राम दूसरे प्रोग्रामों को नियंत्रित नहीं कर सकता, बाहरी कोड लोड नहीं कर सकता, और iCloud तक उसकी पहुँच नहीं है। नेटवर्क के बारे में यह अकेले कुछ साबित नहीं करता।</p>
+          </div>
+          <div class="os" data-os="windows" data-navn="Windows">
+            <p>
+              आम डेस्कटॉप प्रोग्रामों के लिए Windows पर ऐसे entitlement नहीं होते। .exe से इंस्टॉल हुआ प्रोग्राम नेटवर्क की अनुमति नहीं माँगता। उसके पास वह पहले से होती है। इसलिए यहाँ कोई कमांड नहीं है।
+            </p>
+            <p class="s-beviser"><b>पता चलता है:</b> Windows पर कुछ नहीं। रोक नीचे वाला फ़ायरवॉल नियम है, और यह कि प्रोग्राम चुप है, उसकी जाँच कदम 4 है।</p>
+          </div>
+        </section>
+
+        <section class="s-del" id="snakker">
+          <h2><span class="s-nr">4</span>क्या यह किसी से बात करता है?</h2>
+          <p>FrostCopy शुरू करें, एक फ़ोल्डर खोलें और उसे पढ़ने दें। जब वह काम कर रहा हो, कमांड चलाएँ।</p>
+          <div class="os" data-os="mac" data-navn="Mac">
+            <div class="cmd"><pre>pgrep -lx frostcopy; lsof +c 0 -nP -a -i -c frostcopy -c com.apple.WebKit.Networking</pre></div>
+            <p class="s-fasit"><b>उम्मीद:</b> प्रोसेस नंबर और <code>frostcopy</code> वाली एक पंक्ति, और उसके बाद कुछ नहीं। FrostCopy का एक भी TCP या UDP सॉकेट नहीं होता।</p>
+            <p>
+              FrostCopy की विंडो WebKit बनाता है, जो macOS के साथ आता है। WebKit अपने हेल्पर प्रोसेस शुरू करता है, और उनमें से एक का नाम <code>com.apple.WebKit.Networking</code> है। वह कमांड में शामिल है, क्योंकि अगर विंडो कुछ मँगवाती तो वही मँगवाता। वह भी खाली होना चाहिए।
+            </p>
+            <p>
+              अगर फिर भी पंक्तियाँ आएँ, तो शायद Safari, Mail या कोई और WebKit वाला प्रोग्राम खुला है। वे हेल्पर प्रोसेस का नाम साझा करते हैं। उन्हें बंद करके फिर चलाएँ, या प्रोसेस नंबर देखें: FrostCopy के हेल्पर के नंबर FrostCopy के ठीक बाद आते हैं।
+            </p>
+            <p>
+              <code>-a</code> ध्यान से रखें। उसके बिना <code>lsof</code> विकल्पों को “or” पढ़ता है, और सूची में पूरे कंप्यूटर का ट्रैफ़िक आ जाता है। LuLu या Little Snitch वही जवाब देते हैं, अगर आप उसे उस तरह देखना चाहें।
+            </p>
+          </div>
+          <div class="os" data-os="windows" data-navn="Windows">
+            <div class="cmd"><pre>Get-Process frostcopy, tesseract -ErrorAction SilentlyContinue |
+ForEach-Object {
+  "$($_.ProcessName) is running (process $($_.Id))"
+  Get-NetTCPConnection -OwningProcess $_.Id -ErrorAction SilentlyContinue
+  Get-NetUDPEndpoint -OwningProcess $_.Id -ErrorAction SilentlyContinue
+}</pre></div>
+            <p class="s-fasit"><b>उम्मीद:</b> सिर्फ़ वे पंक्तियाँ जो कहती हैं कि <code>frostcopy</code> चल रहा है, और जब FrostCopy तस्वीर पढ़े तब <code>tesseract</code>। पतों और पोर्ट की कोई तालिका नहीं।</p>
+            <p>
+              FrostCopy की विंडो WebView2 बनाता है, जो Microsoft का है और Windows के साथ आता है। वह अलग प्रोसेस में चलता है, <code>msedgewebview2.exe</code>। विंडो की सामग्री कुछ नहीं मँगवा सकती: कदम 5 के नियम उसे रोकते हैं। लेकिन WebView2 खुद Microsoft से बात कर सकता है, मसलन अपने अपडेट के बारे में। वह Microsoft का ट्रैफ़िक है, और उसमें FrostCopy या दस्तावेज़ों का कुछ नहीं होता। अगर आप उसे पूरी तरह चुप चाहें, तो फ़ायरवॉल में दोनों को रोक दें।
+            </p>
+            <p>Resource Monitor (<code>resmon</code>) का Network टैब वही जवाब देता है, अगर आप उसे उस तरह देखना चाहें।</p>
+          </div>
+          <p class="s-beviser"><b>पता चलता है:</b> कि प्रोग्राम, जैसा वह आपके कंप्यूटरों पर चलता है, उसके पास बाहर का रास्ता नहीं है। यह वह जाँच है जिस पर हम खुद सबसे ज़्यादा भरोसा करते हैं।</p>
+        </section>
+
+        <section class="s-del" id="laget">
+          <h2><span class="s-nr">5</span>यह किससे बना है?</h2>
+          <p>Mac पर पूरा पैकेज इंस्टॉल होने पर 379 MB है। इसमें यह सब है:</p>
+          <dl class="s-tabell">
+            <div>
+              <dt><code>MacOS/frostcopy</code></dt>
+              <dd>प्रोग्राम। 111 MB, Intel और Apple दोनों प्रोसेसर के लिए। खोल Rust (Tauri 2) में है, विंडो TypeScript में।</dd>
+            </div>
+            <div>
+              <dt><code>MacOS/klart-hvelv</code></dt>
+              <dd>एक छोटा हेल्पर (0.2 MB) जो कीचेन और Secure Enclave से चाबी को लपेटता और खोलता है।</dd>
+            </div>
+            <div>
+              <dt><code>setning/distilbert-english.onnx</code></dt>
+              <dd>वाक्य मॉडल: distilbert-base-cased पर आधारित और FrostCopy के लिए ढाला गया, 249 MB। यह प्रोसेसर पर चलता है, प्रोग्राम के अंदर। यह अलग प्रोसेस नहीं है। यह अंग्रेज़ी जानता है।</dd>
+            </div>
+            <div>
+              <dt><code>setning/vocab.txt</code></dt>
+              <dd>मॉडल की शब्द सूची, 0.2 MB।</dd>
+            </div>
+            <div>
+              <dt><code>pdfium/libpdfium.dylib</code></dt>
+              <dd>PDFium, वह लाइब्रेरी जो PDF पढ़ती और बनाती है। 15 MB।</dd>
+            </div>
+          </dl>
+          <div class="os" data-os="mac" data-navn="Mac">
+            <div class="cmd"><pre>find /Applications/FrostCopy.app/Contents -type f -size +100k -exec ls -lh {} \;</pre></div>
+            <p class="s-fasit"><b>उम्मीद:</b> ऊपर की पाँच फ़ाइलें, चाबी वाला हेल्पर एक बार और Contents/Helpers के नीचे, लाइसेंस फ़ाइल THIRD-PARTY-CODE.txt और ऐप आइकन। कोई <code>llama-server</code> नहीं, कोई <code>.gguf</code> नहीं, कोई और मॉडल नहीं।</p>
+          </div>
+          <p>
+            प्रोग्राम में TLS नहीं है और कोई HTTP क्लाइंट नहीं जो किसी होस्ट तक पहुँचे। वह किसी पोर्ट पर नहीं सुन सकता, और नेटवर्क पर नाम नहीं ढूँढ सकता। यह आप फ़ाइल में खुद देख सकते हैं:
+          </p>
+          <div class="os" data-os="mac" data-navn="Mac">
+            <div class="cmd"><pre>otool -L /Applications/FrostCopy.app/Contents/MacOS/frostcopy | grep -iE 'curl|CFNetwork|Network\.framework|ssl'
+nm -u /Applications/FrostCopy.app/Contents/MacOS/frostcopy | grep -E '_(bind|listen|accept|getaddrinfo)$'</pre></div>
+            <p class="s-fasit"><b>उम्मीद:</b> दोनों में से कोई पंक्ति नहीं।</p>
+            <p>
+              <b>जो आपको मिलेगा, और वह क्या है:</b> फ़ाइल में <code>socket</code> और <code>connect</code> हैं, और शब्द
+              <code>llama-server</code> भी अंदर है। ये एक स्थानीय भाषा मॉडल के अवशेष हैं जिसे 4 नवंबर 2026 को निकाल दिया गया। जो कोड फ़ाइल सॉकेट पर उससे बात करता था वह अभी भी है, पर पैकेज में शुरू करने को कोई मॉडल नहीं है। शुरू होते समय FrostCopy <code>pgrep</code> से कोई पुराना मॉडल प्रोसेस ढूँढता है जो चलता रह गया हो। मॉनिटरिंग टूल इसे नोटिस करेगा।
+            </p>
+            <p>
+              फ़ाइल <code>CloudKit</code> और <code>CoreData</code> से भी जुड़ी है। वह विंडो लाइब्रेरी से आता है, हमसे नहीं। FrostCopy दोनों का इस्तेमाल नहीं करता, और उसके पास iCloud entitlement नहीं हैं (कदम 3)।
+            </p>
+          </div>
+          <p>अगर आपके पास सोर्स कोड है, तो ये जगहें देखें:</p>
+          <dl class="s-tabell">
+            <div>
+              <dt><code>src-tauri/Cargo.toml</code></dt>
+              <dd>कोई reqwest, hyper, rustls, native-tls या openssl नहीं। <code>tokio</code> बिना <code>net</code> के बनता है। कुछ नाम फिर भी <code>Cargo.lock</code> में हैं, क्योंकि एक लाइब्रेरी में वे मोबाइल के लिए हैं। वे कभी बिल्ड में नहीं आते। इसलिए <code>cargo tree</code> गिनती में है, लॉक फ़ाइल की खोज नहीं।</dd>
+            </div>
+            <div>
+              <dt><code>tauri.conf.json</code></dt>
+              <dd>विंडो का CSP: <code>default-src 'self'</code> और <code>connect-src ipc: http://ipc.localhost</code>। विंडो सिर्फ़ उसी प्रोग्राम से बात कर सकती है जिसके अंदर है। कोई फ़्रेम नहीं, कोई एम्बेडेड ऑब्जेक्ट नहीं, बाहर कोई फ़ॉर्म नहीं। इसके साथ प्रोग्राम अपने से दूर कोई नेविगेशन रोकता है।</dd>
+            </div>
+            <div>
+              <dt><code>capabilities/default.json</code></dt>
+              <dd>विंडो को पते और पाथ खोलने की मनाही है: <code>opener:deny-open-url</code>, <code>deny-open-path</code> और <code>deny-reveal-item-in-dir</code>। कोई http प्लगइन नहीं, कोई अपडेटर नहीं।</dd>
+            </div>
+            <div>
+              <dt><code>scripts/sjekk-nett.sh</code></dt>
+              <dd>हर बिल्ड से पहले चलता है। यह कंपाइल की गई डिपेंडेंसी ग्राफ़ पढ़ता है, पते और Rust कोड में <code>std::net</code> ढूँढता है, और इनमें से कुछ भी मिले तो बिल्ड रोक देता है।</dd>
+            </div>
+          </dl>
+          <div class="cmd" data-hvor="सोर्स कोड वाले फ़ोल्डर में"><pre>cd src-tauri &amp;&amp; cargo tree -e normal | grep -E 'reqwest|hyper|rustls|native-tls|openssl'</pre></div>
+          <p class="s-fasit"><b>उम्मीद:</b> कोई नतीजा नहीं।</p>
+          <p>
+            एक जगह FrostCopy एक वेब पता खोलता है: जब उपयोगकर्ता “Buy a licence” दबाता है, प्रोग्राम सिस्टम से कहता है कि उपयोगकर्ता की अपनी ब्राउज़र में <code>https://esbjugconsult.com/frostcopy-in/activate/?maskin=…</code> खोले। FrostCopy खुद वहाँ नहीं जुड़ता। इस संस्करण का कोई दाम वाला पेज नहीं है। लाइसेंस frostcopy@esbjugconsult.com पर ईमेल से मँगवाया जाता है। <a href="/frostcopy-in/activate/">लाइसेंस कोड डालें (अंग्रेज़ी पेज)</a>। पते में मशीन कोड कंप्यूटर की ID का SHA-256 है, और वह उपयोगकर्ता या दस्तावेज़ों के बारे में कुछ नहीं बताता।
+          </p>
+          <h3>वे लाइब्रेरी जो दस्तावेज़ पढ़ती हैं</h3>
+          <p>इन्हें ऐसी फ़ाइलें मिलती हैं जो आपने खुद नहीं बनाईं, इसलिए इन्हें जानना उपयोगी है:</p>
+          <dl class="s-tabell">
+            <div><dt>PDF</dt><dd>PDFium 158, pdf.js 4.10.38 और pdf-lib 1.17.1। pdf.js बिना <code>eval</code> के चलता है।</dd></div>
+            <div><dt>Word</dt><dd>JSZip 3.10.1 और docx-preview 0.4.1।</dd></div>
+            <div><dt>Excel</dt><dd>SheetJS (xlsx) 0.18.5।</dd></div>
+            <div><dt>तस्वीरें</dt><dd>Mac पर Apple Vision। Windows पर Windows की अपनी टेक्स्ट पहचान और Tesseract 5। Linux पर Tesseract। Tesseract अंग्रेज़ी और हिन्दी पढ़ता है। स्कैन किए हिन्दी और मराठी पेज पढ़े जाते हैं। तमिल, बंगाली और तेलुगु अभी नहीं।</dd></div>
+            <div><dt>वाक्य</dt><dd>ढाला गया distilbert-base-cased, tract-onnx 0.23 से। यह अंग्रेज़ी जानता है।</dd></div>
+          </dl>
+          <p class="s-beviser"><b>पता चलता है:</b> कि प्रोग्राम में ऐसा कोई कोड नहीं जो कुछ भेज सके। सोर्स हो तो आप खुद बिल्ड करके मिला सकते हैं।</p>
+        </section>
+
+        <section class="s-del" id="steng">
+          <h2>खुद रोक दें</h2>
+          <p>हम पर भरोसा न करें। फ़ायरवॉल या MDM में FrostCopy का बाहर जाने वाला ट्रैफ़िक रोक दें। प्रोग्राम उतना ही अच्छा चलता है। इसे ऐसे बनाने का पूरा मकसद यही है।</p>
+          <div class="os" data-os="mac" data-navn="Mac">
+            <p>macOS का अपना फ़ायरवॉल सिर्फ़ अंदर आने वाला ट्रैफ़िक रोकता है। पाथ अपने MDM के नेटवर्क फ़िल्टर के नियम में डालें, या LuLu या Little Snitch में:</p>
+            <div class="cmd" data-hvor="पाथ"><pre>/Applications/FrostCopy.app/Contents/MacOS/frostcopy</pre></div>
+          </div>
+          <div class="os" data-os="windows" data-navn="Windows">
+            <p>इंस्टॉलर (.exe) नियम खुद जोड़ने की कोशिश करता है। यह देखें कि वह है या नहीं:</p>
+            <div class="cmd"><pre>Get-NetFirewallRule -DisplayName "FrostCopy*" | Get-NetFirewallApplicationFilter</pre></div>
+            <p class="s-fasit"><b>उम्मीद:</b> “FrostCopy - block outbound” नाम का एक नियम, <code>frostcopy.exe</code> के पाथ के साथ।</p>
+            <p>अगर वह न हो, तो ऐसे जोड़ें, PowerShell में एडमिनिस्ट्रेटर बनकर:</p>
+            <div class="cmd"><pre>New-NetFirewallRule -DisplayName "FrostCopy - block outbound" `
+  -Direction Outbound -Action Block -Profile Any `
+  -Program (Get-Process frostcopy).Path</pre></div>
+            <p>
+              FrostCopy खुला हो तब चलाएँ, और कमांड पाथ खुद ढूँढ लेती है। <code>tesseract.exe</code> को भी शामिल करें, जो FrostCopy के नीचे <code>bundled</code> फ़ोल्डर में है। वह अलग एक्ज़ीक्यूटेबल फ़ाइल है। Intune से: Endpoint security के फ़ायरवॉल पॉलिसी में वही नियम बनाएँ।
+            </p>
+          </div>
+          <p>जब नियम आपका हो, ऊपर की बातों के लिए हमारा कहना काफी नहीं रहता।</p>
+        </section>
+
+        <section class="s-del" id="disk">
+          <h2>डिस्क पर क्या है</h2>
+          <p>
+            FrostCopy अपना सब कुछ हर उपयोगकर्ता की एक फ़ोल्डर में रखता है। Mac पर यह
+            <code>~/Library/Application Support/in.frostcopy.app/</code> है, Windows पर
+            <code>%APPDATA%\in.frostcopy.app\</code>।
+          </p>
+          <dl class="s-tabell">
+            <div>
+              <dt><code>prosjekter/</code></dt>
+              <dd>हर फ़ोल्डर में उपयोगकर्ता ने जो तय किया, और जो टेक्स्ट FrostCopy ने फ़ाइलों से पढ़ा। दूसरा निजी जानकारी है। सब AES-256-GCM से एन्क्रिप्टेड है, और फ़ोल्डरों के नाम ऐसे हैं कि उनसे पाथ वापस नहीं पढ़ा जा सकता। जो प्रोजेक्ट इस्तेमाल न हो वह 30 दिन बाद भूल दिया जाता है।</dd>
+            </div>
+            <div>
+              <dt><code>pseudonym/</code></dt>
+              <dd>चाबी (Mac पर <code>nokkel.nokkelring</code>, Windows पर <code>nokkel.dpapi</code>), जो पुरानी चाबियाँ एक तरफ रखी गईं, और नंबर बुक। नंबर बुक कोड को नंबर से जोड़ती है और उसमें नाम नहीं होते।</dd>
+            </div>
+            <div>
+              <dt><code>secure-enclave.nokkel</code></dt>
+              <dd>जिन Mac पर Secure Enclave है: चिप की एक चाबी का हवाला। दूसरे कंप्यूटर पर यह बेकार है।</dd>
+            </div>
+            <div>
+              <dt><code>ror/</code></dt>
+              <dd>उपयोगकर्ता के अपने निशान और टेक्स्ट टूल के टेक्स्ट। एन्क्रिप्टेड।</dd>
+            </div>
+            <div>
+              <dt><code>sikkerhetskopier/</code></dt>
+              <dd>मूल फ़ाइलों की कॉपी, स्कैन से पहले, जब उपयोगकर्ता माँगे। हर फ़ाइल की सामग्री AES-256-GCM से एन्क्रिप्टेड है। <b>फ़ाइल और फ़ोल्डर के नाम सादे टेक्स्ट में हैं।</b> कॉपी अपने आप नहीं मिटतीं। 30 दिन बाद FrostCopy उपयोगकर्ता को याद दिलाता है।</dd>
+            </div>
+            <div>
+              <dt><code>revisjon/</code></dt>
+              <dd>ऑडिट लॉग, जब वह चालू हो। हर महीने एक फ़ाइल, पिछले 13 महीने।</dd>
+            </div>
+            <div>
+              <dt>तीन छोटी फ़ाइलें</dt>
+              <dd><code>aktivering.json</code> (लाइसेंस कोड), <code>innstillinger.json</code> और <code>vindu.json</code>। एन्क्रिप्टेड नहीं, और दस्तावेज़ों का कुछ नहीं।</dd>
+            </div>
+          </dl>
+          <h3>चाबियाँ कैसे बची रहती हैं</h3>
+          <p>
+            Mac पर चाबी एक और चाबी से लिपटी होती है जो कीचेन में है (सर्विस
+            <code>no.klart.pseudonym.in.frostcopy.app</code>), और जहाँ Secure Enclave हो वहाँ उससे भी। Windows पर उपयोगकर्ता का DPAPI लगता है। यह दूसरे उपयोगकर्ता से बचाता है, और खोई हुई डिस्क से भी। यह ऐसे प्रोग्राम से नहीं बचाता जो उसी उपयोगकर्ता की तरह चले। कीचेन और DPAPI दोनों की यही सीमा है, और यह आपको पता होना चाहिए।
+          </p>
+          <h3>बैकअप और खोज</h3>
+          <p>
+            <code>prosjekter/</code>, <code>sikkerhetskopier/</code> और <code>revisjon/</code> Spotlight और Time Machine से बाहर रहते हैं (और Windows Search से भी)। <code>ror/</code> और <code>pseudonym/</code> Time Machine में शामिल हैं। वे एन्क्रिप्टेड हैं, और चाबी फ़ाइल सिर्फ़ उसी कंप्यूटर की कीचेन से खुलती है जहाँ से आई।
+          </p>
+          <h3>FrostCopy सिस्टम में क्या जोड़ता है</h3>
+          <dl class="s-tabell">
+            <div><dt>Finder की सर्विस</dt><dd>Mac पर शुरू होते समय FrostCopy <code>~/Library/Services/</code> में चार सर्विस लिखता है: “Clean with FrostCopy”, “Restore with FrostCopy”, “Clean Text with FrostCopy” और “Restore Text with FrostCopy”। आखिरी दो दूसरे प्रोग्रामों से चुना टेक्स्ट लेती हैं। पॉलिसी में <code>"kommandolinje": false</code> हो तो चारों हट जाती हैं।</dd></div>
+            <div><dt>पते और फ़ाइल प्रकार</dt><dd>FrostCopy <code>frostcopy://</code> लिंक लेता है, और फ़ाइल प्रकार <code>.frostcopylicense</code> और <code>.frostcopymarks</code>। एक लिंक लाइसेंस सुझा सकता है। उपयोगकर्ता से हमेशा पूछा जाता है, और चाबी पैकेज को फिर भी अपना कोड चाहिए।</dd></div>
+            <div><dt>बैकग्राउंड में कुछ नहीं</dt><dd>कोई सर्विस नहीं, कोई स्टार्टअप एंट्री नहीं, और विंडो बंद होने पर कोई प्रोसेस नहीं रहता।</dd></div>
+            <div><dt>आपकी मॉनिटरिंग क्या देखेगी</dt><dd>FrostCopy सिस्टम के कुछ छोटे हेल्पर शुरू करता है: <code>klart-hvelv</code> (चाबी), <code>ioreg</code> (मशीन कोड), <code>id</code> और <code>scutil</code> (बदलावों की सूची के लिए उपयोगकर्ता और कंप्यूटर का नाम), <code>tmutil</code> (फ़ोल्डरों को Time Machine से बाहर रखना), <code>open</code> (कॉपी फ़ोल्डर दिखाना) और <code>osascript</code> (नोटिफ़िकेशन)।</dd></div>
+          </dl>
+          <h3>सब हटाएँ</h3>
+          <div class="os" data-os="mac" data-navn="Mac">
+            <p>प्रोग्राम मिटाएँ, और फिर यह:</p>
+            <div class="cmd"><pre>rm -rf ~/Library/Application\ Support/in.frostcopy.app ~/Library/WebKit/in.frostcopy.app ~/Library/Caches/in.frostcopy.app
+rm -f ~/Library/Preferences/in.frostcopy.app.plist
+rm -rf ~/Library/Services/*FrostCopy.workflow
+security delete-generic-password -s no.klart.pseudonym.in.frostcopy.app</pre></div>
+          </div>
+          <div class="os" data-os="windows" data-navn="Windows">
+            <p>प्रोग्राम अनइंस्टॉल करें, और फिर <code>%APPDATA%\in.frostcopy.app\</code>, <code>%LOCALAPPDATA%\in.frostcopy.app\</code> और <code>%ProgramData%\FrostCopy\</code> मिटाएँ।</p>
+          </div>
+          <p class="s-notis varsel">
+            <b>पहले चाबी सुरक्षित रखें।</b> अगर डेटा फ़ोल्डर चाबी लिखे जाने या चाबी फ़ाइल बनने से पहले मिट जाए, तो कोड वाली कोई कॉपी कभी वापस नहीं आ सकती।
+          </p>
+        </section>
+
+        <section class="s-del" id="styring">
+          <h2>FrostCopy को केंद्र से चलाएँ</h2>
+          <p>
+            एक फ़ाइल तय करती है कि उपयोगकर्ता वरना क्या चुनता। इसे MDM, Intune, ग्रुप पॉलिसी या स्क्रिप्ट से लगाएँ। दोनों जगहें लिखने के लिए एडमिनिस्ट्रेटर चाहिए, इसलिए उपयोगकर्ता आपकी लॉक की हुई बात नहीं खोल सकता। इस संस्करण में फ़ाइल का नाम और फ़ील्ड के नाम नॉर्वेजियन हैं।
+          </p>
+          <dl class="s-tabell">
+            <div><dt>Mac</dt><dd><code>/Library/Application Support/FrostCopy/retningslinjer.json</code></dd></div>
+            <div><dt>Windows</dt><dd><code>%ProgramData%\FrostCopy\retningslinjer.json</code></dd></div>
+          </dl>
+          <div class="cmd" data-hvor="retningslinjer.json"><pre>{
+  "versjon": 1,
+  "virksomhet": "Acme Ltd",
+  "alltidSkjult": ["navn", "fnr", "helse"],
+  "kodeform": "kort",
+  "ansikterAlltid": true,
+  "utenSkanning": false,
+  "glemEtterDager": 30,
+  "revisjonslogg": true,
+  "nokkelEksport": false
+}</pre></div>
+          <dl class="s-tabell">
+            <div><dt><code>versjon</code></dt><dd>ज़रूरी। सिर्फ़ <code>1</code> है।</dd></div>
+            <div><dt><code>virksomhet</code></dt><dd>जो लॉक है उसके बगल में यह नाम दिखता है: “Set by Acme Ltd”।</dd></div>
+            <div><dt><code>alltidSkjult</code></dt><dd>वे समूह जो हमेशा छिपे रहते हैं। उन्हें बंद नहीं किया जा सकता, और उनमें कुछ भी “रहने दें” नहीं हो सकता। समूहों के नाम हैं <code>navn</code>, <code>fnr</code>, <code>kontakt</code>, <code>helse</code>, <code>setninger</code>, <code>skilt</code>, <code>penger</code>, <code>hemmelig</code>, <code>sted</code>, <code>dato</code>, <code>org</code> और <code>sak</code>।</dd></div>
+            <div><dt><code>standardGrupper</code></dt><dd>वे समूह जो फ़ोल्डर पहली बार खुलने पर चालू होते हैं। इसके बिना: FrostCopy के अपने।</dd></div>
+            <div><dt><code>kodeform</code></dt><dd><code>lapp</code>, <code>kort</code> या <code>full</code>। इसके बिना: उपयोगकर्ता चुनता है।</dd></div>
+            <div><dt><code>ansikterAlltid</code></dt><dd>चेहरे हमेशा पिक्सेल होते हैं, और किसी को रहने नहीं दिया जा सकता।</dd></div>
+            <div><dt><code>utenSkanning</code></dt><dd><code>false</code> का मतलब है कि FrostCopy फ़ाइलें हमेशा पढ़ता है। शुरू से उपयोगकर्ता सब हाथ से भी चिह्नित कर सकता है।</dd></div>
+            <div><dt><code>prosjekter</code></dt><dd><code>false</code>: FrostCopy सत्रों के बीच फ़ोल्डरों के बारे में कुछ याद नहीं रखता।</dd></div>
+            <div><dt><code>glemEtterDager</code></dt><dd>बिना इस्तेमाल का प्रोजेक्ट कितने दिन रहे, 1 से 365। शुरू का मान 30 है।</dd></div>
+            <div><dt><code>kommandolinje</code></dt><dd><code>false</code> कमांड लाइन और देखी जाने वाली फ़ोल्डर बंद कर देता है।</dd></div>
+            <div><dt><code>revisjonslogg</code></dt><dd>लॉग चालू करता है। <code>revisjonsmappe</code> शेयर्ड ड्राइव पर एक कॉपी भी देता है।</dd></div>
+            <div><dt><code>rapportJson</code></dt><dd>हर कॉपी फ़ोल्डर में <code>rapport.txt</code> के बगल में <code>rapport.json</code> लिखता है।</dd></div>
+            <div><dt><code>nokkelEksport</code></dt><dd><code>false</code>: कोई चाबी को शब्दों या फ़ाइल के रूप में बाहर नहीं निकाल सकता। नए कंप्यूटर चाबी मैनेजर से जुड़ते हैं।</dd></div>
+          </dl>
+          <p>
+            लाइसेंस उसके बगल में रह सकता है, <code>licence.frostcopy</code> में। तब किसी उपयोगकर्ता को कुछ चिपकाना नहीं पड़ता। अगर उपयोगकर्ता के पास अपना वैध लाइसेंस हो, तो वही पहले आता है।
+          </p>
+          <p class="s-notis varsel">
+            <b>अगर फ़ाइल पढ़ी न जा सके, FrostCopy शुरू नहीं होता।</b> एक टाइपो, अनजाना फ़ील्ड या अनुमति से बाहर का मान इस नतीजे पर नहीं ले जा सकता कि FrostCopy आपके तय से कम साफ़ करे। गलती का संदेश बताता है कि बात किस फ़ील्ड की है।
+          </p>
+        </section>
+
+        <section class="s-del" id="nokkel">
+          <h2>संस्था में चाबी</h2>
+          <p>
+            कॉपी के कोड सिर्फ़ चाबी से नाम बन सकते हैं। संस्था में सबके पास एक ही चाबी होनी चाहिए। नहीं तो एक ही व्यक्ति को अलग सहकर्मियों के साथ अलग कोड मिलते हैं।
+          </p>
+          <dl class="s-tabell">
+            <div><dt>चाबी मैनेजर</dt><dd>संस्था की चाबी बनाता है, बाँटता है और सहकर्मियों को जोड़ता है।</dd></div>
+            <div><dt>सदस्य</dt><dd>चाबी इस्तेमाल करता है। प्रोग्राम सदस्य को चाबी बाहर निकालने नहीं देता। यह प्रोग्राम का नियम है, क्रिप्टोग्राफ़ी नहीं: कंप्यूटर के पास पूरी चाबी होती है।</dd></div>
+            <div><dt>चाबी पैकेज</dt><dd>बारह अक्षरों के चाबी कोड से एन्क्रिप्टेड चाबी (Argon2id और AES-256-GCM)। पैकेज और कोड अलग भेजे जाते हैं। कोड कई बार इस्तेमाल हो सकता है, इसलिए उसे चाबी की तरह रखें।</dd></div>
+            <div><dt>बिना नेटवर्क के जोड़ना</dt><dd>सहकर्मी का कंप्यूटर एक अनुरोध बनाता है। चाबी मैनेजर एक एनरोलमेंट से जवाब देता है जिसे सिर्फ़ वही कंप्यूटर खोल सकता है (X25519)। छह अंकों का चेक कोड ज़ोर से पढ़ा जाता है, ताकि दोनों जानें कि वे सही कंप्यूटर से बात कर रहे हैं।</dd></div>
+            <div><dt>वापसी</dt><dd>कागज़ पर 24 शब्द, या पासफ़्रेज़ से बंद चाबी फ़ाइल (Argon2id और AES-256-GCM)।</dd></div>
+          </dl>
+          <p class="s-notis varsel">
+            <b>चुपचाप रोलआउट की कीमत है।</b> आप चाबी पैकेज को <code>retningslinjer.json</code> के बगल में रख सकते हैं
+            और चाबी कोड फ़ाइल में लिख सकते हैं (<code>nokkelkode</code>)। तब FrostCopy उपयोगकर्ता के कुछ किए बिना चाबी इस्तेमाल करने लगता है। तब चाबी फ़ोल्डर से ज़्यादा सुरक्षित नहीं रहती: जो दोनों फ़ाइलें पढ़ सके उसके पास संस्था की चाबी है।
+          </p>
+        </section>
+
+        <section class="s-del" id="logg">
+          <h2>ऑडिट लॉग</h2>
+          <p>
+            लॉग बताता है FrostCopy ने क्या किया, कब और किसने। इसमें दस्तावेज़ों का कुछ नहीं: कोई फ़ाइल नाम नहीं, कोई पाथ नहीं और कोई मान नहीं। यह तब तक बंद रहता है जब तक आप
+            <code>"revisjonslogg": true</code> से चालू न करें।
+          </p>
+          <div class="cmd" data-hvor="लॉग की एक पंक्ति"><pre>{"format":1,"tid":"2026-11-05T11:50:25.332Z","hendelse":"rens","via":"kommandolinjen",
+ "kilde":"DXmRKTRw4ZJMiUixyVeUYA","filer":18,"skrevet":14,"ikkeLevert":4,"steder":193,
+ "skjult":{"person":140,"fnr":19,"health":25},"kodeform":"kort","grupper":["helse","navn","fnr"],
+ "ansikter":true,"gjennomgått":false,"bruker":"olivia","maskin":"OLIVIA-MAC","klart":"0.1.0"}</pre></div>
+          <dl class="s-tabell">
+            <div><dt><code>hendelse</code></dt><dd><code>rens</code>, <code>prøve</code>, <code>skann</code>, <code>glem</code>, <code>tilbake</code> या <code>logg</code> (बदलावों की सूची निकाल दी गई)।</dd></div>
+            <div><dt><code>via</code></dt><dd><code>appen</code>, <code>kommandolinjen</code> या <code>vaktmappen</code>।</dd></div>
+            <div><dt><code>kilde</code></dt><dd>फ़ोल्डर की एक फिंगरप्रिंट, कंप्यूटर की चाबी से बनी। उसी कंप्यूटर पर एक ही केस की हर पंक्ति में वही मान होता है, पर पाथ उससे नहीं पढ़ा जा सकता। दूसरा कंप्यूटर उसी फ़ोल्डर के लिए दूसरा मान देता है।</dd></div>
+            <div><dt><code>bruker</code>, <code>maskin</code>, <code>tid</code></dt><dd>प्रोग्राम खुद सेट करता है, विंडो कभी नहीं।</dd></div>
+            <div><dt>कहाँ</dt><dd>डेटा फ़ोल्डर में <code>revisjon/YYYY-MM.jsonl</code>। <code>revisjonsmappe</code> के साथ शेयर्ड ड्राइव पर <code>&lt;maskin&gt;-&lt;bruker&gt;.jsonl</code> भी। FrostCopy वह फ़ोल्डर नहीं बनाता। ड्राइव जुड़ी न हो तो स्थानीय लॉग यह बताता है।</dd></div>
+          </dl>
+          <p class="s-notis">
+            <b>लॉग एक आम टेक्स्ट फ़ाइल है।</b> उपयोगकर्ता उसे बदल सकता है। अगर आपको ऐसी लॉग चाहिए जिसे छुआ न जा सके, <code>revisjonsmappe</code> को ऐसी जगह दिखाएँ जहाँ उपयोगकर्ता सिर्फ़ जोड़ सके।
+          </p>
+        </section>
+
+        <section class="s-del" id="kommando">
+          <h2>कमांड लाइन और देखी जाने वाली फ़ोल्डर</h2>
+          <p>
+            वही प्रोग्राम, बिना विंडो। अंदर का रास्ता कमांड लाइन है। बाहर का रास्ता stdout, stderr और जिन फ़ाइलों की ओर आप दिखाएँ। कुछ भी पोर्ट नहीं खोलता।
+          </p>
+          <div class="cmd"><pre>FROSTCOPY=/Applications/FrostCopy.app/Contents/MacOS/frostcopy
+
+$FROSTCOPY scan ~/Cases/2026-114                          # read ahead
+$FROSTCOPY clean ~/Cases/2026-114 --out ~/For-AI          # make cleaned copies
+$FROSTCOPY clean ~/Cases/2026-114 --out ~/For-AI --changed-only
+$FROSTCOPY watch ~/Inbox --out ~/For-AI                   # watched folder
+$FROSTCOPY restore ~/For-AI/2026-114-clean                # restore with the key
+$FROSTCOPY forget ~/Cases/2026-114                        # forget everything about the case</pre></div>
+          <dl class="s-tabell">
+            <div><dt><code>--codes</code></dt><dd><code>lapp</code>, <code>kort</code>, <code>full</code> या <code>svart</code>।</dd></div>
+            <div><dt><code>--groups</code></dt><dd>क्या बदले, जैसे <code>navn,fnr,helse</code>।</dd></div>
+            <div><dt><code>--dry-run</code></dt><dd>सब करता है, हर कॉपी की जाँच सहित, पर कुछ लिखता नहीं।</dd></div>
+            <div><dt><code>--no-project</code></dt><dd>कुछ याद नहीं रखता, और विंडो में जो तय हुआ उसका इस्तेमाल नहीं करता।</dd></div>
+            <div><dt>जवाब</dt><dd>stdout पर एक JSON पंक्ति, <code>format: 1</code> के साथ। प्रगति stderr पर जाती है, सिर्फ़ नंबरों में।</dd></div>
+            <div><dt>एग्ज़िट कोड</dt><dd><code>0</code>: सब पहुँच गया। <code>2</code>: कुछ रुक गया, क्योंकि कोई कॉपी जाँच में फेल हुई या कोई फ़ाइल पढ़ी नहीं जा सकी। <code>1</code>: गलती।</dd></div>
+          </dl>
+        </section>
+
+        <section class="s-del" id="krypto">
+          <h2>क्रिप्टोग्राफ़ी</h2>
+          <dl class="s-tabell">
+            <div><dt>चाबी</dt><dd>ऑपरेटिंग सिस्टम से 32 रैंडम बाइट। उप-चाबियाँ HKDF-SHA256 से।</dd></div>
+            <div><dt>कोड</dt><dd>यह कौन है: HMAC-SHA256। जो टेक्स्ट था: AES-SIV (RFC 5297), जो निश्चित और प्रमाणित है।</dd></div>
+            <div><dt>डिस्क पर चाबी</dt><dd>Mac: कीचेन और Secure Enclave। Windows: DPAPI।</dd></div>
+            <div><dt>चाबी फ़ाइल</dt><dd>Argon2id (64 MiB, 3 राउंड) और AES-256-GCM।</dd></div>
+            <div><dt>24 शब्द</dt><dd>256-बिट चाबी और 8-बिट चेकसम, हर शब्द 11 बिट, 2,048 नॉर्वेजियन शब्दों की सूची से।</dd></div>
+            <div><dt>जोड़ना</dt><dd>X25519।</dd></div>
+            <div><dt>प्रोजेक्ट, आपके निशान और टेक्स्ट</dt><dd>AES-256-GCM, HKDF-SHA256 की चाबियों से। फ़ाइल के नाम HMAC फिंगरप्रिंट हैं।</dd></div>
+            <div><dt>बैकअप, और कॉपी में पट्टियों के नीचे के पिक्सेल</dt><dd>AES-256-GCM।</dd></div>
+            <div><dt>लाइसेंस कोड</dt><dd>Ed25519। हस्ताक्षर कंप्यूटर पर जाँचा जाता है।</dd></div>
+          </dl>
+          <p>यह सब खुली लाइब्रेरी के जाने-पहचाने एल्गोरिदम हैं (RustCrypto और dalek)। हमने अपना कुछ नहीं बनाया।</p>
+        </section>
+
+        <section class="s-del" id="krav">
+          <h2>सिस्टम की ज़रूरतें</h2>
+          <dl class="s-tabell">
+            <div><dt>Mac</dt><dd>macOS 13 या बाद का। Intel और Apple प्रोसेसर एक ही पैकेज में।</dd></div>
+            <div><dt>Windows</dt><dd>Windows 10 या 11, Intel या AMD वाला 64-बिट। .exe से सभी उपयोगकर्ताओं के लिए इंस्टॉल।</dd></div>
+            <div><dt>Linux</dt><dd>amd64 (Intel या AMD) के लिए एक .deb पैकेज और arm64 के लिए एक। यह tesseract-ocr और xdg-utils पर निर्भर है, जिन्हें पैकेज मैनेजर इंस्टॉल करता है।</dd></div>
+            <div><dt>मेमोरी</dt><dd>वाक्य मॉडल लोड होने पर FrostCopy सबसे ज़्यादा मेमोरी लेता है। हम कंप्यूटर में 8 GB रखते हैं।</dd></div>
+            <div><dt>डिस्क</dt><dd>इंस्टॉल हुए प्रोग्राम का आकार पैकेजों के साथ दिया है। इसके अलावा बैकअप आते हैं, और जो FrostCopy फ़ोल्डरों के बारे में याद रखता है।</dd></div>
+            <div><dt>ग्राफ़िक्स कार्ड</dt><dd>ज़रूरी नहीं। सब प्रोसेसर पर चलता है।</dd></div>
+            <div><dt>नेटवर्क</dt><dd>ज़रूरी नहीं, न इंस्टॉल के लिए, न एक्टिवेशन के लिए, न इस्तेमाल के लिए।</dd></div>
+          </dl>
+          <p>
+            Mac पर पहली बार जब FrostCopy तस्वीरें पढ़ता है, macOS अपनी टेक्स्ट पहचान तैयार करने में कुछ मिनट ले सकता है। यह एक बार होता है।
+          </p>
+          <p>PDF में काला रेडक्शन, Finder की सर्विस और लाइसेंस लिंक अभी सिर्फ़ Mac पर हैं।</p>
+          <p>अपडेट एक नया इंस्टॉलर है जिसे आप खुद ले आते हैं, जब चाहें। FrostCopy नए संस्करण नहीं ढूँढता।</p>
+        </section>
+
+        <section class="s-del" id="si-fra">
+          <h2>कुछ मिला?</h2>
+          <p>
+            <a href="mailto:tidemann@esbjugconsult.com">tidemann@esbjugconsult.com</a> पर लिखें। हम खुद जवाब देते हैं। यह बात हम ग्राहक से पहले आपसे सुनना चाहते हैं। <a href="/.well-known/security.txt">security.txt</a> भी देखें।
+          </p>
+          <p class="s-dato">आखिरी बदलाव 28 नवंबर 2026। कदम 2, 3 और 5 के Mac जवाब US संस्करण के 20 नवंबर 2026 के बिल्ड पर चले थे, जो इसी तरह बना है। भारतीय इंस्टॉलर ऊपर अपने SHA-256 के साथ दिए हैं। वे codesign और नेटवर्क जाँच भारतीय पैकेजों पर दोबारा नहीं चलीं।</p>
+        </section>
+      </main>
+    </div>
+
+    <footer class="s-bunn">
+      <p class="s-bunn-merke"><i>FrostCopy</i> <span>Tidemann Esbjug द्वारा</span></p>
+      <nav aria-label="FrostCopy के बारे में और">
+        <a href="/frostcopy-in/hi/">मुखपृष्ठ</a>
+        <a href="/frostcopy-in/hi/kya-pakadta-hai.html">यह क्या पकड़ता है</a>
+        <a href="/frostcopy-in/privacy/">गोपनीयता (अंग्रेज़ी में)</a>
+        <a href="/frostcopy-in/terms/">नियम और शर्तें (अंग्रेज़ी में)</a>
+      </nav>
+      <p class="s-bunn-liten">नॉर्वे में बना</p>
+    </footer>
+
+    <script src="/frostcopy-in/hi/til-it.js"></script>
+  </body>
+</html>
