@@ -1,0 +1,181 @@
+<!doctype html>
+<!--
+  Un solo archivo. Sin fuentes, imágenes ni scripts de fuera, como para-ti.html.
+  Tres capas: lo breve arriba, la lista en una tabla y la cuenta plegada abajo.
+  Edición de México, noviembre de 2026. Todavía no hay cifras medidas de esta edición,
+  así que la página no da porcentajes. Todos los ejemplos son ficticios.
+-->
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Límpido: qué detecta y qué no</title>
+    <meta
+      name="description"
+      content="Un resumen honesto de los datos que Límpido oculta en sus archivos, de lo que se le escapa con más facilidad y de lo que tiene que revisar usted. Con ejemplos ficticios de México."
+    />
+    <link rel="icon" type="image/png" href="/limpido/favicon.png" />
+    <link rel="stylesheet" href="/limpido/fonts.css" />
+    <link rel="stylesheet" href="/limpido/sider.css" />
+    <link rel="stylesheet" href="/limpido/hva-klart-tar.css" />
+  </head>
+  <body>
+    <header class="s-topp">
+      <div class="s-linje-topp">
+        <a class="s-merke" href="./">Límpido</a>
+        <nav class="s-nav" aria-label="Páginas">
+          <a href="./">Inicio</a>
+          <a href="para-ti.html">Para TI</a>
+          <a href="que-detecta.html" aria-current="page">Qué detecta Límpido</a>
+          <a href="privacidad/">Privacidad</a>
+        </nav>
+      </div>
+      <div class="s-hode">
+        <p class="s-over">Resumen honesto</p>
+        <h1>Qué detecta Límpido y qué no</h1>
+        <p class="s-ingress">
+          Límpido oculta los datos personales en una copia limpia de sus archivos, en su propia computadora.
+          Algunos los reconoce con una cuenta matemática; otros, por su forma, por la etiqueta que llevan
+          delante o por las palabras que los rodean. Esta página explica cada caso, empezando por lo más seguro.
+        </p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <p class="stempel">Válido para Límpido en la edición de México, noviembre de 2026. Todavía no publicamos porcentajes medidos. Todos los ejemplos son ficticios.</p>
+      <p>Unidades de transparencia, DIF, IMSS, ISSSTE, fiscalías, juzgados, despachos y contadores usan estos datos cada día. El archivo no sale de la computadora.</p>
+      <main>
+        <section id="texto">
+          <h2>Qué reconoce en el texto</h2>
+          <div class="graf">
+            <button type="button" class="rad" aria-describedby="t-0"><span class="navn">CURP</span><span class="verdi">Control</span><span class="forklaring" id="t-0" role="tooltip"><strong>Cuenta sobre los 17 primeros</strong>Si el dígito cierra, se oculta con o sin etiqueta. La letra de la posición 17 no se convierte en un número antes de la cuenta.<em>LOGA850615MDFPRN05 es de C. Ana López García y cierra. LOGA850615MDFPRN06 no cierra.</em></span></button>
+            <button type="button" class="rad" aria-describedby="t-1"><span class="navn">RFC de persona física</span><span class="verdi">Control</span><span class="forklaring" id="t-1" role="tooltip"><strong>13 caracteres y dígito cerrado</strong>Se oculta. Si el dígito no cierra, o si son 10 caracteres junto a la palabra RFC, hace falta la etiqueta: la fuerza es menor.<em>LOGA850615CY5 cierra. LOGA850615CY6 no.</em></span></button>
+            <button type="button" class="rad" aria-describedby="t-2"><span class="navn">RFC de persona moral</span><span class="verdi">Se conserva</span><span class="forklaring" id="t-2" role="tooltip"><strong>12 caracteres y dígito cerrado</strong>No es un dato de una persona. Se queda. La homoclave del ejemplo no sale de una razón social real.<em>TSM850101AB8 permanece. Ejemplo, S.A. de C.V. también.</em></span></button>
+            <button type="button" class="rad" aria-describedby="t-3"><span class="navn">CLABE</span><span class="verdi">Control</span><span class="forklaring" id="t-3" role="tooltip"><strong>Pesos 3, 7 y 1</strong>18 dígitos. Si la cuenta cierra, se oculta. Una CLABE que recibió recursos públicos puede quedarse: es un interruptor suyo, no un borrado automático (LGTAIP arts. 116 a 118). No hay IBAN.<em>012180012345678909 cierra. 012180012345678900 no.</em></span></button>
+            <button type="button" class="rad" aria-describedby="t-4"><span class="navn">NSS</span><span class="verdi">Etiqueta</span><span class="forklaring" id="t-4" role="tooltip"><strong>Luhn y la palabra</strong>Once dígitos. Hace falta NSS, N.S.S., IMSS o Número de Seguridad Social. Sin esa palabra, once dígitos no bastan.<em>12345678903 cierra y es ficticio. 12345678904 no.</em></span></button>
+            <button type="button" class="rad" aria-describedby="t-5"><span class="navn">Clave de elector y CIC</span><span class="verdi">Etiqueta</span><span class="forklaring" id="t-5" role="tooltip"><strong>Sin dígito publicado</strong>La clave tiene 18 caracteres. La posición 11 es un dígito, no la H o la M de la CURP, y no se le aplica la cuenta de la CURP. El CIC son nueve dígitos. Detrás de IDMEX se reconoce; con la palabra CIC, también.<em>GLVLMR80070509M900 es solo una forma. IDMEX123456789 también.</em></span></button>
+            <button type="button" class="rad" aria-describedby="t-6"><span class="navn">Placas</span><span class="verdi">Etiqueta</span><span class="forklaring" id="t-6" role="tooltip"><strong>Hace falta la palabra</strong>No hay dígito de control. Placa, placas o vehículo junto al texto.<em>ABC-123-A es una forma ficticia.</em></span></button>
+            <button type="button" class="rad" aria-describedby="t-7"><span class="navn">Expediente, amparo y folio</span><span class="verdi">Se conserva</span><span class="forklaring" id="t-7" role="tooltip"><strong>El caso se queda</strong>El número de expediente, el amparo, el folio de la Plataforma Nacional de Transparencia y la cita de un artículo se quedan. La CURP de la persona, no.<em>DIF/2026/088 permanece.</em></span></button>
+            <button type="button" class="rad" aria-describedby="t-8"><span class="navn">Nombres</span><span class="verdi">Listas y lugar en la frase</span><span class="forklaring" id="t-8" role="tooltip"><strong>La misma persona, el mismo código</strong>«Ana», «Ana López García» y «LOPEZ GARCIA ANA» reciben el mismo código. «Rosa» puede ser un nombre o un color, y va a revisión. Quien firma con su cargo se queda: juez, secretario de acuerdos, titular, o un Lic. con el puesto. El particular, «C.», se oculta.<em>C. Ana López García se oculta. El notario en funciones, no.</em></span></button>
+            <button type="button" class="rad" aria-describedby="t-9"><span class="navn">Celular, domicilio y correo</span><span class="verdi">Por la forma</span><span class="forklaring" id="t-9" role="tooltip"><strong>Ejemplos ficticios</strong>Celular de México, diez dígitos, con +52 o con la lada. El domicilio con calle, colonia y C.P. Correo en .example o .test. El conmutador del membrete puede quedarse.<em>55 1234 5678 y patricia.flores@example.test se ocultan. 33 es Guadalajara y 81 es Monterrey, en los ejemplos.</em></span></button>
+            <button type="button" class="rad" aria-describedby="t-10"><span class="navn">Salud, niñez y carpeta reservada</span><span class="verdi">Por las palabras</span><span class="forklaring" id="t-10" role="tooltip"><strong>El recuadro negro no autoriza el envío</strong>Nota clínica, diagnóstico, estudio socioeconómico de un menor, carpeta de investigación. Un tachado no autoriza a entregar ese archivo a un tercero ni a una herramienta de IA.<em>En un particular, el dato sensible puede citar LFPDPPP art. 2, fr. VI. En un sujeto obligado, la LGPDPPSO.</em></span></button>
+          </div>
+          <div class="pais-caja">
+            <h3>México</h3>
+            <div class="punkt">
+              <h3>CURP</h3>
+              <p>Dieciocho caracteres. La cuenta usa los 17 primeros. El alfabeto vale 0 a 9, luego A = 10, y así hasta N = 23, Ñ = 24, O = 25 y Z = 36. El carácter i, contado desde cero, se multiplica por (18 − i). El dígito es (10 − (suma mod 10)) mod 10. La posición 17 entra con el valor de su letra: A vale 10, no el conteo de homonimia. Nacidos desde 2000 llevan A–J en esa posición. LOGA850615MDFPRN05 (mujer, Ciudad de México, 15 de junio de 1985) cierra en 5. RASL010303HJCMTSA6 (hombre, Jalisco, 3 de marzo de 2001, homonimia A) cierra en 6. HECJ901122HNLRRN08 (hombre, Nuevo León) cierra en 8. LOGA850615MDFPRN06 no cierra.</p>
+            </div>
+            <div class="punkt">
+              <h3>RFC</h3>
+              <p>Módulo 11. El cuerpo se rellena con espacios a la izquierda hasta 12 caracteres: el de una persona moral, de 11, recibe un espacio. Los pesos bajan de 13 a 2. Persona física, 13 caracteres y dígito cerrado: LOGA850615CY5, RASL010303EN5, HECJ901122I38. LOGA850615CY6 no cierra y baja de fuerza. Diez caracteres junto a la palabra RFC también. Persona moral, 12 caracteres y dígito cerrado, se conserva: TSM850101AB8. Las letras AB de ese ejemplo no salen de una razón social.</p>
+            </div>
+            <div class="punkt">
+              <h3>CLABE y NSS</h3>
+              <p>La CLABE pesa 3, 7 y 1 sobre los 17 primeros dígitos y se queda con la unidad de cada producto. 012180012345678909 (banco 012, plaza 180) cierra en 9. También 014180009876543213 y 072640001122334452. 012180012345678900 no cierra. El NSS usa Luhn sobre 11 dígitos y, además, la etiqueta. 84927361505 y 01018512341 cierran y son ficticios. Sin la etiqueta no alcanza.</p>
+            </div>
+            <div class="punkt">
+              <h3>Ley</h3>
+              <p>El dato personal de una persona física no caduca por el simple paso del tiempo: LGTAIP art. 115, párrafo primero. Lo reservado es temporal: art. 112, entre otros el fr. V cuando está en juego la vida, la seguridad o la salud. La versión pública testa el tramo y dice, en palabras genéricas, qué se quitó y por qué: art. 120. Un código con clave no es una versión pública: quien tiene la clave vuelve al dato. El recuadro puede citar «LGTAIP art. 115, párrafo primero». En un archivo de particular, el dato sensible puede citar LFPDPPP art. 2, fr. VI. En el sector público, la LGPDPPSO.</p>
+            </div>
+          </div>
+        </section>
+        <section id="imagenes">
+          <h2>… y en imágenes y páginas escaneadas</h2>
+          <div class="graf">
+            <button type="button" class="rad" aria-describedby="b-0"><span class="navn">Texto en la imagen</span><span class="verdi">Las mismas reglas</span><span class="forklaring" id="b-0" role="tooltip"><strong>Lee primero, oculta después</strong>Límpido lee la imagen en la computadora y aplica las mismas cuentas. Lo que no lee, no lo oculta.<em>En la foto de un formato, la CURP se cubre cuando la lectura está completa.</em></span></button>
+            <button type="button" class="rad" aria-describedby="b-1"><span class="navn">Caras</span><span class="verdi">Pixeladas</span><span class="forklaring" id="b-1" role="tooltip"><strong>Por defecto</strong>Las caras se pixelan. Una cara pequeña, de perfil o tapada puede pasar sin aviso.<em>Las fotos diminutas de un gafete pueden quedar sin pixelar.</em></span></button>
+            <button type="button" class="rad" aria-describedby="b-2"><span class="navn">Placas</span><span class="verdi">Si la lectura acierta</span><span class="forklaring" id="b-2" role="tooltip"><strong>Hace falta la palabra</strong>Placa, placas o vehículo, y el texto de la foto entero. No hay dígito de control.<em>Una foto de estacionamiento con las placas a medias puede escapar.</em></span></button>
+          </div>
+        </section>
+        <section class="bra">
+          <h2><i aria-hidden="true">✓</i> Lo hace bien</h2>
+          <ul>
+            <li>CURP, RFC de persona física y CLABE cuando el dígito cierra.</li>
+            <li>El mismo código para la misma persona en toda la carpeta.</li>
+            <li>Comentarios, control de cambios, propiedades y metadatos de las fotos.</li>
+            <li>Lo de la organización: el RFC de la persona moral, el expediente, el amparo y el folio de la Plataforma Nacional de Transparencia pueden quedar.</li>
+            <li>Quien actúa en su cargo: juez, secretario de acuerdos, titular, o un Lic. con el puesto.</li>
+            <li>Todo ocurre en su computadora. Los originales no se modifican.</li>
+          </ul>
+        </section>
+        <section class="daarlig">
+          <h2><i aria-hidden="true">!</i> Lo hace peor</h2>
+          <ul>
+            <li>NSS, clave de elector, CIC o placas sin la etiqueta.</li>
+            <li>Un RFC cuya cuenta no cierra, o diez caracteres, si no hay contexto bastante.</li>
+            <li>Un apellido solo en medio de una frase. «Rosa» puede ser un nombre o un color.</li>
+            <li>Foto borrosa, sello o letra manuscrita.</li>
+            <li>Un archivo clínico, de un niño o de una carpeta reservada: el recuadro negro no alcanza para enviarlo.</li>
+          </ul>
+        </section>
+        <section class="lesmer">
+          <h2>Más información</h2>
+          <details class="sek ok" id="comprobado">
+            <summary><span class="merke">Con control</span>La cuenta</summary>
+            <p class="intro">Un número que cierra no se confunde con un número de oficio. La cuenta de otro país no se usa aquí.</p>
+            <div class="punkt">
+              <h3>CURP</h3>
+              <p>Suma de los 17 primeros con el alfabeto de arriba y el peso (18 − i). El dígito es (10 − (suma mod 10)) mod 10. La posición 17 no se pasa a un dígito de 0 a 9: si es la letra A, aporta 10. LOGA850615MDFPRN06 trae el cuerpo válido y el dígito volteado, y se rechaza como CURP.</p>
+            </div>
+            <div class="punkt">
+              <h3>RFC</h3>
+              <p>Módulo 11, cuerpo rellenado con espacios hasta 12, pesos de 13 a 2. Trece caracteres y dígito cerrado: persona física, se oculta. Doce y dígito cerrado: persona moral, se conserva. Dígito que no cierra, o diez caracteres con la etiqueta: fuerza menor.</p>
+            </div>
+            <div class="punkt">
+              <h3>CLABE, NSS y credencial</h3>
+              <p>CLABE: pesos 3, 7 y 1 en los 17 primeros. NSS: Luhn en 11 dígitos, y la etiqueta. La clave de elector no tiene dígito público; no se le corre la cuenta de la CURP. El CIC detrás de IDMEX se reconoce por ese prefijo.</p>
+            </div>
+            <div class="punkt">
+              <h3>Ley</h3>
+              <p>Testar es el verbo de la versión pública (LGTAIP art. 120). El fundamento habitual del dato personal es el art. 115, párrafo primero. Un código reversible no es esa versión pública. Una CLABE de recursos públicos puede conservarse a petición (arts. 116 a 118).</p>
+            </div>
+          </details>
+          <details class="sek" id="lista">
+            <summary><span class="merke">Lista</span>Resumen</summary>
+            <table>
+              <thead>
+                <tr><th scope="col">Dato</th><th scope="col">Ejemplo ficticio</th><th scope="col">Fuerza</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">CURP</th><td class="tall">LOGA850615MDFPRN05</td><td><span class="styrke sterk">Control</span></td></tr>
+                <tr><th scope="row">RFC de persona física</th><td class="tall">LOGA850615CY5</td><td><span class="styrke sterk">Control</span></td></tr>
+                <tr><th scope="row">RFC que no cierra</th><td class="tall">LOGA850615CY6</td><td><span class="styrke god">Etiqueta</span></td></tr>
+                <tr><th scope="row">RFC de persona moral</th><td class="tall">TSM850101AB8</td><td><span class="styrke svak">Se conserva</span></td></tr>
+                <tr><th scope="row">CLABE</th><td class="tall">012180012345678909</td><td><span class="styrke sterk">Control</span></td></tr>
+                <tr><th scope="row">NSS con etiqueta</th><td class="tall">12345678903</td><td><span class="styrke god">Etiqueta</span></td></tr>
+                <tr><th scope="row">Clave de elector</th><td class="tall">GLVLMR80070509M900</td><td><span class="styrke god">Etiqueta</span></td></tr>
+                <tr><th scope="row">CIC detrás de IDMEX</th><td class="tall">IDMEX123456789</td><td><span class="styrke sterk">Control</span></td></tr>
+                <tr><th scope="row">Placas con la palabra</th><td class="tall">ABC-123-A</td><td><span class="styrke god">Etiqueta</span></td></tr>
+                <tr><th scope="row">Expediente, amparo o folio de la PNT</th><td class="tall">DIF/2026/088</td><td><span class="styrke svak">Se conserva</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details class="sek" id="tecnico">
+            <summary><span class="merke">Técnico</span>El motor, en breve</summary>
+            <div class="teknisk-innhold">
+              <p>Reglas con dígito, listas de nombres y un lector de frases en español (distilbert-base-es-cased). Las imágenes se leen en la computadora. No publicamos porcentajes medidos.</p>
+              <p>El código con clave no es anónimo: quien tiene la clave vuelve al dato, y eso no es una versión pública (LGTAIP art. 120). El tachado en negro del PDF testa el tramo. El fundamento que puede imprimirse en el recuadro es «LGTAIP art. 115, párrafo primero».</p>
+            </div>
+          </details>
+        </section>
+      </main>
+      <p>Si quiere comprobar que Límpido no envía nada, las instrucciones están <a href="para-ti.html">en la página para TI</a>.</p>
+      <p class="slutt-linje">Si encuentra algo que Límpido debía haber ocultado, le agradeceremos que nos lo diga. Actualizamos esta página cuando cambia el motor.</p>
+    </div>
+    <script src="/limpido/hva-klart-tar.js"></script>
+    <footer class="s-bunn">
+      <p class="s-bunn-merke"><i>Límpido</i> <span>de Tidemann Esbjug</span></p>
+      <nav aria-label="Más sobre Límpido">
+        <a href="./">Inicio</a>
+        <a href="para-ti.html">Para TI</a>
+        <a href="que-detecta.html">Qué detecta Límpido</a>
+        <a href="privacidad/">Privacidad</a>
+        <a href="condiciones/">Condiciones</a>
+        <a href="/diafano/" hreflang="pt-BR" lang="pt-BR">Brasil · Diáfano</a>
+        <a href="/diafano/es/" hreflang="es-419" lang="es-419">Argentina, Chile y Colombia · Diáfano</a>
+      </nav>
+    </footer>
+  </body>
+</html>

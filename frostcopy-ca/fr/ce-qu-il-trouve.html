@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fr-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FrostCopy : ce qu’il trouve et ce qu’il ne trouve pas</title>
+    <meta
+      name="description"
+      content="Un aperçu honnête de ce que FrostCopy occulte dans des documents canadiens, en français et en anglais, de ce qui lui échappe plus souvent et de ce que vous devez faire vous-même."
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href="/frostcopy-ca/ikon.png" />
+    <link rel="stylesheet" href="/frostcopy-ca/fonts.css" />
+    <link rel="stylesheet" href="/frostcopy-ca/sider.css" />
+    <link rel="stylesheet" href="/frostcopy-ca/fr/hva-klart-tar.css" />
+    <link rel="alternate" hreflang="en-CA" href="https://esbjugconsult.com/frostcopy-ca/what-it-catches.html" />
+    <link rel="alternate" hreflang="fr-CA" href="https://esbjugconsult.com/frostcopy-ca/fr/ce-qu-il-trouve.html" />
+  </head>
+  <body>
+    <header class="s-topp">
+      <div class="s-linje-topp">
+        <a class="s-merke" href="/frostcopy-ca/fr/">FrostCopy</a>
+        <nav class="s-nav" aria-label="Pages">
+          <a href="/frostcopy-ca/what-it-catches.html" hreflang="en-CA" lang="en-CA">English</a>
+          <a href="/frostcopy-ca/fr/">Accueil</a>
+          <a href="/frostcopy-ca/fr/pour-la-ti.html">Pour la TI</a>
+          <a href="/frostcopy-ca/fr/confidentialite/">Confidentialité</a>
+        </nav>
+      </div>
+      <div class="s-hode">
+        <p class="s-over">Un aperçu honnête</p>
+        <h1>Ce que FrostCopy trouve, et ce qu’il ne trouve pas</h1>
+        <p class="s-ingress">
+          FrostCopy occulte les renseignements personnels dans une copie de vos documents, sur votre propre ordinateur.
+          Certaines choses, il les trouve presque toujours&nbsp;; d’autres lui échappent plus souvent. Cette page dit
+          lesquelles, en commençant par ce que FrostCopy fait le mieux.
+        </p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <p class="stempel">Valable pour FrostCopy 0.1.0 au 29 novembre 2026. Les règles visent des documents canadiens, en français et en anglais, et des dossiers de bureau fictifs&nbsp;: cabinet d’avocats, clinique, organisme public, tribunal et service de paie (Word, PDF, courriel, Excel, CSV et images). Nous ne publions pas de pourcentages sur cette page pour l’instant.</p>
+
+      <main>
+        <section id="tekst">
+          <h2>Ce que FrostCopy recherche</h2>
+          <p class="hint">Les groupes tels qu’ils apparaissent dans l’application avant l’analyse. Vous pouvez activer ou désactiver chacun d’eux. Les exemples sont inventés.</p>
+          <table>
+            <thead>
+              <tr><th scope="col">Groupe</th><th scope="col">Par exemple</th><th scope="col">Au départ</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Noms</th><td>Les noms de personnes, avec ou sans civilité («&nbsp;Marie-Claude Exemple&nbsp;», «&nbsp;Alex Exemple&nbsp;»), sous «&nbsp;Nom&nbsp;:&nbsp;» ou «&nbsp;Name:&nbsp;», dans une formule de politesse et dans les en-têtes de courriel</td><td><span class="styrke sterk">Activé</span></td></tr>
+              <tr><th scope="row">Numéros d’identification</th><td>NAS (chiffre de Luhn, y compris un NAS temporaire qui commence par 9), numéro d’assurance maladie du Québec (NAM, carte RAMQ), numéro de santé de l’Ontario avec le contrôle de Luhn et un code de version ou une étiquette, numéro de santé de la Colombie-Britannique (PHN, MOD-11), passeport, permis de conduire, numéro d’entreprise d’une personne physique</td><td><span class="styrke sterk">Activé</span></td></tr>
+              <tr><th scope="row">Téléphone et courriel</th><td>514&nbsp;555-0188, 418&nbsp;555-0104, alex.exemple@health.example</td><td><span class="styrke sterk">Activé</span></td></tr>
+              <tr><th scope="row">Sensible</th><td>Santé, handicap et autres notes privées lorsqu’une personne est nommée. FrostCopy ne décide pas si la copie répond à la Loi&nbsp;25 ou à une autre loi.</td><td><span class="styrke sterk">Activé</span></td></tr>
+              <tr><th scope="row">Phrases privées</th><td>Phrases entières sur une personne. Le modèle lit l’anglais. En français, ces phrases sont moins bien prises.</td><td><span class="styrke sterk">Activé</span></td></tr>
+              <tr><th scope="row">Immatriculations</th><td>ABCD&nbsp;123 lorsqu’il est question d’un véhicule</td><td><span class="styrke sterk">Activé</span></td></tr>
+              <tr><th scope="row">Comptes</th><td>Compte bancaire (institution, transit et folio), par exemple 001-12345-1234567, et numéros de carte valides (Luhn). Le Canada n’a pas d’IBAN.</td><td><span class="styrke sterk">Activé</span></td></tr>
+              <tr><th scope="row">Secrets</th><td>«&nbsp;Mot de passe&nbsp;:&nbsp;», «&nbsp;NIP&nbsp;:&nbsp;», «&nbsp;code d’accès&nbsp;:&nbsp;»</td><td><span class="styrke sterk">Activé</span></td></tr>
+              <tr><th scope="row">Adresse et lieu</th><td>1234, rue des Érables, Québec QC G1A&nbsp;1A1. Le code postal est retiré dans une adresse. Les trois premières lettres seules, dans un tableau, restent.</td><td><span class="styrke sterk">Activé</span></td></tr>
+              <tr><th scope="row">Dates</th><td>le 14 mars 2026, 14/03/2026. La date de naissance qui suit «&nbsp;né le&nbsp;» ou «&nbsp;date de naissance&nbsp;» suit les numéros d’identification.</td><td><span class="styrke middels">Désactivé</span></td></tr>
+              <tr><th scope="row">Profession et relation</th><td>Fonction, proche, supérieur</td><td><span class="styrke middels">Désactivé</span></td></tr>
+              <tr><th scope="row">Âge</th><td>«&nbsp;45&nbsp;ans&nbsp;» à côté d’une personne</td><td><span class="styrke middels">Désactivé</span></td></tr>
+              <tr><th scope="row">Employeur</th><td>Nom de l’organisation. Le numéro d’entreprise d’une société est laissé. Le même numéro à côté du nom d’une personne physique est retiré.</td><td><span class="styrke middels">Désactivé</span></td></tr>
+              <tr><th scope="row">Numéros de dossier</th><td>Dossier de cour (500-17-014285-256, CV-26-00001400-0000, T-1400-26), référence neutre (2026 ONSC 1400), demande d’accès (A-2026-01428). Ces numéros identifient un dossier, pas une personne à eux seuls, et restent.</td><td><span class="styrke middels">Désactivé</span></td></tr>
+            </tbody>
+          </table>
+          <p class="grafnote">Le visage des personnes est pixelisé dans les images et les pages numérisées. Les coordonnées de votre propre organisation (en-tête, standard, numéro d’entreprise, compte) peuvent rester visibles&nbsp;; celles des personnes sont occultées.</p>
+        </section>
+
+        <div class="oppsum">
+          <section class="bra">
+            <h2><i aria-hidden="true">✓</i> Ce qu’il fait bien</h2>
+            <ul>
+              <li>Les numéros dotés d’un contrôle&nbsp;: le NAS (Luhn, y compris s’il commence par 9), le NAM quand la date qu’il contient est réelle, le numéro de santé de l’Ontario avec Luhn et un code de version ou une étiquette, le PHN de la Colombie-Britannique (MOD-11, et ce n’est pas un téléphone). Un nombre quelconque de neuf chiffres n’est pas pris pour un NAS.</li>
+              <li>Les noms&nbsp;: un nom trouvé à un endroit est remplacé dans tout le dossier, et la même personne reçoit le même code.</li>
+              <li>Le code postal dans une adresse, les numéros de téléphone, de passeport et de permis de conduire derrière leur étiquette, et les cartes (Luhn). Le Canada n’a pas d’IBAN.</li>
+              <li>Ce que vous ne voyez pas&nbsp;: commentaires, modifications suivies et propriétés du document.</li>
+              <li>Tout se passe sur votre ordinateur, et les originaux ne sont pas modifiés.</li>
+            </ul>
+          </section>
+          <section class="daarlig">
+            <h2><i aria-hidden="true">!</i> Ce qu’il fait moins bien</h2>
+            <ul>
+              <li>Les renseignements privés écrits avec des mots de tous les jours&nbsp;: conflits familiaux, difficultés d’argent, ressentis. Le modèle de phrases lit l’anglais. En français, ces phrases passent plus souvent.</li>
+              <li>La santé décrite sans termes habituels.</li>
+              <li>Les images et les pages numérisées&nbsp;: plus d’erreurs que dans le texte. Signatures et codes QR restent visibles, et l’écriture manuscrite n’est occultée que si FrostCopy parvient à la lire.</li>
+              <li>Il en remplace aussi trop&nbsp;: une adresse de cabinet ou le nom d’un autre organisme peut partir avec le reste.</li>
+              <li>Il ne retire pas ce qui permet de reconnaître une personne indirectement, comme une fonction, un lieu, un âge et un événement réunis.</li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="lesmer">
+          <h2>En savoir plus</h2>
+          <p>Cliquez sur un titre pour le déplier.</p>
+
+          <details class="sek ok" id="virker_godt">
+            <summary><span class="merke">Presque toujours</span>Ce que FrostCopy trouve presque toujours</summary>
+            <p class="intro">Ces éléments ont une forme précise ou un contrôle, et FrostCopy les reconnaît de façon fiable dans le texte ordinaire. Cette édition n’a pas été mesurée&nbsp;: ce n’est pas un taux de réussite.</p>
+            <div class="punkt">
+              <h3>NAS, NAM et cartes de santé</h3>
+              <p>FrostCopy vérifie le chiffre de Luhn du NAS, y compris un NAS temporaire qui commence par 9. Il le reconnaît avec ou sans espaces. Le NAM du Québec est retiré quand la date qu’il contient est une vraie date, mois 51 à 62 compris, par exemple TREM&nbsp;8503&nbsp;1442. Le numéro de santé de l’Ontario est retiré quand le contrôle de Luhn passe et qu’un code de version ou une étiquette est présent. Cette page ne fixe pas le sens du doublement de ce contrôle. Le PHN de la Colombie-Britannique, par exemple 9123&nbsp;456&nbsp;780, est retiré quand le contrôle MOD-11 passe et que ce n’est pas un numéro de téléphone. Les étiquettes «&nbsp;NAS&nbsp;», «&nbsp;SIN&nbsp;», «&nbsp;NAM&nbsp;», «&nbsp;RAMQ&nbsp;», «&nbsp;OHIP&nbsp;» et «&nbsp;PHN&nbsp;» sont reconnues.</p>
+              <p class="eks"><span>Exemple</span>«&nbsp;NAS&nbsp;: 246&nbsp;801&nbsp;351&nbsp;» devient un code dans la copie. Un numéro d’entreprise inscrit à côté d’une société reste.</p>
+            </div>
+            <div class="punkt">
+              <h3>Téléphone, courriel et compte</h3>
+              <p>Les numéros de téléphone sont reconnus sous les formes habituelles, par exemple 514&nbsp;555-0188. Les adresses courriel aussi. Le compte 001-12345-1234567 est retiré. Les cartes passent par Luhn. Le Canada n’a pas d’IBAN.</p>
+              <p class="eks"><span>Exemple</span>Dans le courriel d’un parent qui donne son téléphone, son courriel et son compte pour un remboursement, les trois sont remplacés dans la copie.</p>
+            </div>
+            <div class="punkt">
+              <h3>Les noms de personnes</h3>
+              <p>Les noms sont en règle générale remplacés. FrostCopy s’appuie sur des listes de noms, sur la place du mot («&nbsp;Nom&nbsp;:&nbsp;», «&nbsp;Name:&nbsp;», une signature) et sur un registre pour tout le dossier. Un nom qui accompagne une fonction reste&nbsp;: la direction, la personne responsable de l’accès, le juge, l’avocat au dossier, le médecin traitant dans le bloc de signature.</p>
+              <p class="eks"><span>Exemple</span>«&nbsp;Entretien avec Marie-Claude Exemple et sa mère&nbsp;» devient «&nbsp;Entretien avec [Nom 1180342] et sa mère&nbsp;».</p>
+            </div>
+            <div class="punkt">
+              <h3>Même personne, même code</h3>
+              <p>Les éléments sont remplacés par des codes comme [Nom 4829133], pour que la copie reste lisible. La même personne reçoit le même code dans tout le dossier. Tant que la clé existe, la copie est dépersonnalisée&nbsp;: qui a la clé peut retransformer les codes en noms. Ce n’est pas une anonymisation.</p>
+              <p class="eks"><span>Exemple</span>«&nbsp;Marie-Claude&nbsp;» et «&nbsp;Marie-Claude Exemple&nbsp;» deviennent le même code dans le même dossier.</p>
+            </div>
+            <div class="punkt">
+              <h3>Les endroits que vous ne voyez pas</h3>
+              <p>FrostCopy occulte aussi ce que vous ne voyez pas en ouvrant le fichier&nbsp;: l’auteur d’un commentaire, les modifications suivies, les propriétés du document et la vignette.</p>
+              <p class="eks"><span>Exemple</span>Dans un fichier Word où la gestionnaire a laissé un commentaire, le nom est remplacé aussi dans le commentaire.</p>
+            </div>
+            <div class="punkt">
+              <h3>Les originaux et votre ordinateur</h3>
+              <p>Les originaux ne sont pas modifiés. FrostCopy crée à côté un nouveau dossier avec les copies, et les documents ne sont envoyés nulle part. La copie est toujours placée à côté de l’original&nbsp;: si le dossier se trouve dans OneDrive ou iCloud, la copie s’y trouve aussi.</p>
+              <p class="eks"><span>Exemple</span>Vous choisissez le dossier «&nbsp;Dossiers&nbsp;». FrostCopy crée «&nbsp;Dossiers-clean&nbsp;» à côté, et «&nbsp;Dossiers&nbsp;» reste tel quel.</p>
+            </div>
+          </details>
+
+          <details class="sek blaa" id="virker_ofte">
+            <summary><span class="merke">En règle générale</span>Ce que FrostCopy trouve en règle générale</summary>
+            <p class="intro">Ces éléments sont trouvés dans la plupart des cas, mais certains passent.</p>
+            <div class="punkt">
+              <h3>Numéros après une étiquette</h3>
+              <p>Le passeport et le permis de conduire n’ont pas, ici, de clé publiée que la page puisse garantir. FrostCopy les reconnaît derrière leur étiquette. Sans étiquette, un tel numéro peut rester. Un permis de conduire n’est pas un NAS.</p>
+              <p class="eks"><span>Exemple</span>«&nbsp;Passeport&nbsp;: AB123456&nbsp;» est occulté. Le même groupe de caractères seul dans une phrase peut rester.</p>
+            </div>
+            <div class="punkt">
+              <h3>La santé en termes habituels</h3>
+              <p>Diagnostics, arrêts de travail et médicaments sont occultés lorsqu’une personne est nommée. Sans personne, le mot peut rester&nbsp;: dans une procédure, c’est le sujet. FrostCopy ne tranche pas la Loi sur l’accès, la Loi&nbsp;25 ni la PHIPA.</p>
+              <p class="eks"><span>Exemple</span>«&nbsp;Marie-Claude Exemple est en arrêt pour une dépression depuis mars&nbsp;» est occulté. Une phrase générale sur une maladie, sans personne, peut rester.</p>
+            </div>
+            <div class="punkt">
+              <h3>Adresses</h3>
+              <p>Une rue avec un numéro et un code postal, par exemple 1234, rue des Érables, Québec QC G1A&nbsp;1A1, ou 800-100, rue des Érables, Montréal QC H2Y&nbsp;2C3, est occultée. Les trois premières lettres d’un code postal, seules dans un tableau, restent. L’adresse de votre propre organisation, en en-tête, peut rester visible.</p>
+              <p class="eks"><span>Exemple</span>Dans un courrier, l’adresse de l’organisme en en-tête reste, l’adresse de la personne est remplacée.</p>
+            </div>
+          </details>
+
+          <details class="sek gul" id="svakt">
+            <summary><span class="merke">Plus d’erreurs</span>Là où FrostCopy se trompe plus souvent</summary>
+            <p class="intro">Ici, davantage reste visible, ou FrostCopy en remplace plus que nécessaire.</p>
+            <div class="punkt">
+              <h3>Le privé dans la langue de tous les jours</h3>
+              <p>Conflits familiaux, garde des enfants et difficultés d’argent restent visibles plus souvent que les noms et les numéros. Le modèle de phrases est distilbert-base-cased, ajusté pour FrostCopy. Il lit l’anglais. Les phrases privées en français le sont moins bien.</p>
+              <p class="eks"><span>Exemple</span>«&nbsp;La mère et le père se disputent tous les week-ends, et en mars il n’y avait plus d’argent&nbsp;» peut rester, même si les noms sont remplacés.</p>
+            </div>
+            <div class="punkt">
+              <h3>Les noms difficiles à reconnaître</h3>
+              <p>Des initiales sans point, des prénoms courts et des prénoms qui sont aussi des mots courants peuvent rester visibles, ou FrostCopy vous les demande. Rose en est un&nbsp;: c’est un prénom, et c’est aussi un mot. «&nbsp;Bill C-&nbsp;» dans une citation n’est pas une personne.</p>
+              <p class="eks"><span>Exemple</span>«&nbsp;Vu avec MC au sujet du dossier&nbsp;» peut rester, alors que «&nbsp;Marie-Claude Exemple&nbsp;» est remplacé. «&nbsp;Rose&nbsp;» en début de phrase est demandé.</p>
+            </div>
+            <div class="punkt">
+              <h3>Les numéros de dossier</h3>
+              <p>Le groupe est désactivé au départ. Un numéro de dossier de cour, une référence neutre et un numéro de demande d’accès restent&nbsp;: ils désignent un dossier, pas une personne à eux seuls. La Loi sur le système de justice pénale pour les adolescents limite la publication de certains noms. FrostCopy n’applique pas ces articles à votre place.</p>
+              <p class="eks"><span>Exemple</span>«&nbsp;500-17-014285-256&nbsp;» et «&nbsp;2026 ONSC 1400&nbsp;» restent. «&nbsp;Notre dossier&nbsp;: A-2026-01428&nbsp;» peut être remplacé si vous activez les numéros de dossier.</p>
+            </div>
+            <div class="punkt">
+              <h3>Il en remplace parfois trop</h3>
+              <p>Une adresse de cabinet ou le nom d’un autre organisme peuvent être remplacés avec le reste. Marquez une fois «&nbsp;Garder&nbsp;», et FrostCopy le garde ensuite.</p>
+              <p class="eks"><span>Exemple</span>L’adresse du bureau dans le pied de page est remplacée. Réglez-la sur «&nbsp;Toujours laisser visible&nbsp;», et elle reste.</p>
+            </div>
+          </details>
+
+          <details class="sek graa" id="gjor_ikke">
+            <summary><span class="merke">Non inclus</span>Ce que FrostCopy ne fait pas</summary>
+            <p class="intro">Ces éléments ne font pas partie de l’occultation.</p>
+            <div class="punkt">
+              <h3>Certains numéros restent</h3>
+              <p>Les numéros de facture, les lois et les décisions publiques restent. Un dossier de cour et une demande d’accès restent. Les montants sans personne, comme 1&nbsp;234,56&nbsp;$, ne sont pas un NAS.</p>
+              <p class="eks"><span>Exemple</span>«&nbsp;Loi sur l’accès, art.&nbsp;53&nbsp;» reste. «&nbsp;CV-26-00001400-0000&nbsp;» reste.</p>
+            </div>
+            <div class="punkt">
+              <h3>La reconnaissance indirecte</h3>
+              <p>Même sans nom, les personnes qui connaissent l’affaire peuvent souvent reconnaître de qui il s’agit à partir de la fonction, du lieu, de l’âge et de ce qui s’est passé. FrostCopy n’a pas de règle pour ces combinaisons.</p>
+              <p class="eks"><span>Exemple</span>«&nbsp;La seule médecin de la clinique du village a été arrêtée après l’incendie de mai&nbsp;» désigne une seule personne, même sans nom.</p>
+            </div>
+            <div class="punkt">
+              <h3>Les pièces jointes qui ne sont pas du texte</h3>
+              <p>Dans les courriels, les pièces jointes PDF, Word et images sont retirées de la copie et doivent être occultées comme des fichiers à part. La copie le dit.</p>
+              <p class="eks"><span>Exemple</span>Un courriel avec un formulaire numérisé devient un courriel avec une note indiquant que la pièce a été retirée.</p>
+            </div>
+            <div class="punkt">
+              <h3>La copie n’est pas anonymisée</h3>
+              <p>Tant que la clé, la liste des codes ou l’original existe, la copie peut être reliée aux personnes. Elle est dépersonnalisée, ou pseudonymisée, pas anonymisée. FrostCopy ne décide pas si une copie répond à la Loi sur l’accès, à la Loi sur l’accès à l’information, à la Loi&nbsp;25 ou à une autre règle. Vous pouvez inscrire le fondement vous-même, par exemple «&nbsp;Loi sur l’accès, art.&nbsp;53&nbsp;», «&nbsp;art.&nbsp;54&nbsp;», «&nbsp;art.&nbsp;59&nbsp;» ou «&nbsp;Loi sur l’accès à l’information, art.&nbsp;19(1)&nbsp;». Consulter un tiers est une procédure. Ce n’est pas, à soi seul, un motif de masque noir. Pour l’Alberta, la nouvelle loi d’accès est en vigueur depuis le 11 juin 2025. Le numéro d’article sur les renseignements personnels n’a pas été vérifié pour cette page&nbsp;: écrivez le motif vous-même.</p>
+              <p class="eks"><span>Exemple</span>Un extrait transmis à une chercheuse doit encore être vérifié par la personne qui signe la réponse, même si tous les noms sont remplacés.</p>
+            </div>
+          </details>
+
+          <details class="sek lilla" id="bilder">
+            <summary><span class="merke">Images</span>Images et pages numérisées</summary>
+            <p class="intro">Dans une image, FrostCopy doit d’abord lire le texte, ce qui entraîne plus d’erreurs que dans un texte ordinaire. Nous n’avons pas de chiffres pour cette édition.</p>
+            <div class="punkt">
+              <h3>Les visages</h3>
+              <p>Les visages sont pixelisés par défaut. Les petits visages, les visages de profil et ceux qui sont en partie cachés peuvent être manqués. FrostCopy ne reconnaît pas qui est qui.</p>
+              <p class="eks"><span>Exemple</span>De minuscules photos dans une liste du personnel peuvent rester nettes. Parcourez donc vous-même les images où figurent des personnes.</p>
+            </div>
+            <div class="punkt">
+              <h3>Seulement le texte et les visages</h3>
+              <p>Signatures, codes QR et codes-barres restent. L’écriture manuscrite et les plaques ne sont occultées que si FrostCopy parvient à les lire.</p>
+              <p class="eks"><span>Exemple</span>Dans un contrat numérisé, les noms imprimés sont remplacés, mais la signature manuscrite reste.</p>
+            </div>
+            <div class="punkt">
+              <h3>Mac, Windows et Linux</h3>
+              <p>Sur Mac, le texte des images est lu par Apple Vision. Sous Windows, la reconnaissance propre au système s’ajoute à Tesseract, en anglais et en français. Sous Linux, Tesseract lit l’anglais et le français.</p>
+              <p class="eks"><span>Exemple</span>Un formulaire photographié au téléphone donne moins de résultats que le même formulaire en fichier Word.</p>
+            </div>
+          </details>
+
+          <details class="sek signal" id="du_ma_selv">
+            <summary><span class="merke">Votre responsabilité</span>Ce que vous devez faire vous-même</summary>
+            <p class="intro">FrostCopy vous épargne beaucoup de travail, mais ceci reste de votre responsabilité.</p>
+            <div class="punkt">
+              <h3>Relisez la copie</h3>
+              <p>Relisez la copie avant de la communiquer, surtout pour les dossiers qui concernent une seule personne. FrostCopy trouve la grande majorité des noms et des numéros, mais ne peut pas promettre que tout ce qui est privé a disparu.</p>
+              <p class="eks"><span>Exemple</span>Avant d’envoyer une réponse à une demande d’accès, parcourez la copie à la recherche de phrases sur la famille qui en disent encore trop.</p>
+            </div>
+            <div class="punkt">
+              <h3>Réfléchissez à ce que vous désactivez</h3>
+              <p>Ce que vous désactivez, FrostCopy le laisse en grande partie visible. Dates, profession et relation, âge, employeur et numéros de dossier sont désactivés au départ.</p>
+              <p class="eks"><span>Exemple</span>Si vous désactivez «&nbsp;Sensible&nbsp;» pour garder le texte médical, tous les diagnostics restent.</p>
+            </div>
+            <div class="punkt">
+              <h3>Marquez ce que FrostCopy n’a pas trouvé</h3>
+              <p>Si FrostCopy a manqué un nom ou un numéro, cliquez dessus et choisissez de le masquer. Il est alors masqué dans tout le dossier, et FrostCopy s’en souvient pour le dossier suivant.</p>
+              <p class="eks"><span>Exemple</span>Vous voyez que «&nbsp;Samira&nbsp;» a été manqué dans un courrier. Vous le masquez, et il disparaît partout dans le dossier.</p>
+            </div>
+            <div class="punkt">
+              <h3>Supprimez la sauvegarde</h3>
+              <p>Par précaution, FrostCopy copie les originaux dans une sauvegarde chiffrée. Elle contient les renseignements personnels et reste jusqu’à ce que vous la supprimiez sous «&nbsp;Sauvegardes&nbsp;». FrostCopy vous rappelle les sauvegardes de plus de 30&nbsp;jours.</p>
+              <p class="eks"><span>Exemple</span>Après avoir occulté un dossier de notes cliniques, une copie chiffrée reste dans le dossier de FrostCopy jusqu’à ce que vous la retiriez.</p>
+            </div>
+          </details>
+
+          <details class="sek" id="teknisk">
+            <summary><span class="merke">Pour la TI</span>Les détails techniques</summary>
+            <p class="intro">Pour celles et ceux qui veulent savoir comment fonctionne le moteur.</p>
+            <div class="teknisk-innhold">
+              <details>
+                <summary>Le moteur en bref</summary>
+                <ul>
+                  <li>Trois parties&nbsp;: des règles canadiennes avec contrôles et listes de noms, un lecteur de phrases pour l’anglais, et la reconnaissance de texte pour les images.</li>
+                  <li>Contrôles&nbsp;: NAS (Luhn, y compris un NAS qui commence par 9), NAM du Québec si la date est réelle, numéro de santé de l’Ontario (Luhn et code de version ou étiquette), PHN de la Colombie-Britannique (MOD-11, pas un téléphone), code postal seulement dans une adresse, numéro d’entreprise d’une société laissé, cartes (Luhn). Pas d’IBAN. Les dossiers de cour, les références neutres et les demandes d’accès restent.</li>
+                  <li>Le modèle de phrases est fondé sur distilbert-base-cased, ajusté pour FrostCopy, environ 249&nbsp;Mo. Il lit l’anglais. Les étiquettes, les noms et les numéros en français sont pris par les règles. Les phrases privées en français le sont moins bien.</li>
+                  <li>Pas de grand modèle de langue et pas de clavardage dans le logiciel.</li>
+                  <li>Images&nbsp;: Apple Vision sur Mac. Reconnaissance de Windows et Tesseract en anglais et en français sous Windows. Tesseract en anglais et en français sous Linux. Visages&nbsp;: Apple Vision sur Mac, YuNet et UltraFace ailleurs.</li>
+                </ul>
+              </details>
+              <details>
+                <summary>Réseau, copies et stockage</summary>
+                <ul>
+                  <li>Le logiciel n’a pas de client HTTP. Commander une licence ouvre seulement notre site dans votre navigateur. Il n’y a pas de page de prix. La licence se commande par courriel à frostcopy@esbjugconsult.com.</li>
+                  <li>Le dossier des copies est créé à côté du dossier choisi, avec la terminaison «&nbsp;-clean&nbsp;», puis «&nbsp;-clean&nbsp;2&nbsp;» s’il existe déjà.</li>
+                  <li>Un contrôle final relit toute la copie avant de l’écrire. Ce contrôle peut lui aussi manquer des choses.</li>
+                  <li>Les commandes qui montrent ce que le logiciel contacte sont <a href="/frostcopy-ca/fr/pour-la-ti.html">sur la page pour la TI</a>.</li>
+                </ul>
+              </details>
+            </div>
+          </details>
+        </section>
+      </main>
+
+      <div class="slutt">
+        <strong>Aucune occultation automatique ne trouve tout.</strong>
+        <p>
+          FrostCopy trouve la grande majorité des noms et des numéros, mais pas tout ce qui est privé.
+          Relisez donc la copie avant de la communiquer. Vous restez responsable de ce que vous communiquez.
+          Tant que la clé existe, la copie est dépersonnalisée, pas anonymisée.
+          FrostCopy ne garantit pas qu’une copie réponde à une loi.
+        </p>
+        <p>Pour vérifier vous-même que FrostCopy n’envoie rien à l’extérieur, la marche à suivre est <a href="/frostcopy-ca/fr/pour-la-ti.html">sur la page pour la TI</a>.</p>
+      </div>
+
+      <p class="slutt-linje">Si vous trouvez quelque chose que FrostCopy aurait dû occulter, écrivez-nous. Nous mettons cette page à jour lorsque le moteur change.</p>
+    </div>
+    <script src="/frostcopy-ca/hva-klart-tar.js"></script>
+    <footer class="s-bunn">
+      <p class="s-bunn-merke"><i>FrostCopy</i> <span>par Tidemann Esbjug</span></p>
+      <nav aria-label="En savoir plus sur FrostCopy">
+        <a href="/frostcopy-ca/fr/">Accueil</a>
+        <a href="/frostcopy-ca/fr/pour-la-ti.html">Pour la TI</a>
+        <a href="/frostcopy-ca/fr/confidentialite/">Confidentialité</a>
+        <a href="/frostcopy-ca/fr/conditions/">Conditions</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -98,6 +98,14 @@ import utgaveAt from "./utgaver/at.js";
 import utgaveBe from "./utgaver/be.js";
 import utgaveDiafano from "./utgaver/diafano.js";
 import utgaveIn from "./utgaver/in.js";
+import utgave_frostcopy_au from "./utgaver/frostcopy-au.js";
+import utgave_frostcopy_nz from "./utgaver/frostcopy-nz.js";
+import utgave_frostcopy_za from "./utgaver/frostcopy-za.js";
+import utgave_frostcopy_ng from "./utgaver/frostcopy-ng.js";
+import utgave_frostcopy_sg from "./utgaver/frostcopy-sg.js";
+import utgave_frostcopy_ph from "./utgaver/frostcopy-ph.js";
+import utgave_frostcopy_ca from "./utgaver/frostcopy-ca.js";
+import utgave_limpido from "./utgaver/limpido.js";
 
 const NADE_DAGER = 14; // lisensen varer så mange dager etter at perioden er betalt til
 const MASKINKODE = /^[0-9A-HJKMNP-TV-Z]{4}(-[0-9A-HJKMNP-TV-Z]{4}){3}$/;
@@ -719,7 +727,7 @@ async function deBetalt(request, env, url) {
 // Samme løp som Alles Klar, men koden er felles og alt utgaven har for seg selv (adresse, navn, lisensprefiks,
 // pris og tekstene kunden ser) står i .worker/utgaver/<kode>.js. Se README.md der.
 
-export const UTGAVER = { gb: utgaveGb, fr: utgaveFr, es: utgaveEs, it: utgaveIt, nl: utgaveNl, pl: utgavePl, se: utgaveSe, dk: utgaveDk, at: utgaveAt, be: utgaveBe, diafano: utgaveDiafano, in: utgaveIn };
+export const UTGAVER = { gb: utgaveGb, fr: utgaveFr, es: utgaveEs, it: utgaveIt, nl: utgaveNl, pl: utgavePl, se: utgaveSe, dk: utgaveDk, at: utgaveAt, be: utgaveBe, diafano: utgaveDiafano, in: utgaveIn, "frostcopy-au": utgave_frostcopy_au, "frostcopy-nz": utgave_frostcopy_nz, "frostcopy-za": utgave_frostcopy_za, "frostcopy-ng": utgave_frostcopy_ng, "frostcopy-sg": utgave_frostcopy_sg, "frostcopy-ph": utgave_frostcopy_ph, "frostcopy-ca": utgave_frostcopy_ca, "limpido": utgave_limpido };
 
 /** Utgaver med to språk (Belgia: nederlandsk, og fransk under `u.fr`): bestillingen sier `lang`, og fakturaen og
  * lisens-e-posten skrives på det språket. Uten `u.fr` eller med et annet språk er utgaven som før. */

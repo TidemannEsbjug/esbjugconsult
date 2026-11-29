@@ -8,7 +8,7 @@ export { ChatHub } from "./chat.js";
 export { KlartLager } from "./klart.js";
 
 // Prissidene som er skjult (se fetch). Gruppe 1 er utgavens forside.
-const SKJULT_PRIS = /^\/(alles-klar|glockenklar|cest-clair|chiarissimo|clair-klaar\/fr|clair-klaar|clarisimo|klip-en-klaar|wszystko-jasne|klappatochklart|krystallklart|frostcopy-uk|frostcopy-in|diafano\/es|diafano|frostcopy)\/(?:pris|preis|prix|prezzi|prijzen|precios|precos|preços|cennik|priser|pricing|buy)(?:\/|$)/;
+const SKJULT_PRIS = /^\/(alles-klar|glockenklar|cest-clair|chiarissimo|clair-klaar\/fr|clair-klaar|clarisimo|klip-en-klaar|wszystko-jasne|klappatochklart|krystallklart|frostcopy-uk|frostcopy-in|frostcopy-au|frostcopy-nz|frostcopy-za|frostcopy-ng|frostcopy-sg|frostcopy-ph|frostcopy-ca|limpido|diafano\/es|diafano|frostcopy)\/(?:pris|preis|prix|prezzi|prijzen|precios|precos|preços|cennik|priser|pricing|buy)(?:\/|$)/;
 
 export default {
   async fetch(request, env, ctx) {
