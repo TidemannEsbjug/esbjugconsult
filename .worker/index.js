@@ -206,20 +206,35 @@ export default {
     if (svar.status === 200) try { const visit = pageVisit(request, env, url); if (visit) ctx.waitUntil(visit); } catch {}
     if (/\.(mp4|m4v|webm|mov|mp3|m4a)$/i.test(url.pathname)) return medRange(request, svar);
     if (/^\/(en\/)?$/.test(url.pathname) && svar.status === 200) return forklaringSprak(request, svar, url);
+    if (url.pathname === "/diafano/es/" && svar.status === 200) return diafanoLand(request, svar);
     return svar;
   },
 };
 
 // Forsidens seksjon 2 (forklaringsvideoen, eieren 25.11.2026): språket velges her på kanten, ut fra landet Cloudflare
 // ser og Accept-Language, så siden kommer med riktig film og plakat og nettleseren ikke må hente eller bytte noe selv.
-const FV_LAND = {"NO": "no", "SJ": "no", "US": "us", "GB": "gb", "IE": "ie", "DE": "de", "AT": "at", "CH": "ch", "LI": "de", "FR": "fr", "LU": "fr", "MC": "fr", "ES": "es", "AD": "es", "IT": "it", "SM": "it", "VA": "it", "NL": "nl", "PL": "pl", "SE": "se", "AX": "fisv", "DK": "dk", "FO": "dk", "GL": "dk", "BE": "be", "PT": "pt", "FI": "fi"};
-const FV_MERKE = {"no": "Klart", "us": "FrostCopy", "gb": "FrostCopy", "de": "Alles Klar", "at": "Glockenklar", "fr": "C’est Clair", "es": "Clarísimo", "it": "Chiarissimo", "nl": "Klip en Klaar", "pl": "Wszystko Jasne", "se": "Klappat och Klart", "dk": "Krystallklart", "benl": "Clair & Klaar", "befr": "Clair & Klaar", "bede": "Clair & Klaar", "ie": "FrostCopy", "chde": "Glatscher", "chfr": "Glatscher", "chit": "Glatscher", "pt": "Claríssimo", "fi": "Päivänselvä", "fisv": "Päivänselvä"};
-const FV_MAPPE = {"no": "/klart/film/forklaring.mp4", "us": "/frostcopy/film/forklaring.mp4", "gb": "/frostcopy-uk/film/forklaring.mp4", "de": "/alles-klar/film/forklaring.mp4", "at": "/glockenklar/film/forklaring.mp4", "fr": "/cest-clair/film/forklaring.mp4", "es": "/clarisimo/film/forklaring.mp4", "it": "/chiarissimo/film/forklaring.mp4", "nl": "/klip-en-klaar/film/forklaring.mp4", "pl": "/wszystko-jasne/film/forklaring.mp4", "se": "/klappatochklart/film/forklaring.mp4", "dk": "/krystallklart/film/forklaring.mp4", "benl": "/clair-klaar/film/forklaring.mp4", "befr": "/clair-klaar/fr/film/forklaring.mp4", "bede": "/clair-klaar/film/forklaring-de.mp4", "ie": "/frostcopy-ie/film/forklaring.mp4", "chde": "/glatscher/film/forklaring.mp4", "chfr": "/glatscher/film/forklaring-fr.mp4", "chit": "/glatscher/film/forklaring-it.mp4", "pt": "/clarissimo/film/forklaring-pt.mp4", "fi": "/paivanselva/film/forklaring.mp4", "fisv": "/paivanselva/film/forklaring-sv.mp4"};
+const FV_LAND = {"NO": "no", "SJ": "no", "US": "us", "GB": "gb", "IE": "ie", "DE": "de", "AT": "at", "CH": "ch", "LI": "de", "FR": "fr", "LU": "fr", "MC": "fr", "ES": "es", "AD": "es", "IT": "it", "SM": "it", "VA": "it", "NL": "nl", "PL": "pl", "SE": "se", "AX": "fisv", "DK": "dk", "FO": "dk", "GL": "dk", "BE": "be", "PT": "pt", "FI": "fi", "BR": "br", "AR": "ar", "CL": "cl", "CO": "co", "MX": "mx", "IN": "in", "CA": "ca", "AU": "au", "NZ": "nz", "ZA": "za", "NG": "ng", "SG": "sg", "PH": "ph"};
+const FV_MERKE = {"no": "Klart", "us": "FrostCopy", "gb": "FrostCopy", "de": "Alles Klar", "at": "Glockenklar", "fr": "C’est Clair", "es": "Clarísimo", "it": "Chiarissimo", "nl": "Klip en Klaar", "pl": "Wszystko Jasne", "se": "Klappat och Klart", "dk": "Krystallklart", "benl": "Clair & Klaar", "befr": "Clair & Klaar", "bede": "Clair & Klaar", "ie": "FrostCopy", "chde": "Glatscher", "chfr": "Glatscher", "chit": "Glatscher", "pt": "Claríssimo", "fi": "Päivänselvä", "fisv": "Päivänselvä", "br": "Diáfano", "ar": "Diáfano", "cl": "Diáfano", "co": "Diáfano", "mx": "Límpido", "in": "FrostCopy", "ca": "FrostCopy", "cafr": "FrostCopy", "au": "FrostCopy", "nz": "FrostCopy", "za": "FrostCopy", "ng": "FrostCopy", "sg": "FrostCopy", "ph": "FrostCopy"};
+const FV_MAPPE = {"no": "/klart/film/forklaring.mp4", "us": "/frostcopy/film/forklaring.mp4", "gb": "/frostcopy-uk/film/forklaring.mp4", "de": "/alles-klar/film/forklaring.mp4", "at": "/glockenklar/film/forklaring.mp4", "fr": "/cest-clair/film/forklaring.mp4", "es": "/clarisimo/film/forklaring.mp4", "it": "/chiarissimo/film/forklaring.mp4", "nl": "/klip-en-klaar/film/forklaring.mp4", "pl": "/wszystko-jasne/film/forklaring.mp4", "se": "/klappatochklart/film/forklaring.mp4", "dk": "/krystallklart/film/forklaring.mp4", "benl": "/clair-klaar/film/forklaring.mp4", "befr": "/clair-klaar/fr/film/forklaring.mp4", "bede": "/clair-klaar/film/forklaring-de.mp4", "ie": "/frostcopy-ie/film/forklaring.mp4", "chde": "/glatscher/film/forklaring.mp4", "chfr": "/glatscher/film/forklaring-fr.mp4", "chit": "/glatscher/film/forklaring-it.mp4", "pt": "/clarissimo/film/forklaring-pt.mp4", "fi": "/paivanselva/film/forklaring.mp4", "fisv": "/paivanselva/film/forklaring-sv.mp4", "br": "/diafano/film/forklaring.mp4", "ar": "/diafano/es/film/forklaring-ar.mp4", "cl": "/diafano/es/film/forklaring-cl.mp4", "co": "/diafano/es/film/forklaring-co.mp4", "mx": "/limpido/film/forklaring.mp4", "in": "/frostcopy-in/film/forklaring.mp4", "ca": "/frostcopy-ca/film/forklaring.mp4", "cafr": "/frostcopy-ca/film/forklaring-fr.mp4", "au": "/frostcopy-au/film/forklaring.mp4", "nz": "/frostcopy-nz/film/forklaring.mp4", "za": "/frostcopy-za/film/forklaring.mp4", "ng": "/frostcopy-ng/film/forklaring.mp4", "sg": "/frostcopy-sg/film/forklaring.mp4", "ph": "/frostcopy-ph/film/forklaring.mp4"};
+// Diáfano på spansk (/diafano/es/) deles av Argentina, Chile og Colombia: filmen med landscenen for landet Cloudflare ser (laget av bygg/nett-ut.py).
+const DIAFANO_ES = {"CL": {"src": "/diafano/es/film/forklaring-cl.mp4", "poster": "/diafano/es/film/forklaring-cl.jpg", "k": "12.8,22.2,38.6,45.7,57.5,71.4,84.0,105.4,120.0,135.4", "n": "153.1"}, "CO": {"src": "/diafano/es/film/forklaring-co.mp4", "poster": "/diafano/es/film/forklaring-co.jpg", "k": "12.8,22.2,38.6,45.7,57.5,72.0,84.6,106.0,120.6,136.0", "n": "153.7"}};
+function diafanoLand(request, svar) {
+  const f = DIAFANO_ES[request.cf?.country || ""];
+  if (!f) return svar;
+  return new HTMLRewriter()
+    .on("figure.film .spl", { element: (el) => { el.setAttribute("data-kapitler", f.k); el.setAttribute("data-lengde", f.n); } })
+    .on("figure.film video", { element: (el) => el.setAttribute("poster", f.poster) })
+    .on("figure.film source", { element: (el) => el.setAttribute("src", f.src) })
+    .transform(svar);
+}
 function forklaringSprak(request, svar, url) {
   let s = FV_LAND[request.cf?.country || ""];
   if (!s) for (const del of (request.headers.get("Accept-Language") || "").toLowerCase().split(",")) {
     const t = del.trim().split(";")[0];
     if (/^(nb|nn|no)\b/.test(t)) { s = "no"; break; }
+    const lok = {"pt-br": "br", "es-ar": "ar", "es-cl": "cl", "es-co": "co", "es-mx": "mx", "en-in": "in", "hi": "in", "hi-in": "in", "en-ca": "ca", "fr-ca": "cafr",
+                 "en-au": "au", "en-nz": "nz", "en-za": "za", "en-ng": "ng", "en-sg": "sg", "en-ph": "ph", "fil": "ph"}[t];
+    if (lok) { s = lok; break; }
     if (t === "en-ie") { s = "ie"; break; }
     if (t === "en-gb") { s = "gb"; break; }
     if (t.startsWith("en")) { s = "us"; break; }
@@ -232,7 +247,7 @@ function forklaringSprak(request, svar, url) {
     if (FV_MAPPE[t.slice(0, 2)]) { s = t.slice(0, 2); break; }
   }
   s ||= url.pathname.startsWith("/en/") ? "us" : "no";
-  const FV_G = {"be": {"fr": "befr", "de": "bede", "_": "benl"}, "ch": {"fr": "chfr", "it": "chit", "_": "chde"}, "fi": {"sv": "fisv", "_": "fi"}};   // flagg med flere språk
+  const FV_G = {"be": {"fr": "befr", "de": "bede", "_": "benl"}, "ch": {"fr": "chfr", "it": "chit", "_": "chde"}, "fi": {"sv": "fisv", "_": "fi"}, "ca": {"fr": "cafr", "_": "ca"}};   // flagg med flere språk
   if (FV_G[s]) { const t = (request.headers.get("Accept-Language") || "").toLowerCase().slice(0, 2); s = FV_G[s][t] || FV_G[s]._; }
   const m = FV_MAPPE[s];
   return new HTMLRewriter()
