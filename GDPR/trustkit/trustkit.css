@@ -1,0 +1,107 @@
+/* Trustkit (konsept 29.11.2026). Bygger på ../sider.css. */
+
+.s-del h3 {
+  margin-top: 30px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Merkene */
+.tk-merker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.tk-merke { margin: 0; }
+.tk-flate {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--s-flate);
+  box-shadow: var(--s-skygge);
+}
+.tk-flate.tk-mork { background: #0b2a63; }
+.tk-flate img { max-width: 100%; height: auto; }
+.tk-merke figcaption {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 4px 0;
+  font-size: 14.5px;
+  color: var(--s-blekk-3);
+}
+
+/* Tekstene: samme kopiering som kommandoene, men lyse og i vanlig skrift. */
+.cmd.tk-tekst {
+  background: var(--s-flate);
+  color: var(--s-blekk);
+  box-shadow: inset 4px 0 0 var(--s-bla), var(--s-skygge);
+}
+.cmd.tk-tekst .cmd-bar {
+  border-bottom-color: var(--s-linje);
+  color: var(--s-blekk-3);
+}
+.cmd.tk-tekst pre {
+  font-family: var(--s-serif);
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.cmd.tk-tekst .kopier {
+  background: var(--s-bla);
+  color: #fff;
+}
+
+/* Dokumentlista */
+.tk-dok {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tk-dok li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--s-linje);
+}
+.tk-dok li:first-child { border-top: 1px solid var(--s-linje); }
+.tk-dok b { grid-column: 1; }
+.tk-dok span { grid-column: 1; color: var(--s-blekk-2); }
+.tk-dok em, .tk-dok a {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.tk-knapp {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--s-bla);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.tk-knapp:hover { background: var(--s-bla-dyp); }
+
+.tk-farge {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  border-radius: 4px;
+  vertical-align: -3px;
+  box-shadow: inset 0 0 0 1px var(--s-linje-2);
+}
+.tk-farge:first-child { margin-left: 0; }
+.tk-f1 { background: #0050b8; }
+.tk-f2 { background: #071f4d; }
+.tk-f3 { background: #eef3fb; }
+
+@media (max-width: 600px) {
+  .tk-dok li { grid-template-columns: minmax(0, 1fr); }
+  .tk-dok em, .tk-dok a { grid-column: 1; grid-row: auto; }
+}

@@ -188,6 +188,14 @@ export default {
         ut.headers.set("X-Frame-Options", "SAMEORIGIN");
         return ut;
       }
+      // Trustkit-merkene (konsept 29.11.2026) skal kunne vises på kundenes egne sider: andre domener får hente dem,
+      // og de telles ikke som besøk (siden lover at merket ikke sporer noen).
+      if (/^\/trustkit\/merke\/[a-z0-9-]+\.svg$/.test(rest)) {
+        const ut = medHoder(svar);
+        ut.headers.set("Cross-Origin-Resource-Policy", "cross-origin");
+        ut.headers.set("Cache-Control", "public, max-age=86400");
+        return ut;
+      }
       if (svar.status === 200) try { const visit = pageVisit(request, env, url); if (visit) ctx.waitUntil(visit); } catch {}
       if (/\.mp4$/i.test(url.pathname)) return medHoder(await medRange(request, svar));
       return medHoder(svar);
