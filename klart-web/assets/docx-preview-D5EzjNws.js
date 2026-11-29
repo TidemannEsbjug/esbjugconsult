@@ -1,4 +1,4 @@
-import{J as fe}from"./documents-NDJ7LDfG.js";import"./_commonjsHelpers-Cpj98o6Y.js";import"./detect-W4_BdSOu.js";/*
+import{J as fe}from"./documents-D_CTBQgA.js";import"./_commonjsHelpers-Cpj98o6Y.js";import"./detect-C_cxdY94.js";/*
  * @license
  * docx-preview <https://github.com/VolodymyrBaydalka/docxjs>
  * Released under Apache License 2.0  <https://github.com/VolodymyrBaydalka/docxjs/blob/master/LICENSE>
