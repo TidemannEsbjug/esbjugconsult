@@ -253,6 +253,7 @@ export async function handleNedlasting(request, env, url) {
       { status: 503, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "retry-after": "3600" } }
     );
   }
+  if (fil.deler) return nedlastingIDeler(request, env, fil);
   const obj = await env.KLART_FILER.get(fil.key, { range: request.headers, onlyIf: request.headers });
   if (!obj) return new Response("Filen er ikke lastet opp ennå.", { status: 404 });
   const hoder = new Headers();
@@ -274,6 +275,57 @@ export async function handleNedlasting(request, env, url) {
   }
   hoder.set("content-length", String(obj.size));
   return new Response(request.method === "HEAD" ? null : obj.body, { headers: hoder });
+}
+
+// En fil over 300 MiB (grensen for `wrangler r2 object put`) ligger i R2 som deler: `deler: ["….part0", "….part1"]`
+// (29.11.2026, FrostCopy CA med to setningsmodeller). Kunden får én fil: delene strømmes etter hverandre, med Range over
+// hele filen, så en avbrutt nedlasting kan fortsette.
+async function nedlastingIDeler(request, env, fil) {
+  const hoder_ = await Promise.all(fil.deler.map((k) => env.KLART_FILER.head(k)));
+  if (hoder_.some((h) => !h)) return new Response("Filen er ikke lastet opp ennå.", { status: 404 });
+  const størrelser = hoder_.map((h) => h.size);
+  const total = størrelser.reduce((a, b) => a + b, 0);
+  const hoder = new Headers();
+  hoder.set("content-type", fil.type || (fil.key.endsWith(".dmg") ? DMG : fil.key.endsWith(".exe") ? EXE : DEB));
+  const ascii = fil.navn.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7e]/g, "_");
+  hoder.set("content-disposition", `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(fil.navn)}`);
+  hoder.set("etag", `"${hoder_.map((h) => h.etag).join("-")}"`);
+  hoder.set("accept-ranges", "bytes");
+  hoder.set("cache-control", "public, max-age=3600");
+  let fra = 0, til = total - 1, status = 200;
+  const m = (request.headers.get("range") || "").match(/^bytes=(\d*)-(\d*)$/);
+  if (m && (m[1] || m[2])) {
+    if (m[1]) { fra = Number(m[1]); if (m[2]) til = Math.min(Number(m[2]), total - 1); }
+    else fra = Math.max(0, total - Number(m[2]));
+    if (fra > til || fra >= total) {
+      hoder.set("content-range", `bytes */${total}`);
+      return new Response(null, { status: 416, headers: hoder });
+    }
+    status = 206;
+    hoder.set("content-range", `bytes ${fra}-${til}/${total}`);
+  }
+  const lengde = til - fra + 1;
+  hoder.set("content-length", String(lengde));
+  if (request.method === "HEAD") return new Response(null, { status, headers: hoder });
+  const { readable, writable } = new FixedLengthStream(lengde);
+  (async () => {
+    let start = 0;
+    try {
+      for (let i = 0; i < fil.deler.length; i++) {
+        const slutt = start + størrelser[i] - 1;
+        const a = Math.max(fra, start), b = Math.min(til, slutt);
+        if (a <= b) {
+          const o = await env.KLART_FILER.get(fil.deler[i], { range: { offset: a - start, length: b - a + 1 } });
+          await o.body.pipeTo(writable, { preventClose: true });
+        }
+        start += størrelser[i];
+      }
+      await writable.close();
+    } catch (e) {
+      await writable.abort(e).catch(() => {});
+    }
+  })();
+  return new Response(readable, { status, headers: hoder });
 }
 
 // ---------------------------------------------------------------------------

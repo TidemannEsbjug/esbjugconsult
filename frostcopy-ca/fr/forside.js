@@ -689,10 +689,10 @@ function nedlastingskort(tekst, kort, knapper) {
 
   // Windows- og Linux-pakkene kom 24.11.2026 (signert .exe, .deb for amd64 og arm64).
   var SYSTEM = {
-    windows: { navn: "Windows", fil: "FrostCopy.exe", storrelse: "281", neste: "Ouvrez le fichier pour installer FrostCopy." },
-    mac: { navn: "Mac", fil: "FrostCopy.dmg", storrelse: "297", neste: "Ouvrez le fichier et faites glisser FrostCopy dans le dossier Applications." },
-    linux: { navn: "Linux", fil: "FrostCopy_0.1.0_amd64.deb", storrelse: "279", neste: "Ouvrez le fichier pour installer FrostCopy." },
-    "linux-arm": { navn: "Linux (ARM)", fil: "FrostCopy_0.1.0_arm64.deb", storrelse: "279", neste: "Ouvrez le fichier pour installer FrostCopy." },
+    windows: { navn: "Windows", fil: "FrostCopy.exe", storrelse: "501", neste: "Ouvrez le fichier pour installer FrostCopy." },
+    mac: { navn: "Mac", fil: "FrostCopy.dmg", storrelse: "516", neste: "Ouvrez le fichier et faites glisser FrostCopy dans le dossier Applications." },
+    linux: { navn: "Linux", fil: "FrostCopy_0.1.0_amd64.deb", storrelse: "501", neste: "Ouvrez le fichier pour installer FrostCopy." },
+    "linux-arm": { navn: "Linux (ARM)", fil: "FrostCopy_0.1.0_arm64.deb", storrelse: "501", neste: "Ouvrez le fichier pour installer FrostCopy." },
   };
 
   var merke = kort.querySelector("[data-merke]");
