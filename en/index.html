@@ -328,6 +328,15 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
   .cc-dec,.cc-end{background:#ff3d57;color:#fff}
   .cc-mute{background:#183d85;color:#f2f6fb}
   .cc-mute.on{background:var(--y);color:var(--ink)}
+  /* Video: den besøkende viser Tidemann noe med kameraet (bakkameraet først). Forhåndsvisningen står i kortet, snuknappen oppe i hjørnet. */
+  .cc-cam{background:#183d85;color:#f2f6fb}
+  .cc-cam.on{background:var(--y);color:var(--ink)}
+  .cc-v{position:relative;margin-top:12px;border-radius:12px;overflow:hidden;background:#000}
+  .cc-v[hidden]{display:none}
+  .cc-vid{display:block;width:100%;max-height:42vh;object-fit:contain}
+  .cc-vid.selfie{transform:scaleX(-1)}
+  .cc-flip{position:absolute;top:8px;right:8px;width:38px;height:38px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(0,32,91,.65);color:#fff;cursor:pointer}
+  .cc-flip svg{width:20px;height:20px}
   /* Speilet i appen: ingen chat, ingen banner. */
   .speil #chat,.speil #cookies{display:none!important}
   /* Samtalelinje: chatten minimert under en samtale, så man kan navigere fritt. */
@@ -1700,23 +1709,22 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
      skjules når filmen spilles, og når den er ferdig peker spilleren videre til utgavesiden for språket. Videoene er de samme
      filene som på utgavesidene (<mappe>/film/forklaring.mp4), og ingen hentes før de spilles (preload="none"). Workeren setter
      data-sprak ut fra landet og språket til den som besøker (.worker/index.js, forklaringSprak). Spilleren: /spiller/. -->
-<section class="fv" data-sprak="us" aria-label="Klart explained">
+<section class="fv" data-sprak="no" aria-label="Klart forklart">
   <div class="fv-in">
-    <div class="spl spl-modul" data-merke="FrostCopy" data-ikon="/klart/assets/klart-ikon.png" data-kapitler="12.2,21.4,36.5,44.5,55.5,67.5,86.4,98.9,115.3" data-lengde="131.6" data-videre="/frostcopy/" data-videre-tekst="See FrostCopy">
-      <video preload="none" playsinline width="1920" height="1080"><source src="/frostcopy/film/forklaring.mp4" type="video/mp4"></video>
-      <div class="spl-inni fv-flagg" role="group" aria-label="Language">
+    <div class="spl spl-modul" data-merke="Klart" data-ikon="/klart/assets/klart-ikon.png" data-kapitler="11.8,21.7,37.3,44.7,57.8,70.9,91.3,105.6,124.1" data-lengde="144.2" data-videre="/klart/" data-videre-tekst="Se Klart">
+      <video preload="none" playsinline width="1920" height="1080"><source src="/klart/film/forklaring.mp4" type="video/mp4"></video>
+      <div class="spl-inni fv-flagg" role="group" aria-label="Språk">
       <button type="button" data-s="ar" title="Español (Argentina)" aria-label="Español (Argentina)"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#74acdf"/><rect y="5.33" width="22" height="5.33" fill="#fff"/><circle cx="11" cy="8" r="1.6" fill="#f6b40e"/></svg></button>
       <button type="button" data-s="au" title="Australia" aria-label="Australia"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#012169"/><path d="M0 0l11 8M11 0L0 8" stroke="#fff" stroke-width="1.6"/><path d="M0 0l11 8M11 0L0 8" stroke="#c8102e" stroke-width=".6"/><path d="M5.5 0v8M0 4h11" stroke="#fff" stroke-width="2.4"/><path d="M5.5 0v8M0 4h11" stroke="#c8102e" stroke-width="1.4"/><circle cx="5.5" cy="12" r="1.2" fill="#fff"/><circle cx="16.5" cy="2.6" r=".7" fill="#fff"/><circle cx="13.8" cy="6.8" r=".7" fill="#fff"/><circle cx="19.2" cy="6" r=".7" fill="#fff"/><circle cx="17.6" cy="9" r=".4" fill="#fff"/><circle cx="16.5" cy="13.2" r=".7" fill="#fff"/></svg></button>
-      <button type="button" data-s="at" title="Deutsch (Österreich)" aria-label="Deutsch (Österreich)"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#c8102e"/><rect y="5.33" width="22" height="5.33" fill="#fff"/></svg></button>
       <button type="button" data-s="be" title="België · Belgique · Belgien" aria-label="België · Belgique · Belgien"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#ef3340"/><rect width="14.67" height="16" fill="#fdda24"/><rect width="7.33" height="16" fill="#000"/></svg></button>
       <button type="button" data-s="br" title="Português (Brasil)" aria-label="Português (Brasil)"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#009c3b"/><path d="M11 2l9 6-9 6-9-6z" fill="#ffdf00"/><circle cx="11" cy="8" r="3.4" fill="#002776"/></svg></button>
       <button type="button" data-s="ca" title="Canada" aria-label="Canada"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#fff"/><rect width="5.5" height="16" fill="#d52b1e"/><rect x="16.5" width="5.5" height="16" fill="#d52b1e"/><path d="M11 3.6l.9 1.7 1-.5-.4 2.4 1.4-1.3.3.8 1.4-.3-.5 1.5.6.3-2.3 1.9.2.8-2.3-.3V12h-.6v-1.4l-2.3.3.2-.8-2.3-1.9.6-.3-.5-1.5 1.4.3.3-.8 1.4 1.3-.4-2.4 1 .5z" fill="#d52b1e"/></svg></button>
       <button type="button" data-s="cl" title="Español (Chile)" aria-label="Español (Chile)"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#fff"/><rect y="8" width="22" height="8" fill="#d52b1e"/><rect width="8" height="8" fill="#0039a6"/><path d="M4 2.2l.7 2.1h2.2l-1.8 1.3.7 2.1L4 6.4 2.2 7.7l.7-2.1-1.8-1.3h2.2z" fill="#fff"/></svg></button>
       <button type="button" data-s="co" title="Español (Colombia)" aria-label="Español (Colombia)"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#fcd116"/><rect y="8" width="22" height="4" fill="#003893"/><rect y="12" width="22" height="4" fill="#ce1126"/></svg></button>
       <button type="button" data-s="dk" title="Dansk" aria-label="Dansk"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#c8102e"/><rect x="6" width="3" height="16" fill="#fff"/><rect y="6.5" width="22" height="3" fill="#fff"/></svg></button>
+      <button type="button" data-s="ph" title="Philippines" aria-label="Philippines"><svg viewBox="0 0 22 16"><rect width="22" height="8" fill="#0038a8"/><rect y="8" width="22" height="8" fill="#ce1126"/><path d="M0 0l13.86 8L0 16z" fill="#fff"/><circle cx="4.6" cy="8" r="1.6" fill="#fcd116"/><g fill="#fcd116"><circle cx="1.4" cy="2" r=".6"/><circle cx="1.4" cy="14" r=".6"/><circle cx="11.2" cy="8" r=".6"/></g></svg></button>
       <button type="button" data-s="fi" title="Suomi · Svenska i Finland" aria-label="Suomi · Svenska i Finland"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#fff"/><rect x="6" width="3.5" height="16" fill="#002f6c"/><rect y="6.3" width="22" height="3.4" fill="#002f6c"/></svg></button>
       <button type="button" data-s="fr" title="Français" aria-label="Français"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#ef4135"/><rect width="14.67" height="16" fill="#fff"/><rect width="7.33" height="16" fill="#0055a4"/></svg></button>
-      <button type="button" data-s="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#ffce00"/><rect width="22" height="10.67" fill="#dd0000"/><rect width="22" height="5.33" fill="#000"/></svg></button>
       <button type="button" data-s="in" title="India" aria-label="India"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#fff"/><rect width="22" height="5.33" fill="#ff9933"/><rect y="10.67" width="22" height="5.33" fill="#138808"/><circle cx="11" cy="8" r="2" fill="none" stroke="#000080" stroke-width=".5"/><circle cx="11" cy="8" r=".5" fill="#000080"/></svg></button>
       <button type="button" data-s="ie" title="Ireland" aria-label="Ireland"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#ff883e"/><rect width="14.67" height="16" fill="#fff"/><rect width="7.33" height="16" fill="#169b62"/></svg></button>
       <button type="button" data-s="it" title="Italiano" aria-label="Italiano"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#ce2b37"/><rect width="14.67" height="16" fill="#fff"/><rect width="7.33" height="16" fill="#009246"/></svg></button>
@@ -1725,16 +1733,17 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
       <button type="button" data-s="nz" title="New Zealand" aria-label="New Zealand"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#012169"/><path d="M0 0l11 8M11 0L0 8" stroke="#fff" stroke-width="1.6"/><path d="M0 0l11 8M11 0L0 8" stroke="#c8102e" stroke-width=".6"/><path d="M5.5 0v8M0 4h11" stroke="#fff" stroke-width="2.4"/><path d="M5.5 0v8M0 4h11" stroke="#c8102e" stroke-width="1.4"/><g fill="#c8102e" stroke="#fff" stroke-width=".3"><circle cx="16.5" cy="3" r=".8"/><circle cx="14" cy="7.2" r=".8"/><circle cx="19" cy="6.3" r=".7"/><circle cx="16.5" cy="12.8" r=".9"/></g></svg></button>
       <button type="button" data-s="ng" title="Nigeria" aria-label="Nigeria"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#fff"/><rect width="7.33" height="16" fill="#008751"/><rect x="14.67" width="7.33" height="16" fill="#008751"/></svg></button>
       <button type="button" data-s="no" title="Norsk" aria-label="Norsk"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205b"/><rect y="7" width="22" height="2" fill="#00205b"/></svg></button>
-      <button type="button" data-s="ph" title="Philippines" aria-label="Philippines"><svg viewBox="0 0 22 16"><rect width="22" height="8" fill="#0038a8"/><rect y="8" width="22" height="8" fill="#ce1126"/><path d="M0 0l13.86 8L0 16z" fill="#fff"/><circle cx="4.6" cy="8" r="1.6" fill="#fcd116"/><g fill="#fcd116"><circle cx="1.4" cy="2" r=".6"/><circle cx="1.4" cy="14" r=".6"/><circle cx="11.2" cy="8" r=".6"/></g></svg></button>
       <button type="button" data-s="pl" title="Polski" aria-label="Polski"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#dc143c"/><rect width="22" height="8" fill="#fff"/></svg></button>
       <button type="button" data-s="pt" title="Português" aria-label="Português"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#da291c"/><rect width="8.8" height="16" fill="#046a38"/><circle cx="8.8" cy="8" r="2.6" fill="#ffe900"/></svg></button>
       <button type="button" data-s="sg" title="Singapore" aria-label="Singapore"><svg viewBox="0 0 22 16"><rect width="22" height="8" fill="#ef3340"/><rect y="8" width="22" height="8" fill="#fff"/><circle cx="4.6" cy="4" r="2.6" fill="#fff"/><circle cx="5.7" cy="4" r="2.5" fill="#ef3340"/><g fill="#fff"><circle cx="7.6" cy="2.5" r=".45"/><circle cx="9" cy="3.5" r=".45"/><circle cx="8.5" cy="5.1" r=".45"/><circle cx="6.7" cy="5.1" r=".45"/><circle cx="6.2" cy="3.5" r=".45"/></g></svg></button>
-      <button type="button" data-s="za" title="South Africa" aria-label="South Africa"><svg viewBox="0 0 22 16"><rect width="22" height="8" fill="#e03c31"/><rect y="8" width="22" height="8" fill="#001489"/><path d="M0 0l9 8h13M0 16l9-8" fill="none" stroke="#fff" stroke-width="5"/><path d="M0 0l9 8h13M0 16l9-8" fill="none" stroke="#007749" stroke-width="3"/><path d="M0 2.6L6.2 8 0 13.4z" fill="#ffb81c"/><path d="M0 4l4.6 4L0 12z" fill="#000"/></svg></button>
       <button type="button" data-s="es" title="Español" aria-label="Español"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#aa151b"/><rect y="4" width="22" height="8" fill="#f1bf00"/></svg></button>
-      <button type="button" data-s="se" title="Svenska" aria-label="Svenska"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#006aa7"/><rect x="6" width="3" height="16" fill="#fecc00"/><rect y="6.5" width="22" height="3" fill="#fecc00"/></svg></button>
-      <button type="button" data-s="ch" title="Schweiz · Suisse · Svizzera" aria-label="Schweiz · Suisse · Svizzera"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#da291c"/><rect x="9.5" y="3.5" width="3" height="9" fill="#fff"/><rect x="6.5" y="6.5" width="9" height="3" fill="#fff"/></svg></button>
       <button type="button" data-s="gb" title="English (UK)" aria-label="English (UK)"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#012169"/><path d="M0 0L22 16M22 0L0 16" stroke="#fff" stroke-width="3.2"/><path d="M0 0L22 16M22 0L0 16" stroke="#c8102e" stroke-width="1.1"/><path d="M11 0V16M0 8H22" stroke="#fff" stroke-width="5"/><path d="M11 0V16M0 8H22" stroke="#c8102e" stroke-width="3"/></svg></button>
+      <button type="button" data-s="ch" title="Schweiz · Suisse · Svizzera" aria-label="Schweiz · Suisse · Svizzera"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#da291c"/><rect x="9.5" y="3.5" width="3" height="9" fill="#fff"/><rect x="6.5" y="6.5" width="9" height="3" fill="#fff"/></svg></button>
+      <button type="button" data-s="se" title="Svenska" aria-label="Svenska"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#006aa7"/><rect x="6" width="3" height="16" fill="#fecc00"/><rect y="6.5" width="22" height="3" fill="#fecc00"/></svg></button>
+      <button type="button" data-s="za" title="South Africa" aria-label="South Africa"><svg viewBox="0 0 22 16"><rect width="22" height="8" fill="#e03c31"/><rect y="8" width="22" height="8" fill="#001489"/><path d="M0 0l9 8h13M0 16l9-8" fill="none" stroke="#fff" stroke-width="5"/><path d="M0 0l9 8h13M0 16l9-8" fill="none" stroke="#007749" stroke-width="3"/><path d="M0 2.6L6.2 8 0 13.4z" fill="#ffb81c"/><path d="M0 4l4.6 4L0 12z" fill="#000"/></svg></button>
+      <button type="button" data-s="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#ffce00"/><rect width="22" height="10.67" fill="#dd0000"/><rect width="22" height="5.33" fill="#000"/></svg></button>
       <button type="button" data-s="us" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#b22234"/><g fill="#fff"><rect y="1.23" width="22" height="1.23"/><rect y="3.69" width="22" height="1.23"/><rect y="6.15" width="22" height="1.23"/><rect y="8.62" width="22" height="1.23"/><rect y="11.08" width="22" height="1.23"/><rect y="13.54" width="22" height="1.23"/></g><rect width="9.4" height="8.62" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.6" cy="1.5" r=".45"/><circle cx="4.7" cy="1.5" r=".45"/><circle cx="7.8" cy="1.5" r=".45"/><circle cx="3.15" cy="3.3" r=".45"/><circle cx="6.25" cy="3.3" r=".45"/><circle cx="1.6" cy="5.1" r=".45"/><circle cx="4.7" cy="5.1" r=".45"/><circle cx="7.8" cy="5.1" r=".45"/><circle cx="3.15" cy="6.9" r=".45"/><circle cx="6.25" cy="6.9" r=".45"/></g></svg></button>
+      <button type="button" data-s="at" title="Deutsch (Österreich)" aria-label="Deutsch (Österreich)"><svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#c8102e"/><rect y="5.33" width="22" height="5.33" fill="#fff"/></svg></button>
     </div>
     </div>
   </div>
@@ -2166,7 +2175,7 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
   <div class="ch-pill" hidden><button type="button" class="cp-open" aria-label="Open the chat"><i></i><span class="cp-t">In a call with Tidemann</span></button><button type="button" class="cp-mute" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" class="cp-end" aria-label="Hang up"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.3 0-6.3.9-8.6 2.5-.5.4-.6 1-.3 1.5l1.6 2.5c.3.5.9.7 1.4.5l2.8-1c.5-.2.8-.7.8-1.2V12c1.4-.4 3-.4 4.6 0v1.8c0 .5.3 1 .8 1.2l2.8 1c.5.2 1.1 0 1.4-.5l1.6-2.5c.3-.5.2-1.1-.3-1.5C18.3 9.9 15.3 9 12 9z"/></svg></button></div>
   <section class="ch-p" role="dialog" aria-label="Chat with Tidemann" hidden>
     <div class="ch-h"><button class="ch-x" type="button" aria-label="Close chat">×</button><div class="ch-t"><b>Tidemann Esbjug</b><span class="ch-s"><i></i><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span><span></span></span></div><div class="ch-a"><button class="ch-ring" type="button" aria-label="Call Tidemann" title="Call Tidemann" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button><button class="ch-del" type="button">Delete conversation</button></div></div>
-    <div class="ch-call" hidden><div class="cc-i"><span class="cc-dot"></span><div><b class="cc-t">Tidemann is calling you</b><span class="cc-s">Voice call in the browser</span></div></div><div class="cc-b"><button type="button" class="cc-ans">Answer</button><button type="button" class="cc-dec">Decline</button><button type="button" class="cc-mute" hidden>Mute</button><button type="button" class="cc-min" hidden>Minimise</button><button type="button" class="cc-end" hidden>Hang up</button></div><audio class="cc-audio" autoplay playsinline></audio></div>
+    <div class="ch-call" hidden><div class="cc-i"><span class="cc-dot"></span><div><b class="cc-t">Tidemann is calling you</b><span class="cc-s">Voice call in the browser</span></div></div><div class="cc-b"><button type="button" class="cc-ans">Answer</button><button type="button" class="cc-dec">Decline</button><button type="button" class="cc-mute" hidden>Mute</button><button type="button" class="cc-cam" hidden>Camera</button><button type="button" class="cc-min" hidden>Minimise</button><button type="button" class="cc-end" hidden>Hang up</button></div><div class="cc-v" hidden><video class="cc-vid" autoplay playsinline muted></video><button type="button" class="cc-flip" aria-label="Switch camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></button></div><audio class="cc-audio" autoplay playsinline></audio></div>
     <div class="ch-m" aria-live="polite"></div>
     <a class="ch-mail" href="mailto:tidemann@esbjugconsult.com" hidden>Send an email instead?</a>
     <div class="ch-ck" hidden><p>Want the chat to remember you next time? Then I use cookies for the chat and to see how the site is used.</p><div><button type="button" class="ch-ck-ja">Yes, accept</button><button type="button" class="ch-ck-nei">No thanks</button></div></div>
@@ -2979,11 +2988,15 @@ const cc=$('.ch-call'),ccT=$('.cc-t'),ccS=$('.cc-s'),ccA=$('.cc-audio'),bAns=$('
 let pc=null,local=null,clock=null,t1=0,cs='',kanRinge=false,lov=false,callT=null;
 const rtc=d=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'rtc',data:d}))};
 const bMin=$('.cc-min');
-const btns=(...show)=>[bAns,bDec,bMute,bMin,bEnd].forEach(b=>b.hidden=!show.includes(b));
+// Video: appen sender med en videokanal (vtx) i tilbudet; «Kamera» legger kameraet på den uten ny forhandling.
+// Eldre appversjoner uten videokanal gir ingen kameraknapp.
+const bCam=$('.cc-cam'),ccV=$('.cc-v'),ccVid=$('.cc-vid'),bFlip=$('.cc-flip');
+let vtx=null,cam=null,facing='environment';
+const btns=(...show)=>[bAns,bDec,bMute,bCam,bMin,bEnd].forEach(b=>b.hidden=!show.includes(b));
 // «Ring» vises bare når Tidemann har slått det på for deg i appen (ctl «ring»), han er tilgjengelig, appen hans kan ta imot (serveren sier fra) og ingen samtale pågår.
 const ringBtn=()=>{bRing.hidden=!(lov&&kanRinge&&stat==='available'&&!cs&&ws&&ws.readyState===1)};
 const ringing=()=>{cs='inn';ringBtn();open(true);cc.hidden=false;cc.classList.add('ring');ccT.textContent='Tidemann is calling you';ccS.textContent='Voice call in the browser';btns(bAns,bDec)};
-const endCall=(msg,sub)=>{cs='';clearTimeout(callT);ringBtn();if(pc){pc.close();pc=null}if(!pill.hidden){pill.hidden=true;btn.hidden=false}if(local){local.getTracks().forEach(t=>t.stop());local=null}clearInterval(clock);cc.classList.remove('ring');
+const endCall=(msg,sub)=>{camStop();vtx=null;cs='';clearTimeout(callT);ringBtn();if(pc){pc.close();pc=null}if(!pill.hidden){pill.hidden=true;btn.hidden=false}if(local){local.getTracks().forEach(t=>t.stop());local=null}clearInterval(clock);cc.classList.remove('ring');
   if(bMute.classList.contains('on'))bMute.click();$('.cp-mute').classList.remove('on');
   if(cc.hidden)return;ccT.textContent=msg||'The call has ended';ccS.textContent=sub||'';btns();setTimeout(()=>{if(!cs)cc.hidden=true},sub?5000:2500)};
 const getMic=()=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
@@ -2993,9 +3006,9 @@ const koble=async()=>{cs='kobler';cc.classList.remove('ring');ccT.textContent='C
   const ice=await getIce();if(cs!=='kobler'||!local)return;
   pc=new RTCPeerConnection({iceServers:ice});local.getTracks().forEach(t=>pc.addTrack(t,local));
   pc.onicecandidate=e=>{if(e.candidate)rtc({cand:e.candidate})};
-  pc.ontrack=e=>{ccA.srcObject=e.streams[0];ccA.play().catch(()=>{})};
+  pc.ontrack=e=>{if(e.track.kind!=='audio')return;ccA.srcObject=e.streams[0]||new MediaStream([e.track]);ccA.play().catch(()=>{})};
   pc.onconnectionstatechange=()=>{const st=pc&&pc.connectionState;
-    if(st==='connected'){cs='på';clearTimeout(callT);ccT.textContent='In a call with Tidemann';btns(bMute,bMin,bEnd);t1=Date.now();clearInterval(clock);
+    if(st==='connected'){cs='på';clearTimeout(callT);ccT.textContent='In a call with Tidemann';btns(bMute,...(vtx?[bCam]:[]),bMin,bEnd);t1=Date.now();clearInterval(clock);
       clock=setInterval(()=>{const x=Math.floor((Date.now()-t1)/1000),tt=Math.floor(x/60)+':'+String(x%60).padStart(2,'0');ccS.textContent=tt;pillT.textContent='In a call · '+tt},500)}
     else if(st==='failed')endCall('Could not connect the call')};
   rtc({type:'ready'})};
@@ -3021,9 +3034,27 @@ $('.cp-open').onclick=()=>open(true);
 $('.cp-end').onclick=()=>{rtc({type:'bye'});endCall()};
 $('.cp-mute').onclick=()=>{bMute.click();$('.cp-mute').classList.toggle('on',bMute.classList.contains('on'))};
 bEnd.onclick=()=>{rtc({type:'bye'});endCall()};
+const camStop=()=>{if(cam){cam.stop();cam=null}ccV.hidden=true;ccVid.srcObject=null;bCam.classList.remove('on');bCam.textContent='Camera'};
+const camStart=async()=>{
+  const t=(await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:24,max:30}}})).getVideoTracks()[0];
+  if(!pc||!vtx||cs!=='på'){t.stop();return}
+  try{t.contentHint='detail'}catch{}   // skarpt bilde foran jevn bevegelse: han skal se detaljer
+  await vtx.sender.replaceTrack(t);
+  if(cam&&cam!==t)cam.stop();cam=t;
+  ccVid.srcObject=new MediaStream([t]);ccVid.classList.toggle('selfie',facing==='user');ccV.hidden=false;bCam.classList.add('on');bCam.textContent='Camera off';
+  rtc({type:'video',on:true,facing})};
+const camFeil=()=>{camStop();bCam.textContent='No camera access';setTimeout(()=>{if(!cam)bCam.textContent='Camera'},3000)};
+bCam.onclick=async()=>{if(cam){vtx&&vtx.sender.replaceTrack(null).catch(()=>{});camStop();rtc({type:'video',on:false});return}
+  try{await camStart()}catch{camFeil()}};
+// Snu: det gamle kameraet slippes først (telefoner gir sjelden to samtidig).
+bFlip.onclick=async()=>{if(!cam)return;facing=facing==='user'?'environment':'user';cam.stop();
+  try{await camStart()}catch{facing=facing==='user'?'environment':'user';try{await camStart()}catch{vtx&&vtx.sender.replaceTrack(null).catch(()=>{});camFeil();rtc({type:'video',on:false})}}};
 bMute.onclick=()=>{const on=!bMute.classList.contains('on');bMute.classList.toggle('on',on);bMute.textContent=on?'Unmute':'Mute';local&&local.getAudioTracks().forEach(t=>t.enabled=!on)};
 const onRtc=async d=>{try{
-  if(d.sdp&&pc){await pc.setRemoteDescription(d.sdp);await pc.setLocalDescription(await pc.createAnswer());rtc({sdp:pc.localDescription})}
+  if(d.sdp&&pc){await pc.setRemoteDescription(d.sdp);
+    vtx=pc.getTransceivers().find(t=>t.receiver&&t.receiver.track&&t.receiver.track.kind==='video')||null;
+    if(vtx){vtx.direction='sendonly';if(cam)await vtx.sender.replaceTrack(cam)}
+    await pc.setLocalDescription(await pc.createAnswer());rtc({sdp:pc.localDescription})}
   else if(d.cand&&pc)await pc.addIceCandidate(d.cand);
   else if(d.type==='decline'&&cs)endCall(d.reason==='busy'?'Tidemann is on another call':d.reason==='noanswer'?'Tidemann didn\'t answer':'Tidemann can\'t take the call right now','Feel free to send a message');
   else if(d.type==='bye'&&cs)endCall('Tidemann hung up')}catch(e){console.warn(e)}};

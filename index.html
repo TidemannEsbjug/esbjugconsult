@@ -328,6 +328,15 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
   .cc-dec,.cc-end{background:#ff3d57;color:#fff}
   .cc-mute{background:#183d85;color:#f2f6fb}
   .cc-mute.on{background:var(--y);color:var(--ink)}
+  /* Video: den besøkende viser Tidemann noe med kameraet (bakkameraet først). Forhåndsvisningen står i kortet, snuknappen oppe i hjørnet. */
+  .cc-cam{background:#183d85;color:#f2f6fb}
+  .cc-cam.on{background:var(--y);color:var(--ink)}
+  .cc-v{position:relative;margin-top:12px;border-radius:12px;overflow:hidden;background:#000}
+  .cc-v[hidden]{display:none}
+  .cc-vid{display:block;width:100%;max-height:42vh;object-fit:contain}
+  .cc-vid.selfie{transform:scaleX(-1)}
+  .cc-flip{position:absolute;top:8px;right:8px;width:38px;height:38px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(0,32,91,.65);color:#fff;cursor:pointer}
+  .cc-flip svg{width:20px;height:20px}
   /* Speilet i appen: ingen chat, ingen banner. */
   .speil #chat,.speil #cookies{display:none!important}
   /* Samtalelinje: chatten minimert under en samtale, så man kan navigere fritt. */
@@ -2166,7 +2175,7 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
   <div class="ch-pill" hidden><button type="button" class="cp-open" aria-label="Åpne chatten"><i></i><span class="cp-t">I samtale med Tidemann</span></button><button type="button" class="cp-mute" aria-label="Lyd av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" class="cp-end" aria-label="Legg på"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.3 0-6.3.9-8.6 2.5-.5.4-.6 1-.3 1.5l1.6 2.5c.3.5.9.7 1.4.5l2.8-1c.5-.2.8-.7.8-1.2V12c1.4-.4 3-.4 4.6 0v1.8c0 .5.3 1 .8 1.2l2.8 1c.5.2 1.1 0 1.4-.5l1.6-2.5c.3-.5.2-1.1-.3-1.5C18.3 9.9 15.3 9 12 9z"/></svg></button></div>
   <section class="ch-p" role="dialog" aria-label="Chat med Tidemann" hidden>
     <div class="ch-h"><button class="ch-x" type="button" aria-label="Lukk chat">×</button><div class="ch-t"><b>Tidemann Esbjug</b><span class="ch-s"><i></i><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span><span></span></span></div><div class="ch-a"><button class="ch-ring" type="button" aria-label="Ring Tidemann" title="Ring Tidemann" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Ring</button><button class="ch-del" type="button">Slett samtalen</button></div></div>
-    <div class="ch-call" hidden><div class="cc-i"><span class="cc-dot"></span><div><b class="cc-t">Tidemann ringer deg</b><span class="cc-s">Lydsamtale i nettleseren</span></div></div><div class="cc-b"><button type="button" class="cc-ans">Svar</button><button type="button" class="cc-dec">Avslå</button><button type="button" class="cc-mute" hidden>Lyd av</button><button type="button" class="cc-min" hidden>Minimer</button><button type="button" class="cc-end" hidden>Legg på</button></div><audio class="cc-audio" autoplay playsinline></audio></div>
+    <div class="ch-call" hidden><div class="cc-i"><span class="cc-dot"></span><div><b class="cc-t">Tidemann ringer deg</b><span class="cc-s">Lydsamtale i nettleseren</span></div></div><div class="cc-b"><button type="button" class="cc-ans">Svar</button><button type="button" class="cc-dec">Avslå</button><button type="button" class="cc-mute" hidden>Lyd av</button><button type="button" class="cc-cam" hidden>Kamera</button><button type="button" class="cc-min" hidden>Minimer</button><button type="button" class="cc-end" hidden>Legg på</button></div><div class="cc-v" hidden><video class="cc-vid" autoplay playsinline muted></video><button type="button" class="cc-flip" aria-label="Snu kameraet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></button></div><audio class="cc-audio" autoplay playsinline></audio></div>
     <div class="ch-m" aria-live="polite"></div>
     <a class="ch-mail" href="mailto:tidemann@esbjugconsult.com" hidden>Sende mail istedet?</a>
     <div class="ch-ck" hidden><p>Vil du at chatten skal huske deg til neste gang? Da bruker jeg informasjonskapsler til chatten og til å se hvordan siden brukes.</p><div><button type="button" class="ch-ck-ja">Ja, godta</button><button type="button" class="ch-ck-nei">Nei takk</button></div></div>
@@ -2979,11 +2988,15 @@ const cc=$('.ch-call'),ccT=$('.cc-t'),ccS=$('.cc-s'),ccA=$('.cc-audio'),bAns=$('
 let pc=null,local=null,clock=null,t1=0,cs='',kanRinge=false,lov=false,callT=null;
 const rtc=d=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'rtc',data:d}))};
 const bMin=$('.cc-min');
-const btns=(...show)=>[bAns,bDec,bMute,bMin,bEnd].forEach(b=>b.hidden=!show.includes(b));
+// Video: appen sender med en videokanal (vtx) i tilbudet; «Kamera» legger kameraet på den uten ny forhandling.
+// Eldre appversjoner uten videokanal gir ingen kameraknapp.
+const bCam=$('.cc-cam'),ccV=$('.cc-v'),ccVid=$('.cc-vid'),bFlip=$('.cc-flip');
+let vtx=null,cam=null,facing='environment';
+const btns=(...show)=>[bAns,bDec,bMute,bCam,bMin,bEnd].forEach(b=>b.hidden=!show.includes(b));
 // «Ring» vises bare når Tidemann har slått det på for deg i appen (ctl «ring»), han er tilgjengelig, appen hans kan ta imot (serveren sier fra) og ingen samtale pågår.
 const ringBtn=()=>{bRing.hidden=!(lov&&kanRinge&&stat==='available'&&!cs&&ws&&ws.readyState===1)};
 const ringing=()=>{cs='inn';ringBtn();open(true);cc.hidden=false;cc.classList.add('ring');ccT.textContent='Tidemann ringer deg';ccS.textContent='Lydsamtale i nettleseren';btns(bAns,bDec)};
-const endCall=(msg,sub)=>{cs='';clearTimeout(callT);ringBtn();if(pc){pc.close();pc=null}if(!pill.hidden){pill.hidden=true;btn.hidden=false}if(local){local.getTracks().forEach(t=>t.stop());local=null}clearInterval(clock);cc.classList.remove('ring');
+const endCall=(msg,sub)=>{camStop();vtx=null;cs='';clearTimeout(callT);ringBtn();if(pc){pc.close();pc=null}if(!pill.hidden){pill.hidden=true;btn.hidden=false}if(local){local.getTracks().forEach(t=>t.stop());local=null}clearInterval(clock);cc.classList.remove('ring');
   if(bMute.classList.contains('on'))bMute.click();$('.cp-mute').classList.remove('on');
   if(cc.hidden)return;ccT.textContent=msg||'Samtalen er avsluttet';ccS.textContent=sub||'';btns();setTimeout(()=>{if(!cs)cc.hidden=true},sub?5000:2500)};
 const getMic=()=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
@@ -2993,9 +3006,9 @@ const koble=async()=>{cs='kobler';cc.classList.remove('ring');ccT.textContent='K
   const ice=await getIce();if(cs!=='kobler'||!local)return;
   pc=new RTCPeerConnection({iceServers:ice});local.getTracks().forEach(t=>pc.addTrack(t,local));
   pc.onicecandidate=e=>{if(e.candidate)rtc({cand:e.candidate})};
-  pc.ontrack=e=>{ccA.srcObject=e.streams[0];ccA.play().catch(()=>{})};
+  pc.ontrack=e=>{if(e.track.kind!=='audio')return;ccA.srcObject=e.streams[0]||new MediaStream([e.track]);ccA.play().catch(()=>{})};
   pc.onconnectionstatechange=()=>{const st=pc&&pc.connectionState;
-    if(st==='connected'){cs='på';clearTimeout(callT);ccT.textContent='I samtale med Tidemann';btns(bMute,bMin,bEnd);t1=Date.now();clearInterval(clock);
+    if(st==='connected'){cs='på';clearTimeout(callT);ccT.textContent='I samtale med Tidemann';btns(bMute,...(vtx?[bCam]:[]),bMin,bEnd);t1=Date.now();clearInterval(clock);
       clock=setInterval(()=>{const x=Math.floor((Date.now()-t1)/1000),tt=Math.floor(x/60)+':'+String(x%60).padStart(2,'0');ccS.textContent=tt;pillT.textContent='I samtale · '+tt},500)}
     else if(st==='failed')endCall('Fikk ikke koblet til samtalen')};
   rtc({type:'ready'})};
@@ -3021,9 +3034,27 @@ $('.cp-open').onclick=()=>open(true);
 $('.cp-end').onclick=()=>{rtc({type:'bye'});endCall()};
 $('.cp-mute').onclick=()=>{bMute.click();$('.cp-mute').classList.toggle('on',bMute.classList.contains('on'))};
 bEnd.onclick=()=>{rtc({type:'bye'});endCall()};
+const camStop=()=>{if(cam){cam.stop();cam=null}ccV.hidden=true;ccVid.srcObject=null;bCam.classList.remove('on');bCam.textContent='Kamera'};
+const camStart=async()=>{
+  const t=(await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:24,max:30}}})).getVideoTracks()[0];
+  if(!pc||!vtx||cs!=='på'){t.stop();return}
+  try{t.contentHint='detail'}catch{}   // skarpt bilde foran jevn bevegelse: han skal se detaljer
+  await vtx.sender.replaceTrack(t);
+  if(cam&&cam!==t)cam.stop();cam=t;
+  ccVid.srcObject=new MediaStream([t]);ccVid.classList.toggle('selfie',facing==='user');ccV.hidden=false;bCam.classList.add('on');bCam.textContent='Kamera av';
+  rtc({type:'video',on:true,facing})};
+const camFeil=()=>{camStop();bCam.textContent='Ingen kameratilgang';setTimeout(()=>{if(!cam)bCam.textContent='Kamera'},3000)};
+bCam.onclick=async()=>{if(cam){vtx&&vtx.sender.replaceTrack(null).catch(()=>{});camStop();rtc({type:'video',on:false});return}
+  try{await camStart()}catch{camFeil()}};
+// Snu: det gamle kameraet slippes først (telefoner gir sjelden to samtidig).
+bFlip.onclick=async()=>{if(!cam)return;facing=facing==='user'?'environment':'user';cam.stop();
+  try{await camStart()}catch{facing=facing==='user'?'environment':'user';try{await camStart()}catch{vtx&&vtx.sender.replaceTrack(null).catch(()=>{});camFeil();rtc({type:'video',on:false})}}};
 bMute.onclick=()=>{const on=!bMute.classList.contains('on');bMute.classList.toggle('on',on);bMute.textContent=on?'Lyd på':'Lyd av';local&&local.getAudioTracks().forEach(t=>t.enabled=!on)};
 const onRtc=async d=>{try{
-  if(d.sdp&&pc){await pc.setRemoteDescription(d.sdp);await pc.setLocalDescription(await pc.createAnswer());rtc({sdp:pc.localDescription})}
+  if(d.sdp&&pc){await pc.setRemoteDescription(d.sdp);
+    vtx=pc.getTransceivers().find(t=>t.receiver&&t.receiver.track&&t.receiver.track.kind==='video')||null;
+    if(vtx){vtx.direction='sendonly';if(cam)await vtx.sender.replaceTrack(cam)}
+    await pc.setLocalDescription(await pc.createAnswer());rtc({sdp:pc.localDescription})}
   else if(d.cand&&pc)await pc.addIceCandidate(d.cand);
   else if(d.type==='decline'&&cs)endCall(d.reason==='busy'?'Tidemann er i en annen samtale':d.reason==='noanswer'?'Tidemann svarte ikke':'Tidemann kan ikke ta telefonen nå','Skriv gjerne en melding');
   else if(d.type==='bye'&&cs)endCall('Tidemann la på')}catch(e){console.warn(e)}};
