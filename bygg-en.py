@@ -22,11 +22,14 @@ T = [
     ('content="Tidemann Esbjug – KI Sherpa. Han tar de tunge løftene med å sette opp systemene riktig, så bedriften kan ta del i KI."',
      'content="Tidemann Esbjug is the AI Sherpa: he does the heavy lifting of setting up the systems right, so the business can take part in AI."'),
 
-    # --- Klart under snø (9.12.2026) ---
-    ('aria-label="Klart under snø"', 'aria-label="Klart under snow"'),
-    ('<h2 class="sno-h">Klart ligger under snøen en stund.</h2>', '<h2 class="sno-h">Klart is resting under the snow for a while.</h2>'),
-    ('Jeg har funnet en rekke forbedringer jeg kan gjøre, og har derfor bestemt meg for å jobbe mer med Klart før jeg slipper det ut igjen. Det viktigste for meg var å ha Klart klart i tilfelle det skulle oppstå et umiddelbart behov. Systemet står klart og kan tas i bruk om noe skulle skje, men inntil videre velger jeg å la det vokse seg større og bedre under snøen.',
-     'I have found a number of improvements I can make, so I have decided to keep working on Klart before I release it again. What mattered most to me was having Klart ready in case an urgent need should arise. The system is ready and can be put to use if something should happen, but for now I am choosing to let it grow bigger and better under the snow.'),
+    # --- Personvernverktøyet (9.12.2026) ---
+    ('aria-label="Personvernverktøyet"', 'aria-label="The privacy tool"'),
+    ('<p class="sno-l">Personvernverktøyet</p>', '<p class="sno-l">The Privacy Tool</p>'),
+    ('Lanseringen av personvernverktøyet er flyttet til senere.', 'The release of the privacy tool is moved to later.'),
+    ('Jeg har flere funksjoner jeg vil legge til, og jeg vil at brukeropplevelsen skal være helt på topp fra første dag. Derfor har jeg bestemt meg for å utvikle verktøyet videre før jeg slipper det ut igjen.',
+     'There are more features I want to add, and I want the experience to be excellent from day one. So I have decided to keep developing the tool before I release it again.'),
+    ('Det viktigste for meg var å ha det klart i tilfelle det skulle oppstå et umiddelbart behov. Det står klart og kan tas i bruk om noe skulle skje, men inntil videre velger jeg å bygge det videre.',
+     'What mattered most to me was having it ready in case an urgent need should arise. It is ready and can be put to use if something should happen, but for now I am choosing to keep building it.'),
 
     # --- AI-sherpa-heroen ---
     ('aria-label="KI Sherpa"', 'aria-label="The AI Sherpa"'),
