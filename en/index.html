@@ -860,6 +860,27 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
   @keyframes truffet{20%{transform:translate(-5px,3px) rotate(-1.2deg)}45%{transform:translate(5px,-2px) rotate(1deg)}70%{transform:translate(-2px,1px)}}
   .gjor{display:flex;flex-direction:column;gap:6px;padding:14px 20px 15px}
   .gjor[hidden],.poster[hidden]{display:none}
+  /* Armhevinger: kortet på kartet viser dagens tall; trykk åpner .arp (pulsens fullskjerm) med den arktiske søylen. */
+  .arm{appearance:none;display:flex;align-items:center;gap:14px;width:100%;max-width:min(420px,100%);padding:12px 18px 12px 14px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+  .arm[hidden]{display:none}
+  .arm-c{flex:none;display:block;height:64px;width:auto;aspect-ratio:74/108;min-height:0;margin:0;touch-action:auto} /* overstyrer den generelle canvas-regelen */
+  .arm-i{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .arm-n{font:italic 500 clamp(24px,2.6vw,36px)/1.05 var(--serif);letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+  .arm-pil{flex:none;width:18px;height:18px;opacity:.45;transition:opacity .2s,transform .2s}
+  .arm:hover .arm-pil,.arm:focus-visible .arm-pil{opacity:.9;transform:translateX(3px)}
+  .arm:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .arp-s{opacity:.8;font-size:11px}
+  .arp-hov{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(24px,6vw,96px)}
+  .arp-c{flex:none;display:block;height:min(62vh,560px);width:auto;aspect-ratio:74/188;min-height:0;margin:0;touch-action:auto;filter:drop-shadow(0 18px 30px rgba(0,32,91,.22))}
+  .arp-i{display:flex;flex-direction:column;gap:clamp(12px,2.4vh,26px);width:min(560px,100%);min-width:0}
+  .arp-tot{display:flex;align-items:flex-end;gap:14px}
+  .arp-k [hidden]{display:none}
+  .arp-logg{display:flex;align-items:flex-end;gap:3px;height:clamp(50px,10vh,110px)}
+  .arp-logg i{flex:1;min-height:2px;border-radius:3px 3px 1px 1px;background:rgba(0,32,91,.12)}
+  .arp-logg i.n{background:var(--ink)}
+  .arp-logg i.idag{background:var(--r)}
+  .arp-x{display:flex;justify-content:space-between;margin:-8px 0 0;font-size:11px;letter-spacing:.14em;opacity:.55}
+  @media (max-width:640px){.arp-hov{flex-direction:column;justify-content:flex-start;gap:18px}.arp-c{height:30vh}.arp-i{width:100%}}
   html:has(#chat.natt) .gjor{display:none}   /* sover han, sier natta det; «Holder på med» skjules */
   /* Postene: en bunke kort i frostet hvitt og isblått. Det øverste vises helt; de neste stikker så vidt ut bak (tynne, falmede kanter).
      Trykk, og det øverste tones ut og neste kommer fram. Tiden er når posten først ble skrevet. */
@@ -1110,7 +1131,7 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
   /* Mobil: kolonnene slås sammen til én, og banken står rett under pulsen og enhetene (Apple Watch live). */
   @media (max-width:760px){
     .venstre,.hoyre{display:contents}
-    .naa,.h-sokk{order:1}.sted{order:2}.gjor{order:3}.poster{order:4}.sens{order:5}.bank{order:6}.abo{order:6}.akse{order:7}.pod{order:8}
+    .naa,.h-sokk{order:1}.sted{order:2}.gjor{order:3}.arm{order:3}.poster{order:4}.sens{order:5}.bank{order:6}.abo{order:6}.akse{order:7}.pod{order:8}
   }
   /* Ingen farget boks eller ramme når man trykker med fingeren (Android); tastaturet får fortsatt fokusrammen. */
   *{-webkit-tap-highlight-color:transparent}
@@ -1512,7 +1533,7 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
     background-image:linear-gradient(rgba(160,200,250,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(160,200,250,.28) 1px,transparent 1px);background-size:72px 72px;
     -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 90%);mask-image:linear-gradient(to top,#000 0%,transparent 90%)}
   .th::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
-  .th-figur{position:absolute;z-index:-2;left:50%;bottom:0;height:min(88svh,64vw);transform:translateX(-50%);pointer-events:none}
+  .th-figur{position:absolute;z-index:-2;left:clamp(250px,25%,30vw);bottom:0;height:min(40svh,26vw);transform:none;pointer-events:none}
   .th-figur img{display:block;height:100%;width:auto;filter:drop-shadow(0 0 2px rgba(200,225,255,.4)) drop-shadow(0 0 36px rgba(130,185,255,.22))}
   .th-gl{border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 22px 54px rgba(0,8,30,.45);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
@@ -1533,6 +1554,16 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
   .th-s:nth-child(2){--d:0.12s}.th-s:nth-child(3){--d:0.24s}.th-s:nth-child(4){--d:0.36s}.th-s:nth-child(5){--d:0.48s}
   @keyframes thFyll{from{opacity:0;transform:scaleY(.2)}}
   /* Pulsen og postene til høyre. Pulsen har samme form som i kartet (stort tall, fjellgraf), i lyst på den mørke scenen. */
+  /* Presentasjonen midt på siden (eieren 09.12.2026): står over bildet, med luft imellom og en tynn rød
+     linje ned mot figuren nede til venstre, så det er tydelig at teksten og bildet hører sammen. */
+  .th-om{grid-column:2;position:relative;z-index:1;justify-self:center;align-self:center;max-width:min(46ch,38vw);
+    margin-bottom:clamp(70px,13svh,150px)}
+  .th-om p{margin:0;font:400 clamp(14px,1.08vw,18.5px)/1.62 var(--serif);letter-spacing:-.004em;color:rgba(255,255,255,.93);
+    text-wrap:pretty;text-shadow:0 1px 18px rgba(0,16,48,.55)}
+  .th-om::before{content:"";position:absolute;left:0;top:-14px;width:6px;height:6px;border-radius:50%;background:var(--r);
+    box-shadow:0 0 10px var(--r)}
+  .th-om::after{content:"";position:absolute;left:1px;top:calc(100% + 10px);width:1px;height:clamp(26px,5svh,62px);
+    transform-origin:0 0;transform:rotate(-24deg);background:linear-gradient(rgba(186,12,47,.95),rgba(186,12,47,0))}
   .th-hoyre{grid-column:3;display:flex;flex-direction:column;gap:18px;min-width:0}
   html:not(.data-klar) .th-hoyre{opacity:0}
   .data-klar .th-hoyre{animation:panelInn .6s ease both}
@@ -1563,8 +1594,9 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
   /* Mobil: egenskapene, så pulsen og postene, og bildet nederst, kuttet i bunnen av heroen. */
   @media (max-width:760px){
     .th{display:flex;flex-direction:column;align-items:stretch;max-height:none;gap:18px;padding:calc(env(safe-area-inset-top) + 28px) var(--g) 0}
-    .th-figur{position:relative;left:auto;transform:none;order:3;align-self:center;height:auto;width:min(112%,560px);margin-top:4px}
+    .th-figur{position:relative;left:auto;transform:none;order:3;align-self:flex-start;height:auto;width:min(62%,300px);margin-top:4px}
     .th-figur img{width:100%;height:auto}
+    .th-om{max-width:none;margin-bottom:clamp(18px,4svh,34px)}
   }
   @media (prefers-reduced-motion:reduce){.th-bar i.th-on{animation:none}}
   /* Klart øverst (eieren 12.11.2026): én skjerm i samme drakt som kartdelen under (lyst frostglass, mørkeblå skrift,
@@ -1690,6 +1722,9 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
       <li class="th-s max"><span class="th-n">Gratitude</span><b class="th-t">MAX</b><span class="th-bar" aria-hidden="true"><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i></span></li>
       <li class="th-s max"><span class="th-n">Bravery</span><b class="th-t">MAX</b><span class="th-bar" aria-hidden="true"><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i><i class="th-on"></i></span></li>
     </ul>
+  </div>
+  <div class="th-om">
+    <p>Hi my name is Tidemann and I like to surf and I like to ride quad bikes and I like to play PC and I like to play Nintendo and I like to play Playstation and I like to dive and I like to fish and I like to livestream my pulse, my location and my movements to my website 24/7 to build an immutable trust signal that can be verified by a superintelligence to streamline decision-making processes around the use of the security technologies I build to help humanity.</p>
   </div>
   <div class="th-hoyre">
     <a class="th-klart th-gl" href="/klart/" aria-label="Klart"><img src="/klart/assets/klart-ikon.png" width="256" height="256" alt="" aria-hidden="true"><span>Klart</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -2348,6 +2383,21 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
     <div class="hpp-k"><div><span>Lowest</span><b class="bk-lo">&ndash;</b></div><div><span>Average</span><b class="bk-av">&ndash;</b></div><div><span>Highest</span><b class="bk-hi">&ndash;</b></div><div><span>Time measured</span><b class="bk-fr">&ndash;</b></div></div>
   </div>
 </section>
+<!-- Armhevinger i fullskjerm: samme arktiske drakt som pulsen (.hpp), med den arktiske søylen, tallene og de siste 30 dagene. -->
+<section class="hpp arp live" role="dialog" aria-modal="true" aria-label="Pushups" hidden>
+  <div class="hpp-in">
+    <div class="hpp-top mono"><div class="hpp-tl"><span class="arp-s">Pushups · counted by camera</span></div><button class="hpp-x" type="button" aria-label="Close">&times;</button></div>
+    <div class="arp-hov">
+      <canvas class="arp-c" aria-hidden="true"></canvas>
+      <div class="arp-i">
+        <div class="arp-tot"><b class="hpp-n arp-n">–</b><span class="hpp-u">in total</span></div>
+        <div class="hpp-k arp-k"><div><span>Today</span><b class="arp-dag">&ndash;</b></div><div><span>This month</span><b class="arp-mnd">&ndash;</b></div><div class="arp-bs"><span>Best set</span><b class="arp-best">&ndash;</b></div><div><span>Days trained</span><b class="arp-dager">&ndash;</b></div></div>
+        <div class="arp-logg" role="img" aria-label="Pushups per day, last 30 days"></div>
+        <p class="mono arp-x" aria-hidden="true"><span>30 days</span><span>today</span></p>
+      </div>
+    </div>
+  </div>
+</section>
 <div class="ch" id="chat">
   <button class="ch-b" type="button" aria-label="Chat with Tidemann" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chat<span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span><i class="ch-n" hidden></i></button>
   <div class="ch-pill" hidden><button type="button" class="cp-open" aria-label="Open the chat"><i></i><span class="cp-t">In a call with Tidemann</span></button><button type="button" class="cp-mute" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" class="cp-end" aria-label="Hang up"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.3 0-6.3.9-8.6 2.5-.5.4-.6 1-.3 1.5l1.6 2.5c.3.5.9.7 1.4.5l2.8-1c.5-.2.8-.7.8-1.2V12c1.4-.4 3-.4 4.6 0v1.8c0 .5.3 1 .8 1.2l2.8 1c.5.2 1.1 0 1.4-.5l1.6-2.5c.3-.5.2-1.1-.3-1.5C18.3 9.9 15.3 9 12 9z"/></svg></button></div>
@@ -2386,6 +2436,12 @@ if(v?v.m==='lett':navigator.connection&&navigator.connection.saveData)document.d
     <span class="mono s-t">Right now</span>
     <b class="g-navn">–</b>
   </section>
+  <!-- Armhevinger i dag (eieren 13.11.2026). Trykk åpner hele oversikten (.arp), som pulsen. Data fra /chat/trening. -->
+  <button type="button" class="arm gl" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Pushups today. Open the overview.">
+    <canvas class="arm-c" aria-hidden="true"></canvas>
+    <span class="arm-i"><span class="mono s-t">Pushups today</span><b class="arm-n">–</b></span>
+    <svg class="arm-pil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </button>
   <section class="bank gl" hidden aria-label="Bank">
     <span class="mono s-t"><span>SpareBank 1</span><span class="bk-t"></span></span>
     <b class="bk-sum">–</b>
@@ -5194,6 +5250,171 @@ setInterval(tegn, 1000);
   };
   const start = () => setTimeout(() => requestAnimationFrame(f), 3000);
   if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+})();
+</script>
+<script>
+// Armhevinger: dagens tall på kartet (.arm), og hele oversikten i fullskjerm (.arp, pulsens arktiske drakt) når kortet trykkes.
+// Søylen er en arktisk utgave av søylen i treningsappen: samme mål (ColumnDimensions i appen), med is i stedet for skinnet,
+// snø på toppen og foten, istapper under kapitelet, rimsprekker, et lys som glir oppover og glimt som tennes og slukner.
+(() => {
+  const kort = document.querySelector('.arm'), vis = document.querySelector('.arp');
+  if (!kort || !vis) return;
+  const EN = document.documentElement.lang === 'en';
+  const fmt = (n) => n.toLocaleString(EN ? 'en-GB' : 'nb-NO');
+
+  // ── Den arktiske søylen ───────────────────────────────────────────────────
+  const AW = 62, SW = 42, AH = 8, EH = 5, BEH = 5, BAH = 8; // appens mål
+  const ML = 6, MT = 9, MB = 3; // plass til snøen utenfor søylen
+  const frø = (s) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const lin = (c, x0, y0, x1, y1, stopp) => { const g = c.createLinearGradient(x0, y0, x1, y1); for (const [o, f] of stopp) g.addColorStop(o, f); return g; };
+
+  const sil = new Map();
+  function silhuett(sk) {
+    if (sil.has(sk)) return sil.get(sk);
+    const cx = AW / 2, aw = AW / 2, sw = SW / 2, p = new Path2D();
+    let y = 0;
+    p.moveTo(cx - aw, y); p.lineTo(cx + aw, y); y += AH; p.lineTo(cx + aw, y); y += EH; p.lineTo(cx + sw, y);
+    y += sk; p.lineTo(cx + sw, y); y += BEH; p.lineTo(cx + aw, y); y += BAH; p.lineTo(cx + aw, y); p.lineTo(cx - aw, y);
+    y -= BAH; p.lineTo(cx - aw, y); y -= BEH; p.lineTo(cx - sw, y); y -= sk; p.lineTo(cx - sw, y); y -= EH; p.lineTo(cx - aw, y);
+    p.closePath();
+    sil.set(sk, p);
+    return p;
+  }
+
+  function stjerne(c, x, y, r, a) {
+    c.save(); c.globalAlpha = a; c.translate(x, y);
+    c.fillStyle = 'rgba(255,255,255,0.35)'; c.beginPath(); c.arc(0, 0, r * 0.9, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff'; c.beginPath();
+    for (let i = 0; i < 8; i++) { const v = (i * Math.PI) / 4, l = i % 2 ? r * 0.22 : r * 1.6; c.lineTo(Math.cos(v) * l, Math.sin(v) * l); }
+    c.closePath(); c.fill(); c.restore();
+  }
+
+  function tegn(cv, sk, t, levende) {
+    const H = sk + 26, BW = AW + 2 * ML, BH = H + MT + MB;
+    const css = cv.clientHeight; if (!css) return;
+    const dpr = window.devicePixelRatio || 1, s = css / BH;
+    const W = Math.round(BW * s * dpr), HP = Math.round(BH * s * dpr);
+    if (cv.width !== W || cv.height !== HP) { cv.width = W; cv.height = HP; }
+    const c = cv.getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, HP);
+    c.setTransform(dpr * s, 0, 0, dpr * s, dpr * s * ML, dpr * s * MT);
+    const S = silhuett(sk), y0 = AH + EH, yb = y0 + sk; // skaftets topp og bunn
+
+    // Lys i snøen under søylen.
+    const gl = c.createRadialGradient(AW / 2, H + 1, 0, AW / 2, H + 1, 40);
+    gl.addColorStop(0, 'rgba(255,255,255,0.8)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+    c.save(); c.translate(0, H + 1); c.scale(1, 0.14); c.translate(0, -(H + 1)); c.fillStyle = gl; c.fillRect(-10, H - 40, AW + 20, 80); c.restore();
+
+    // Isen: blank sylinder fra venstre mot høyre, lysere oppover.
+    c.save(); c.clip(S);
+    c.fillStyle = lin(c, 0, 0, AW, 0, [[0, '#7fa6cc'], [0.16, '#cfe5f6'], [0.32, '#f7fbff'], [0.46, '#d9ecfa'], [0.7, '#9fc3e3'], [1, '#6b95c0']]);
+    c.fillRect(0, 0, AW, H);
+    c.fillStyle = lin(c, 0, 0, 0, H, [[0, 'rgba(255,255,255,0.28)'], [1, 'rgba(59,120,196,0.14)']]);
+    c.fillRect(0, 0, AW, H);
+    c.fillStyle = 'rgba(0,32,91,0.07)'; c.fillRect(0, 0, AW, y0); c.fillRect(0, yb, AW, H - yb); // kapitel og fot litt dypere
+    // Kannelyrer: seks riller i skaftet, mørk kant og lys kant.
+    for (let i = 1; i <= 6; i++) {
+      const x = 10 + (SW * i) / 7;
+      c.strokeStyle = 'rgba(0,32,91,0.10)'; c.lineWidth = 1.1; c.beginPath(); c.moveTo(x, y0); c.lineTo(x, yb); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 0.8; c.beginPath(); c.moveTo(x + 1, y0); c.lineTo(x + 1, yb); c.stroke();
+    }
+    // Rimsprekker, alltid de samme.
+    const r = frø(7);
+    c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 0.45; c.lineCap = 'round';
+    for (let k = 0; k < Math.round(sk / 15); k++) {
+      let x = 12 + r() * 38, y = y0 + 4 + r() * (sk - 8), v = r() * Math.PI * 2;
+      c.beginPath(); c.moveTo(x, y);
+      for (let j = 0; j < 3; j++) { v += (r() - 0.5) * 1.6; const l = 3 + r() * 5; x += Math.cos(v) * l; y += Math.sin(v) * l; c.lineTo(x, y); }
+      c.stroke();
+    }
+    // Et lysbånd som glir oppover skaftet (7 s per runde).
+    if (levende) {
+      const p = (t % 7) / 7, m = yb + 30 - p * (sk + 60);
+      c.fillStyle = lin(c, 0, m - 24, 0, m + 24, [[0, 'rgba(255,255,255,0)'], [0.5, 'rgba(255,255,255,0.45)'], [1, 'rgba(255,255,255,0)']]);
+      c.fillRect(10, y0, SW, sk);
+    }
+    c.restore();
+
+    // Istapper under kapitelet, utenfor skaftet.
+    for (const [x, l] of [[2.5, 5], [5.5, 3.5], [8.2, 6.5], [53.8, 4], [56.6, 6.5], [59.6, 3]]) {
+      c.fillStyle = lin(c, 0, AH, 0, AH + l, [[0, '#ffffff'], [1, 'rgba(205,228,247,0.55)']]);
+      c.beginPath(); c.moveTo(x - 1.2, AH); c.lineTo(x + 1.2, AH); c.lineTo(x, AH + l); c.closePath(); c.fill();
+    }
+
+    // Snø på toppen, med skygge under.
+    const hette = new Path2D();
+    hette.moveTo(-3, 1.5);
+    hette.bezierCurveTo(-3, -3, 6, -6, 14, -5); hette.bezierCurveTo(22, -4, 26, -8.5, 34, -7.5);
+    hette.bezierCurveTo(42, -6.5, 48, -4, 54, -5.5); hette.bezierCurveTo(60, -7, 65, -3, 65, 1.5);
+    hette.bezierCurveTo(63, 3.2, 58, 2, 52, 2.6); hette.bezierCurveTo(40, 3.4, 24, 2.2, 12, 3.2); hette.bezierCurveTo(4, 3.8, -1, 3.2, -3, 1.5);
+    c.save(); c.translate(0, 1.2); c.fillStyle = 'rgba(0,32,91,0.12)'; c.fill(hette); c.restore();
+    c.fillStyle = lin(c, 0, -8, 0, 4, [[0, '#ffffff'], [1, '#e3effa']]); c.fill(hette);
+
+    // Snøfonn ved foten.
+    const fonn = new Path2D();
+    fonn.moveTo(-5, H + 2); fonn.bezierCurveTo(-3, H - 3, 8, H - 5, 16, H - 3.2); fonn.bezierCurveTo(26, H - 1.5, 34, H - 4.5, 44, H - 3.5);
+    fonn.bezierCurveTo(54, H - 2.5, 62, H - 5, 67, H + 2); fonn.closePath();
+    c.fillStyle = lin(c, 0, H - 5, 0, H + 2, [[0, '#ffffff'], [1, '#e6f1fb']]); c.fill(fonn);
+
+    // Glimt i isen og snøen.
+    const g = frø(11);
+    for (let i = 0; i < 7; i++) {
+      const x = 4 + g() * 54, y = i < 2 ? -4 + g() * 4 : y0 + g() * sk, fase = g() * Math.PI * 2;
+      const a = levende ? Math.max(0, Math.sin(t * 1.4 + fase)) ** 8 : i % 3 === 0 ? 0.8 : 0;
+      if (a > 0.02) stjerne(c, x, y, 2.6, a);
+    }
+  }
+
+  // ── Kortet og fullskjermen ────────────────────────────────────────────────
+  const minis = kort.querySelector('.arm-c'), stor = vis.querySelector('.arp-c'), lukk = vis.querySelector('.hpp-x');
+  const stille = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('lett');
+  let raf = 0, sist = 0;
+  const t0 = performance.now();
+  function løkke(nå) {
+    if (vis.hidden || document.hidden) return;
+    if (nå - sist >= 33) { sist = nå; tegn(stor, 150, (nå - t0) / 1000, true); }
+    raf = requestAnimationFrame(løkke);
+  }
+  function åpne(på) {
+    vis.hidden = !på; kort.setAttribute('aria-expanded', på);
+    document.documentElement.classList.toggle('hpp-open', på);
+    cancelAnimationFrame(raf);
+    if (på) {
+      tegn(stor, 150, 2, !stille);
+      if (!stille) raf = requestAnimationFrame(løkke);
+      lukk.focus({ preventScroll: true });
+    } else kort.focus({ preventScroll: true });
+  }
+  kort.addEventListener('click', () => åpne(true));
+  lukk.addEventListener('click', () => åpne(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !vis.hidden) åpne(false); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !vis.hidden && !stille) { cancelAnimationFrame(raf); raf = requestAnimationFrame(løkke); } });
+  addEventListener('resize', () => { if (!kort.hidden) tegn(minis, 70, 2, false); if (!vis.hidden) tegn(stor, 150, (performance.now() - t0) / 1000, !stille); });
+
+  // ── Tallene ───────────────────────────────────────────────────────────────
+  const logg = vis.querySelector('.arp-logg');
+  function fyll(d) {
+    kort.hidden = false;
+    kort.querySelector('.arm-n').textContent = fmt(d.iDag);
+    vis.querySelector('.arp-n').textContent = fmt(d.totalt);
+    vis.querySelector('.arp-dag').textContent = fmt(d.iDag);
+    vis.querySelector('.arp-mnd').textContent = fmt(d.maaned);
+    vis.querySelector('.arp-dager').textContent = fmt(d.dager);
+    vis.querySelector('.arp-bs').hidden = !d.bestSett;
+    if (d.bestSett) vis.querySelector('.arp-best').textContent = fmt(d.bestSett);
+    const maks = Math.max(1, ...d.logg.map((x) => x.n));
+    logg.replaceChildren(...d.logg.map((x, i) => {
+      const s = document.createElement('i');
+      if (x.n) s.className = i === d.logg.length - 1 ? 'idag' : 'n';
+      s.style.height = x.n ? `${Math.max(8, (x.n / maks) * 100)}%` : '';
+      s.title = `${x.d.slice(8)}.${x.d.slice(5, 7)}: ${fmt(x.n)}`;
+      return s;
+    }));
+    tegn(minis, 70, 2, false);
+  }
+  const hent = () => fetch('/chat/trening').then((r) => (r.ok ? r.json() : null)).then((d) => d && d.logg && fyll(d)).catch(() => {});
+  hent();
+  setInterval(() => { if (document.visibilityState === 'visible') hent(); }, 60000);
 })();
 </script>
 </body>

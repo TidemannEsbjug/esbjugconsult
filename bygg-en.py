@@ -277,9 +277,22 @@ T = [
 
 # V2 (forsiden fra 7.10.2026) har egne tekster. V1-tekstene den har byttet ut hoppes over.
 T_NY = [
+    # Armhevinger på kartet og i fullskjerm, med den arktiske søylen (13.11.2026).
+    ('aria-label="Armhevinger i dag. Åpne oversikten."', 'aria-label="Pushups today. Open the overview."'),
+    ('<span class="mono s-t">Armhevinger i dag</span>', '<span class="mono s-t">Pushups today</span>'),
+    ('aria-label="Armhevinger" hidden>', 'aria-label="Pushups" hidden>'),
+    ('<span class="arp-s">Armhevinger · talt med kamera</span>', '<span class="arp-s">Pushups · counted by camera</span>'),
+    ('<span class="hpp-u">i alt</span>', '<span class="hpp-u">in total</span>'),
+    ('<span>I dag</span><b class="arp-dag">', '<span>Today</span><b class="arp-dag">'),
+    ('<span>Denne måneden</span>', '<span>This month</span>'),
+    ('<span>Beste sett</span>', '<span>Best set</span>'),
+    ('<span>Dager trent</span>', '<span>Days trained</span>'),
+    ('aria-label="Armhevinger per dag, siste 30 dager"', 'aria-label="Pushups per day, last 30 days"'),
+    ('<span>30 dager</span><span>i dag</span>', '<span>30 days</span><span>today</span>'),
     # Klart øverst på forsiden og bunnlinjen under kartet (12.11.2026).
     ('<h1>Det revolusjonerende verktøyet for dokumentsladding</h1>', '<h1>The revolutionary document redaction tool</h1>'),
     ('</i>Lansert 11.11.2026</p>', '</i>Launched 11.11.2026</p>'),
+    ('<p>Hei jeg heter Tidemann og jeg liker å surfe og jeg liker å kjøre firehjuling og jeg liker å spille PC og jeg liker å spille Nintendo og jeg liker å spille Playstation og jeg liker å dykke og jeg liker å fiske og jeg liker å livestreame pulsen, lokasjonen og bevegelsene mine til nettsiden min 24/7 for å bygge et immutable tillitssignal som kan verifiseres av en superintelligens for å effektivisere beslutningsprosesser rundt bruk av sikkerhetsteknologiene jeg bygger for å hjelpe menneskeheten.</p>', '<p>Hi my name is Tidemann and I like to surf and I like to ride quad bikes and I like to play PC and I like to play Nintendo and I like to play Playstation and I like to dive and I like to fish and I like to livestream my pulse, my location and my movements to my website 24/7 to build an immutable trust signal that can be verified by a superintelligence to streamline decision-making processes around the use of the security technologies I build to help humanity.</p>'),
     ('<h2 class="th-h">Mål</h2>', '<h2 class="th-h">Aspiring to</h2>'),
     ('<span class="th-n">Nøling</span>', '<span class="th-n">Hesitation</span>'),
     ('<span class="th-n">Handlekraft</span>', '<span class="th-n">Agency</span>'),
