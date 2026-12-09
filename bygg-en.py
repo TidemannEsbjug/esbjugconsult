@@ -22,6 +22,15 @@ T = [
     ('content="Tidemann Esbjug – KI Sherpa. Han tar de tunge løftene med å sette opp systemene riktig, så bedriften kan ta del i KI."',
      'content="Tidemann Esbjug is the AI Sherpa: he does the heavy lifting of setting up the systems right, so the business can take part in AI."'),
 
+    # --- Klart under snø (9.12.2026) ---
+    ('aria-label="Klart under snø"', 'aria-label="Klart under snow"'),
+    ('<p class="sno-l">Klart · under snø</p>', '<p class="sno-l">Klart · under snow</p>'),
+    ('<h2 class="sno-h">Klart ligger under snøen en stund.</h2>', '<h2 class="sno-h">Klart is resting under the snow for a while.</h2>'),
+    ('Vi jobber med vårt største prosjekt. Mens vi legger til funksjoner, har vi bestemt at brukeropplevelsen skal være helt på topp fra første dag, så vi skyver lanseringen litt ut i tid.',
+     'We are working on our biggest project. As we add functionality, we have decided to make sure the user experience is stellar from day one, so we are moving the release a little further out.'),
+    ('Under snøen vokser det seg større og bedre, og det ligger klart i tilfelle verden trenger det.',
+     'Under the snow it keeps growing bigger and better, and it stays ready in case the world needs it.'),
+
     # --- AI-sherpa-heroen ---
     ('aria-label="KI Sherpa"', 'aria-label="The AI Sherpa"'),
     ('alt="Tegning av et taulag på vei opp en snødekt fjellrygg i Norge, med en rød hytte nede i dalen"',
@@ -278,8 +287,6 @@ T = [
 # V2 (forsiden fra 7.10.2026) har egne tekster. V1-tekstene den har byttet ut hoppes over.
 T_NY = [
     # Klart øverst på forsiden og bunnlinjen under kartet (12.11.2026).
-    ('<h1>Det revolusjonerende verktøyet for dokumentsladding</h1>', '<h1>The revolutionary document redaction tool</h1>'),
-    ('</i>Lansert 11.11.2026</p>', '</i>Launched 11.11.2026</p>'),
     ('<h2 class="th-h">Mål</h2>', '<h2 class="th-h">Aspiring to</h2>'),
     ('<span class="th-n">Nøling</span>', '<span class="th-n">Hesitation</span>'),
     ('<span class="th-n">Handlekraft</span>', '<span class="th-n">Agency</span>'),
@@ -291,7 +298,6 @@ T_NY = [
     ('<h2 class="at-h">Én alarm. Ett trykk. Familien ser det.</h2>', '<h2 class="at-h">One alarm. One tap. Everyone knows.</h2>'),
     ('<a class="kl-knapp" href="https://athenaalarm.app/no/">Se Athena', '<a class="kl-knapp" href="https://athenaalarm.app/">See Athena'),
     ('<p class="mono at-play">Google Play Store er på vei</p>', '<p class="mono at-play">Google Play Store is on the way</p>'),
-    ('>Se Klart <span', '>See Klart <span'),
     # Spire (Sprout) som seksjon 2 (17.11.2026). På engelsk heter appen Sprout.
     ('<section class="kl-hero at-hero sp-hero" aria-label="Spire">', '<section class="kl-hero at-hero sp-hero" aria-label="Sprout">'),
     ('</i>Lansert 16.11.2026</p>', '</i>Launched 16.11.2026</p>'),
@@ -302,7 +308,6 @@ T_NY = [
     ('src="/media/sprout-nb.mp4" poster="/media/sprout-nb.jpg"', 'src="/media/sprout-en.mp4" poster="/media/sprout-en.jpg"'),
     ('<li>Org.nr. 938 441 405</li>', '<li>Org. no. 938 441 405</li>'),
     ('<li>Glenneveien 272B, 1455 Nordre Frogn</li>', '<li>Glenneveien 272B, 1455 Nordre Frogn, Norway</li>'),
-    ('title="Klart, slik programmet ser ut"', 'title="Klart, as the program looks"'),
     # Aktive AI-abonnementer og den kompakte podkasten.
     ('aria-label="Aktive KI-abonnementer"', 'aria-label="Active AI subscriptions"'),
     ('<span class="mono s-t">Aktive KI-abonnementer</span>', '<span class="mono s-t">Active AI subscriptions</span>'),
