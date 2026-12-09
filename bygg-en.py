@@ -24,12 +24,9 @@ T = [
 
     # --- Klart under snø (9.12.2026) ---
     ('aria-label="Klart under snø"', 'aria-label="Klart under snow"'),
-    ('<p class="sno-l">Klart · under snø</p>', '<p class="sno-l">Klart · under snow</p>'),
     ('<h2 class="sno-h">Klart ligger under snøen en stund.</h2>', '<h2 class="sno-h">Klart is resting under the snow for a while.</h2>'),
-    ('Vi jobber med vårt største prosjekt. Mens vi legger til funksjoner, har vi bestemt at brukeropplevelsen skal være helt på topp fra første dag, så vi skyver lanseringen litt ut i tid.',
-     'We are working on our biggest project. As we add functionality, we have decided to make sure the user experience is stellar from day one, so we are moving the release a little further out.'),
-    ('Under snøen vokser det seg større og bedre, og det ligger klart i tilfelle verden trenger det.',
-     'Under the snow it keeps growing bigger and better, and it stays ready in case the world needs it.'),
+    ('Jeg har funnet en rekke forbedringer jeg kan gjøre, og har derfor bestemt meg for å jobbe mer med Klart før jeg slipper det ut igjen. Det viktigste for meg var å ha Klart klart i tilfelle det skulle oppstå et umiddelbart behov. Systemet står klart og kan tas i bruk om noe skulle skje, men inntil videre velger jeg å la det vokse seg større og bedre under snøen.',
+     'I have found a number of improvements I can make, so I have decided to keep working on Klart before I release it again. What mattered most to me was having Klart ready in case an urgent need should arise. The system is ready and can be put to use if something should happen, but for now I am choosing to let it grow bigger and better under the snow.'),
 
     # --- AI-sherpa-heroen ---
     ('aria-label="KI Sherpa"', 'aria-label="The AI Sherpa"'),
