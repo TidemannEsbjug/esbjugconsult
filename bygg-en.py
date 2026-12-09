@@ -24,12 +24,10 @@ T = [
 
     # --- Personvernverktøyet (9.12.2026) ---
     ('aria-label="Personvernverktøyet"', 'aria-label="The privacy tool"'),
-    ('<p class="sno-l">Personvernverktøyet</p>', '<p class="sno-l">The Privacy Tool</p>'),
-    ('Lanseringen av personvernverktøyet er flyttet til senere.', 'The release of the privacy tool is moved to later.'),
-    ('Jeg har flere funksjoner jeg vil legge til, og jeg vil at brukeropplevelsen skal være helt på topp fra første dag. Derfor har jeg bestemt meg for å utvikle verktøyet videre før jeg slipper det ut igjen.',
-     'There are more features I want to add, and I want the experience to be excellent from day one. So I have decided to keep developing the tool before I release it again.'),
-    ('Det viktigste for meg var å ha det klart i tilfelle det skulle oppstå et umiddelbart behov. Det står klart og kan tas i bruk om noe skulle skje, men inntil videre velger jeg å bygge det videre.',
-     'What mattered most to me was having it ready in case an urgent need should arise. It is ready and can be put to use if something should happen, but for now I am choosing to keep building it.'),
+    ('Jeg har utvidet omfanget og skalaen til personvernverktøyet mitt betydelig, og kunne ikke vært mer spent.',
+     'I have meaningfully expanded the scope and scale of my privacy tool, and could not be more excited.'),
+    ('Underveis har jeg kommet frem til at den nåværende markedsføringen og lanseringene ikke passer med helheten i det jeg leverer. Derfor velger jeg å videreføre utviklingsarbeidet, slik at verktøyet tjener det beste formålet.',
+     'In so doing, I have decided that the current marketing and releases do not fit my overall suite of delivery, and I therefore elect to further my development process to serve the ultimate good.'),
 
     # --- AI-sherpa-heroen ---
     ('aria-label="KI Sherpa"', 'aria-label="The AI Sherpa"'),
