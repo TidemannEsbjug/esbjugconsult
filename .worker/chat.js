@@ -43,6 +43,7 @@
 //   POST /chat/maskin             {navn, ledig}       a computer says it is on, every minute (colossus, starbase = Avia; key MASKIN_TOKEN)
 //   GET  /chat/oyet                               weather now in Dubai, Koh Phangan and Lombok (Open-Meteo, cached 15 min)
 //   GET  /chat/spor                               the public map: live position, today's trail, place name and the readings
+//   GET  /chat/grok[?format=tekst]                where he is and his pulse now, short, for Grok and other bots
 //   GET  /chat/hr                                 today's heart rate from the owner's Apple Watch (Oslo day, per minute) + live bpm
 //   GET  /chat/norge                              where visitors came from, counted by city (no addresses)
 //   POST /chat/besok                              the page was shown from a prefetch/prerender: same visit push as a page load
@@ -231,6 +232,35 @@ export async function handleChat(request, env, url) {
 
   if (path === "/chat/status") {
     return hub.fetch(new Request("https://hub/internal/status", { method: "POST", headers: { "x-role": "internal" }, body: JSON.stringify({ t: tid(url) }) }));
+  }
+
+  // For Grok og andre boter: bare der han er og pulsen nå, kort (samme data som /chat/spor og /chat/hr, som er offentlige).
+  // ?format=tekst gir én linje ren tekst.
+  if (path === "/chat/grok") {
+    const intern = (p, b) => hub.fetch(new Request("https://hub/internal/" + p, { method: "POST", headers: { "x-role": "internal" }, body: JSON.stringify(b) })).then((r) => r.ok ? r.json() : null);
+    const [s, h] = await Promise.all([intern("spor", {}), intern("hr", { r: "dag" })]);
+    const nå = Date.now(), l = s?.live, st = s?.tele?.sted, siste = s?.puls?.at(-1);
+    const oslo = (ts) => ts ? new Date(ts).toLocaleString("nb-NO", { timeZone: "Europe/Oslo", dateStyle: "short", timeStyle: "medium" }) : null;
+    const sek = (ts) => ts ? Math.round((nå - ts) / 1000) : null;
+    const pts = h?.pts || [], snitt = pts.length ? Math.round(pts.reduce((a, p) => a + p[1], 0) / pts.length) : null;
+    const d = {
+      navn: "Tidemann Esbjug", tid: oslo(nå),
+      sted: l ? { navn: l.kjent || [st?.strok, st?.by, st?.land].filter(Boolean).join(", ") || null, lat: +l.lat.toFixed(5), lon: +l.lon.toFixed(5),
+        noyaktighet_m: l.acc == null ? null : Math.round(l.acc), fart_kmt: l.spd == null || l.spd < 0 ? null : Math.round(l.spd * 3.6),
+        kart: `https://www.openstreetmap.org/?mlat=${l.lat.toFixed(5)}&mlon=${l.lon.toFixed(5)}#map=16/${l.lat.toFixed(5)}/${l.lon.toFixed(5)}`,
+        oppdatert: oslo(l.ts), sekunder_siden: sek(l.ts) } : null,
+      puls: { bpm: h?.live ?? null, live: h?.live != null, siste_maling: siste ? { bpm: siste[1], oppdatert: oslo(siste[0]), sekunder_siden: sek(siste[0]) } : null,
+        i_dag: pts.length ? { lav: h.lo, hoy: h.hi, snitt, minutter_malt: h.mins } : null },
+      kilde: "https://esbjugconsult.com",
+    };
+    const hode = { "cache-control": "no-store", "access-control-allow-origin": "*", "x-robots-tag": "noindex" };
+    if (url.searchParams.get("format") === "tekst") {
+      const t = [d.sted ? `Tidemann er ${d.sted.navn || "ukjent sted"} (${d.sted.lat}, ${d.sted.lon}), ${d.sted.fart_kmt ?? 0} km/t, posisjon fra ${d.sted.oppdatert}.` : "Posisjon mangler.",
+        d.puls.bpm != null ? `Pulsen er ${d.puls.bpm} slag i minuttet nå.` : d.puls.siste_maling ? `Siste puls ${d.puls.siste_maling.bpm} (${d.puls.siste_maling.oppdatert}).` : "Ingen puls nå.",
+        d.puls.i_dag ? `I dag: lav ${d.puls.i_dag.lav}, høy ${d.puls.i_dag.hoy}, snitt ${d.puls.i_dag.snitt}.` : ""].filter(Boolean).join(" ");
+      return new Response(t + "\n", { headers: { ...hode, "content-type": "text/plain; charset=utf-8" } });
+    }
+    return new Response(JSON.stringify(d, null, 2), { headers: { ...hode, "content-type": "application/json; charset=utf-8" } });
   }
 
   if (path === "/chat/spor") {
