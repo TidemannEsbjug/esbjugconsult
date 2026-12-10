@@ -240,6 +240,9 @@ export async function handleChat(request, env, url) {
     const intern = (p, b) => hub.fetch(new Request("https://hub/internal/" + p, { method: "POST", headers: { "x-role": "internal" }, body: JSON.stringify(b) })).then((r) => r.ok ? r.json() : null);
     const [s, h] = await Promise.all([intern("spor", {}), intern("hr", { r: "dag" })]);
     const nå = Date.now(), l = s?.live, st = s?.tele?.sted, siste = s?.puls?.at(-1);
+    // iPhonen sender ny posisjon først når den har flyttet seg 8 m. Målingene dens (batteri, nett) går bare mens delingen er på,
+    // så en fersk måling betyr at posisjonen fortsatt stemmer, bare uendret.
+    const ip = s?.tele?.iphone?.ts, bekreftet = l ? Math.max(l.ts, ip && nå - ip < 120e3 ? ip : 0) : null;
     const oslo = (ts) => ts ? new Date(ts).toLocaleString("nb-NO", { timeZone: "Europe/Oslo", dateStyle: "short", timeStyle: "medium" }) : null;
     const sek = (ts) => ts ? Math.round((nå - ts) / 1000) : null;
     const pts = h?.pts || [], snitt = pts.length ? Math.round(pts.reduce((a, p) => a + p[1], 0) / pts.length) : null;
@@ -248,14 +251,14 @@ export async function handleChat(request, env, url) {
       sted: l ? { navn: l.kjent || [st?.strok, st?.by, st?.land].filter(Boolean).join(", ") || null, lat: +l.lat.toFixed(5), lon: +l.lon.toFixed(5),
         noyaktighet_m: l.acc == null ? null : Math.round(l.acc), fart_kmt: l.spd == null || l.spd < 0 ? null : Math.round(l.spd * 3.6),
         kart: `https://www.openstreetmap.org/?mlat=${l.lat.toFixed(5)}&mlon=${l.lon.toFixed(5)}#map=16/${l.lat.toFixed(5)}/${l.lon.toFixed(5)}`,
-        oppdatert: oslo(l.ts), sekunder_siden: sek(l.ts) } : null,
+        flyttet_sist: oslo(l.ts), bekreftet: oslo(bekreftet), sekunder_siden: sek(bekreftet) } : null,
       puls: { bpm: h?.live ?? null, live: h?.live != null, siste_maling: siste ? { bpm: siste[1], oppdatert: oslo(siste[0]), sekunder_siden: sek(siste[0]) } : null,
         i_dag: pts.length ? { lav: h.lo, hoy: h.hi, snitt, minutter_malt: h.mins } : null },
       kilde: "https://esbjugconsult.com",
     };
     const hode = { "cache-control": "no-store", "access-control-allow-origin": "*", "x-robots-tag": "noindex" };
     if (url.searchParams.get("format") === "tekst") {
-      const t = [d.sted ? `Tidemann er ${d.sted.navn || "ukjent sted"} (${d.sted.lat}, ${d.sted.lon}), ${d.sted.fart_kmt ?? 0} km/t, posisjon fra ${d.sted.oppdatert}.` : "Posisjon mangler.",
+      const t = [d.sted ? `Tidemann er ${d.sted.navn || "ukjent sted"} (${d.sted.lat}, ${d.sted.lon}), ${d.sted.fart_kmt ?? 0} km/t, bekreftet for ${d.sted.sekunder_siden} s siden.` : "Posisjon mangler.",
         d.puls.bpm != null ? `Pulsen er ${d.puls.bpm} slag i minuttet nå.` : d.puls.siste_maling ? `Siste puls ${d.puls.siste_maling.bpm} (${d.puls.siste_maling.oppdatert}).` : "Ingen puls nå.",
         d.puls.i_dag ? `I dag: lav ${d.puls.i_dag.lav}, høy ${d.puls.i_dag.hoy}, snitt ${d.puls.i_dag.snitt}.` : ""].filter(Boolean).join(" ");
       return new Response(t + "\n", { headers: { ...hode, "content-type": "text/plain; charset=utf-8" } });
