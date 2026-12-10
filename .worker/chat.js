@@ -254,13 +254,23 @@ export async function handleChat(request, env, url) {
         flyttet_sist: oslo(l.ts), bekreftet: oslo(bekreftet), sekunder_siden: sek(bekreftet) } : null,
       puls: { bpm: h?.live ?? null, live: h?.live != null, siste_maling: siste ? { bpm: siste[1], oppdatert: oslo(siste[0]), sekunder_siden: sek(siste[0]) } : null,
         i_dag: pts.length ? { lav: h.lo, hoy: h.hi, snitt, minutter_malt: h.mins } : null },
+      merk: "iPhonen sender ny posisjon bare etter 8 m bevegelse. flyttet_sist er derfor ikke alderen på dataene; bekreftet og sekunder_siden er det.",
       kilde: "https://esbjugconsult.com",
     };
     const hode = { "cache-control": "no-store", "access-control-allow-origin": "*", "x-robots-tag": "noindex" };
     if (url.searchParams.get("format") === "tekst") {
-      const t = [d.sted ? `Tidemann er ${d.sted.navn || "ukjent sted"} (${d.sted.lat}, ${d.sted.lon}), ${d.sted.fart_kmt ?? 0} km/t, bekreftet for ${d.sted.sekunder_siden} s siden.` : "Posisjon mangler.",
-        d.puls.bpm != null ? `Pulsen er ${d.puls.bpm} slag i minuttet nå.` : d.puls.siste_maling ? `Siste puls ${d.puls.siste_maling.bpm} (${d.puls.siste_maling.oppdatert}).` : "Ingen puls nå.",
-        d.puls.i_dag ? `I dag: lav ${d.puls.i_dag.lav}, høy ${d.puls.i_dag.hoy}, snitt ${d.puls.i_dag.snitt}.` : ""].filter(Boolean).join(" ");
+      // Klartekst for Grok: hver linje sier hva tallet er, og hvorfor «sist flyttet» kan være lenge siden uten at dataene er gamle.
+      const kl = (s) => s ? s.split(", ")[1] : "ukjent", x = d.sted, p = d.puls;
+      const by = [st?.by, st?.land].filter(Boolean).join(", ");
+      const t = [
+        `Tidemann Esbjug, status ${d.tid} (norsk tid).`,
+        x ? `Sted: ${x.navn || "ukjent"}${by && x.navn !== by ? ` (${by})` : ""}. Koordinater ${x.lat}, ${x.lon}, nøyaktighet ${x.noyaktighet_m ?? "?"} m. Kart: ${x.kart}` : "Sted: ukjent, iPhonen deler ikke posisjonen nå.",
+        x ? `Bevegelse: ${(x.fart_kmt ?? 0) < 2 ? "står stille" : `beveger seg i ${x.fart_kmt} km/t`}. Flyttet seg sist kl. ${kl(x.flyttet_sist)}. iPhonen bekreftet posisjonen for ${x.sekunder_siden} sekunder siden, så stedet gjelder nå.` : "",
+        p.bpm != null ? `Puls: ${p.bpm} slag i minuttet akkurat nå (live fra Apple Watch).`
+          : p.siste_maling ? `Puls: ingen live puls nå. Siste måling var ${p.siste_maling.bpm} slag i minuttet kl. ${kl(p.siste_maling.oppdatert)}.` : "Puls: ingen måling i dag.",
+        p.i_dag ? `Puls i dag: lavest ${p.i_dag.lav}, høyest ${p.i_dag.hoy}, snitt ${p.i_dag.snitt} slag i minuttet.` : "",
+        x ? "Merk: iPhonen sender ny posisjon bare når han har flyttet seg mer enn 8 meter. «Flyttet seg sist» er derfor ikke alderen på dataene; «bekreftet» er det." : "",
+      ].filter(Boolean).join("\n");
       return new Response(t + "\n", { headers: { ...hode, "content-type": "text/plain; charset=utf-8" } });
     }
     return new Response(JSON.stringify(d, null, 2), { headers: { ...hode, "content-type": "application/json; charset=utf-8" } });
