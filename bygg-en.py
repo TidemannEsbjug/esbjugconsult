@@ -22,6 +22,13 @@ T = [
     ('content="Tidemann Esbjug – KI Sherpa. Han tar de tunge løftene med å sette opp systemene riktig, så bedriften kan ta del i KI."',
      'content="Tidemann Esbjug is the AI Sherpa: he does the heavy lifting of setting up the systems right, so the business can take part in AI."'),
 
+    # --- Personvernverktøyet (9.12.2026) ---
+    ('aria-label="Personvernverktøyet"', 'aria-label="The privacy tool"'),
+    ('Jeg har utvidet omfanget og skalaen til personvernverktøyet mitt betydelig, og kunne ikke vært mer spent.',
+     'I have meaningfully expanded the scope and scale of my privacy tool, and could not be more excited.'),
+    ('Underveis har jeg kommet frem til at den nåværende markedsføringen og lanseringene ikke passer med helheten i det jeg leverer. Derfor velger jeg å videreføre utviklingsarbeidet, slik at verktøyet tjener det beste formålet.',
+     'In so doing, I have decided that the current marketing and releases do not fit my overall suite of delivery, and I therefore elect to further my development process to serve the ultimate good.'),
+
     # --- AI-sherpa-heroen ---
     ('aria-label="KI Sherpa"', 'aria-label="The AI Sherpa"'),
     ('alt="Tegning av et taulag på vei opp en snødekt fjellrygg i Norge, med en rød hytte nede i dalen"',
@@ -277,22 +284,7 @@ T = [
 
 # V2 (forsiden fra 7.10.2026) har egne tekster. V1-tekstene den har byttet ut hoppes over.
 T_NY = [
-    # Armhevinger på kartet og i fullskjerm, med den arktiske søylen (13.11.2026).
-    ('aria-label="Armhevinger i dag. Åpne oversikten."', 'aria-label="Pushups today. Open the overview."'),
-    ('<span class="mono s-t">Armhevinger i dag</span>', '<span class="mono s-t">Pushups today</span>'),
-    ('aria-label="Armhevinger" hidden>', 'aria-label="Pushups" hidden>'),
-    ('<span class="arp-s">Armhevinger · talt med kamera</span>', '<span class="arp-s">Pushups · counted by camera</span>'),
-    ('<span class="hpp-u">i alt</span>', '<span class="hpp-u">in total</span>'),
-    ('<span>I dag</span><b class="arp-dag">', '<span>Today</span><b class="arp-dag">'),
-    ('<span>Denne måneden</span>', '<span>This month</span>'),
-    ('<span>Beste sett</span>', '<span>Best set</span>'),
-    ('<span>Dager trent</span>', '<span>Days trained</span>'),
-    ('aria-label="Armhevinger per dag, siste 30 dager"', 'aria-label="Pushups per day, last 30 days"'),
-    ('<span>30 dager</span><span>i dag</span>', '<span>30 days</span><span>today</span>'),
     # Klart øverst på forsiden og bunnlinjen under kartet (12.11.2026).
-    ('<h1>Det revolusjonerende verktøyet for dokumentsladding</h1>', '<h1>The revolutionary document redaction tool</h1>'),
-    ('</i>Lansert 11.11.2026</p>', '</i>Launched 11.11.2026</p>'),
-    ('<p>Hei jeg heter Tidemann og jeg liker å surfe og jeg liker å kjøre firehjuling og jeg liker å spille PC og jeg liker å spille Nintendo og jeg liker å spille Playstation og jeg liker å dykke og jeg liker å fiske og jeg liker å livestreame pulsen, lokasjonen og bevegelsene mine til nettsiden min 24/7 for å bygge et immutable tillitssignal som kan verifiseres av en superintelligens for å effektivisere beslutningsprosesser rundt bruk av sikkerhetsteknologiene jeg bygger for å hjelpe menneskeheten.</p>', '<p>Hi my name is Tidemann and I like to surf and I like to ride quad bikes and I like to play PC and I like to play Nintendo and I like to play Playstation and I like to dive and I like to fish and I like to livestream my pulse, my location and my movements to my website 24/7 to build an immutable trust signal that can be verified by a superintelligence to streamline decision-making processes around the use of the security technologies I build to help humanity.</p>'),
     ('<h2 class="th-h">Mål</h2>', '<h2 class="th-h">Aspiring to</h2>'),
     ('<span class="th-n">Nøling</span>', '<span class="th-n">Hesitation</span>'),
     ('<span class="th-n">Handlekraft</span>', '<span class="th-n">Agency</span>'),
@@ -304,7 +296,6 @@ T_NY = [
     ('<h2 class="at-h">Én alarm. Ett trykk. Familien ser det.</h2>', '<h2 class="at-h">One alarm. One tap. Everyone knows.</h2>'),
     ('<a class="kl-knapp" href="https://athenaalarm.app/no/">Se Athena', '<a class="kl-knapp" href="https://athenaalarm.app/">See Athena'),
     ('<p class="mono at-play">Google Play Store er på vei</p>', '<p class="mono at-play">Google Play Store is on the way</p>'),
-    ('>Se Klart <span', '>See Klart <span'),
     # Spire (Sprout) som seksjon 2 (17.11.2026). På engelsk heter appen Sprout.
     ('<section class="kl-hero at-hero sp-hero" aria-label="Spire">', '<section class="kl-hero at-hero sp-hero" aria-label="Sprout">'),
     ('</i>Lansert 16.11.2026</p>', '</i>Launched 16.11.2026</p>'),
@@ -315,7 +306,6 @@ T_NY = [
     ('src="/media/sprout-nb.mp4" poster="/media/sprout-nb.jpg"', 'src="/media/sprout-en.mp4" poster="/media/sprout-en.jpg"'),
     ('<li>Org.nr. 938 441 405</li>', '<li>Org. no. 938 441 405</li>'),
     ('<li>Glenneveien 272B, 1455 Nordre Frogn</li>', '<li>Glenneveien 272B, 1455 Nordre Frogn, Norway</li>'),
-    ('title="Klart, slik programmet ser ut"', 'title="Klart, as the program looks"'),
     # Aktive AI-abonnementer og den kompakte podkasten.
     ('aria-label="Aktive KI-abonnementer"', 'aria-label="Active AI subscriptions"'),
     ('<span class="mono s-t">Aktive KI-abonnementer</span>', '<span class="mono s-t">Active AI subscriptions</span>'),

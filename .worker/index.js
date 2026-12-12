@@ -7,6 +7,10 @@ import { erLansert, handleAllesKlar, handleFrostCopy, handleKlart, handleNedlast
 export { ChatHub } from "./chat.js";
 export { KlartLager } from "./klart.js";
 
+// Klart under snø (se fetch). Gruppe 1 er første mappe.
+const SNØ = true;
+const SNØ_STI = /^\/(klart|GDPR|klartny|klart-web|frostcopy(?:-[a-z]{2})?|frost-copy|alles-klar|allesklar|allesklart|alles-klart|glockenklar|glatscher|cest-clair|chiarissimo|clair-klaar|clarisimo|clarissimo|diafano|klip-en-klaar|krystallklart|klappatochklart|paivanselva|wszystko-jasne|limpido|spiller)(?:\/|$)/;
+
 // Prissidene som er skjult (se fetch). Gruppe 1 er utgavens forside.
 const SKJULT_PRIS = /^\/(alles-klar|glockenklar|cest-clair|chiarissimo|clair-klaar\/fr|clair-klaar|clarisimo|klip-en-klaar|wszystko-jasne|klappatochklart|krystallklart|frostcopy-uk|frostcopy-in|frostcopy-au|frostcopy-nz|frostcopy-za|frostcopy-ng|frostcopy-sg|frostcopy-ph|frostcopy-ca|limpido|diafano\/es|diafano|frostcopy)\/(?:pris|preis|prix|prezzi|prijzen|precios|precos|preços|cennik|priser|pricing|buy)(?:\/|$)/;
 
@@ -35,6 +39,17 @@ export default {
     if (url.pathname === "/hjem" || url.pathname.startsWith("/hjem/")) { url.pathname = "/"; return Response.redirect(url.toString(), 301); }
     // /sherpa/ var forsøket med AI-sherpa-heroen. Det er forsiden fra 28.10.2026 (?tekst=bla følger med).
     if (url.pathname === "/sherpa" || url.pathname.startsWith("/sherpa/")) { url.pathname = "/"; return Response.redirect(url.toString(), 301); }
+    // 9.12.2026 (eieren): Klart er lagt under snø til lanseringen. Alle Klart-sidene (alle utgavene, nedlastingene, spilleren og
+    // nettleserappen) sendes til forsiden (302, så de kan komme tilbake). API-ene under hver utgave (/<utgave>/api/…) svarer
+    // fortsatt, så programmer som alt er installert kan aktivere og fornye. Filer (bilder o.l.) serveres som før.
+    // For å åpne igjen: sett SNØ = false.
+    if (SNØ) {
+      const m = url.pathname.match(SNØ_STI);
+      if (m && !/^\/[^/]+(?:\/[a-z]{2})?\/api\//.test(url.pathname)) {
+        const fil = /\.[a-z0-9]{1,8}$/i.test(url.pathname) && !/\/(?:last-ned|download)\//.test(url.pathname);
+        if (!fil) return Response.redirect(`${url.origin}${/^(klart|GDPR|klartny|klart-web)$/.test(m[1]) ? "/" : "/en/"}`, 302);
+      }
+    }
     // Podkasten og bloggen (innleggene laget ut fra episodene) er avpublisert fra 29.10.2026: sidene sendes til forsiden
     // (302, så de kan komme tilbake), og lyden og filene svarer 404, også for gamle versjoner. Filene ligger fortsatt i
     // repoet (utenfor opplastingen, se .assetsignore) og lyden i R2 (FILES, podcast/epN.m4a).
