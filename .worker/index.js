@@ -6,6 +6,8 @@ import { handleKunde } from "./kunde.js";
 import { erLansert, handleAllesKlar, handleFrostCopy, handleKlart, handleNedlasting, handleTest, handleUtgave, harTest, UTGAVER, utgaveFraSti } from "./klart.js";
 export { ChatHub } from "./chat.js";
 export { KlartLager } from "./klart.js";
+export { DirekteRele } from "./direkte.js";
+import { handleDirekte } from "./direkte.js";
 
 // Klart under snø (se fetch). Gruppe 1 er første mappe.
 const SNØ = true;
@@ -31,6 +33,8 @@ export default {
       if (v) await v;
       return new Response(null, { status: 204 });
     }
+    // Direktesending fra Efficient-appen til /videotest (se .worker/direkte.js).
+    if (url.pathname === "/videotest/ws") return handleDirekte(request, env);
     if (url.pathname.startsWith("/chat/")) return handleChat(request, env, url);
     if (url.pathname === "/bank/tilbake") return handleChat(request, env, url);
     // /monitor/ var testsiden for kameraet ved pulten. Kortet er på forsiden nå.

@@ -17,7 +17,9 @@
   "durable_objects": {
     "bindings": [
       { "name": "CHAT", "class_name": "ChatHub" },
-      { "name": "KLART", "class_name": "KlartLager" }
+      { "name": "KLART", "class_name": "KlartLager" },
+      // Direktesending til /videotest: rammene fra Efficient-appen videre til seerne (.worker/direkte.js).
+      { "name": "DIREKTE", "class_name": "DirekteRele" }
     ]
   },
   // Files in the chat (audio, images, documents), served with range support from /chat/file/<key>.
@@ -33,7 +35,8 @@
   ],
   "migrations": [
     { "tag": "chat-v1", "new_sqlite_classes": ["ChatHub"] },
-    { "tag": "klart-v1", "new_sqlite_classes": ["KlartLager"] }
+    { "tag": "klart-v1", "new_sqlite_classes": ["KlartLager"] },
+    { "tag": "direkte-v1", "new_sqlite_classes": ["DirekteRele"] }
   ],
   // Push to the owner's iPhone app. Secrets (wrangler secret put): ADMIN_TOKEN, APNS_KEY, APNS_KEY_ID.
   "vars": {
