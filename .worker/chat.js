@@ -31,6 +31,8 @@
 //   GET  /chat/admin/kamera/bilde?kilde=              that JPEG, 404 when older than 10 s
 //   GET  /chat/admin/sporsmal                         the Jev questions the beacons ask {v, flaske, pult} (kv sporsmal)
 //   POST /chat/admin/sporsmal     {flaske, pult}      replace them; v changes, and the beacons fetch them within 2 s
+//   POST /chat/admin/mal          {navn, adresse, lat, lon, modus, sek, meter}  where he is heading + ETA from the iPhone; {navn:null} clears
+//   POST /chat/admin/driver       {tekst}             what he is doing, spoken into the app (empty clears); both shown on /chat/grok
 //   POST /chat/admin/sted-her     {navn, r}           name the place he is at now (e.g. «hjemme hos moren sin»), radius r m
 //   POST /chat/admin/fyr          {nr, navn, trykk}   a beacon phone in the house: its air pressure (hPa)
 //   POST /chat/admin/rom          {b, trykk, laer?}   what the iPhone hears from each beacon; learn a room or guess it
@@ -43,6 +45,7 @@
 //   POST /chat/maskin             {navn, ledig}       a computer says it is on, every minute (colossus, starbase = Avia; key MASKIN_TOKEN)
 //   GET  /chat/oyet                               weather now in Dubai, Koh Phangan and Lombok (Open-Meteo, cached 15 min)
 //   GET  /chat/spor                               the public map: live position, today's trail, place name and the readings
+//   GET  /chat/grok[?format=tekst]                where he is and his pulse now, short, for Grok and other bots
 //   GET  /chat/hr                                 today's heart rate from the owner's Apple Watch (Oslo day, per minute) + live bpm
 //   GET  /chat/norge                              where visitors came from, counted by city (no addresses)
 //   POST /chat/besok                              the page was shown from a prefetch/prerender: same visit push as a page load
@@ -231,6 +234,66 @@ export async function handleChat(request, env, url) {
 
   if (path === "/chat/status") {
     return hub.fetch(new Request("https://hub/internal/status", { method: "POST", headers: { "x-role": "internal" }, body: JSON.stringify({ t: tid(url) }) }));
+  }
+
+  // For Grok og andre boter: bare der han er og pulsen nå, kort (samme data som /chat/spor og /chat/hr, som er offentlige).
+  // ?format=tekst gir én linje ren tekst.
+  if (path === "/chat/grok") {
+    const intern = (p, b) => hub.fetch(new Request("https://hub/internal/" + p, { method: "POST", headers: { "x-role": "internal" }, body: JSON.stringify(b) })).then((r) => r.ok ? r.json() : null);
+    const [s, h, g] = await Promise.all([intern("spor", {}), intern("hr", { r: "dag" }), intern("grok", {})]);
+    const nå = Date.now(), l = s?.live, st = s?.tele?.sted, siste = s?.puls?.at(-1);
+    // iPhonen sender ny posisjon først når den har flyttet seg 8 m. Målingene dens (batteri, nett) går bare mens delingen er på,
+    // så en fersk måling betyr at posisjonen fortsatt stemmer, bare uendret.
+    const ip = s?.tele?.iphone?.ts, bekreftet = l ? Math.max(l.ts, ip && nå - ip < 120e3 ? ip : 0) : null;
+    const oslo = (ts) => ts ? new Date(ts).toLocaleString("nb-NO", { timeZone: "Europe/Oslo", dateStyle: "short", timeStyle: "medium" }) : null;
+    const sek = (ts) => ts ? Math.round((nå - ts) / 1000) : null;
+    const pts = h?.pts || [], snitt = pts.length ? Math.round(pts.reduce((a, p) => a + p[1], 0) / pts.length) : null;
+    const d = {
+      navn: "Tidemann Esbjug", tid: oslo(nå),
+      sted: l ? { navn: l.kjent || [st?.strok, st?.by, st?.land].filter(Boolean).join(", ") || null, lat: +l.lat.toFixed(5), lon: +l.lon.toFixed(5),
+        noyaktighet_m: l.acc == null ? null : Math.round(l.acc), fart_kmt: l.spd == null || l.spd < 0 ? null : Math.round(l.spd * 3.6),
+        kart: `https://www.openstreetmap.org/?mlat=${l.lat.toFixed(5)}&mlon=${l.lon.toFixed(5)}#map=16/${l.lat.toFixed(5)}/${l.lon.toFixed(5)}`,
+        flyttet_sist: oslo(l.ts), bekreftet: oslo(bekreftet), sekunder_siden: sek(bekreftet) } : null,
+      puls: { bpm: h?.live ?? null, live: h?.live != null, siste_maling: siste ? { bpm: siste[1], oppdatert: oslo(siste[0]), sekunder_siden: sek(siste[0]) } : null,
+        i_dag: pts.length ? { lav: h.lo, hoy: h.hi, snitt, minutter_malt: h.mins } : null },
+      merk: "iPhonen sender ny posisjon bare etter 8 m bevegelse. flyttet_sist er derfor ikke alderen på dataene; bekreftet og sekunder_siden er det.",
+      mal: null, driver_med: null,
+      kilde: "https://esbjugconsult.com",
+    };
+    // Målet og ETA. Ankomsttiden er lagret som klokkeslett, så den holder seg riktig mellom oppdateringene (hvert minutt fra iPhonen).
+    const m = g?.mal;
+    if (m) {
+      const k = Math.cos(m.lat * Math.PI / 180), luft = l ? Math.round(Math.hypot((l.lat - m.lat) * 111.2e3, (l.lon - m.lon) * 111.2e3 * k)) : null;
+      const fremme = luft != null && luft < 150;
+      d.mal = { navn: m.navn, adresse: m.adresse || null, lat: m.lat, lon: m.lon, reisemate: { bil: "bil", gange: "til fots", kollektiv: "kollektivt" }[m.modus] || "bil",
+        fremme, luftlinje_m: luft,
+        eta: m.eta && !fremme ? { ankomst: oslo(m.eta.ankomst), minutter_igjen: Math.max(0, Math.round((m.eta.ankomst - nå) / 60e3)), kjoreavstand_km: m.eta.meter == null ? null : Math.round(m.eta.meter / 100) / 10,
+          beregnet: oslo(m.eta.ts), sekunder_siden_beregnet: sek(m.eta.ts) } : null,
+        valgt: oslo(m.satt) };
+    }
+    if (g?.driver) d.driver_med = { tekst: g.driver.tekst, sagt: oslo(g.driver.ts), minutter_siden: Math.round((nå - g.driver.ts) / 60e3) };
+    const hode = { "cache-control": "no-store", "access-control-allow-origin": "*", "x-robots-tag": "noindex" };
+    if (url.searchParams.get("format") === "tekst") {
+      // Klartekst for Grok: hver linje sier hva tallet er, og hvorfor «sist flyttet» kan være lenge siden uten at dataene er gamle.
+      const kl = (s) => s ? s.split(", ")[1] : "ukjent", x = d.sted, p = d.puls;
+      const by = [st?.by, st?.land].filter(Boolean).join(", ");
+      const t = [
+        `Tidemann Esbjug, status ${d.tid} (norsk tid).`,
+        x ? `Sted: ${x.navn || "ukjent"}${by && x.navn !== by ? ` (${by})` : ""}. Koordinater ${x.lat}, ${x.lon}, nøyaktighet ${x.noyaktighet_m ?? "?"} m. Kart: ${x.kart}` : "Sted: ukjent, iPhonen deler ikke posisjonen nå.",
+        x ? `Bevegelse: ${(x.fart_kmt ?? 0) < 2 ? "står stille" : `beveger seg i ${x.fart_kmt} km/t`}. Flyttet seg sist kl. ${kl(x.flyttet_sist)}. iPhonen bekreftet posisjonen for ${x.sekunder_siden} sekunder siden, så stedet gjelder nå.` : "",
+        p.bpm != null ? `Puls: ${p.bpm} slag i minuttet akkurat nå (live fra Apple Watch).`
+          : p.siste_maling ? `Puls: ingen live puls nå. Siste måling var ${p.siste_maling.bpm} slag i minuttet kl. ${kl(p.siste_maling.oppdatert)}.` : "Puls: ingen måling i dag.",
+        d.mal ? (d.mal.fremme ? `Mål: ${d.mal.navn}${d.mal.adresse ? ` (${d.mal.adresse})` : ""}. Han er fremme.`
+          : `Mål: på vei til ${d.mal.navn}${d.mal.adresse ? ` (${d.mal.adresse})` : ""}, ${d.mal.reisemate}. ` + (d.mal.eta
+            ? `Beregnet ankomst kl. ${kl(d.mal.eta.ankomst)}, om ca. ${d.mal.eta.minutter_igjen} minutter${d.mal.eta.kjoreavstand_km != null ? `, ${String(d.mal.eta.kjoreavstand_km).replace(".", ",")} km igjen` : ""}. ETA beregnet av Apple Kart for ${d.mal.eta.sekunder_siden_beregnet} sekunder siden.`
+            : `Ingen ETA ennå. Luftlinje ${d.mal.luftlinje_m ?? "?"} m.`)) : "Mål: ingen valgt.",
+        d.driver_med ? `Driver med (sagt selv for ${d.driver_med.minutter_siden} minutter siden, kl. ${kl(d.driver_med.sagt)}): «${d.driver_med.tekst}»` : "",
+        p.i_dag ? `Puls i dag: lavest ${p.i_dag.lav}, høyest ${p.i_dag.hoy}, snitt ${p.i_dag.snitt} slag i minuttet.` : "",
+        x ? "Merk: iPhonen sender ny posisjon bare når han har flyttet seg mer enn 8 meter. «Flyttet seg sist» er derfor ikke alderen på dataene; «bekreftet» er det." : "",
+      ].filter(Boolean).join("\n");
+      return new Response(t + "\n", { headers: { ...hode, "content-type": "text/plain; charset=utf-8" } });
+    }
+    return new Response(JSON.stringify(d, null, 2), { headers: { ...hode, "content-type": "application/json; charset=utf-8" } });
   }
 
   if (path === "/chat/spor") {
@@ -1085,6 +1148,7 @@ export class ChatHub {
       if (url.pathname === "/internal/hr") {
         return Response.json(this.hrRange(b.r), { headers: { "cache-control": "no-store" } });
       }
+      if (url.pathname === "/internal/grok") return Response.json({ mal: this.kvJson("mal"), driver: this.kvJson("driver") }, { headers: { "cache-control": "no-store" } });
       if (url.pathname === "/internal/norge") return Response.json(this.norge());
       if (url.pathname === "/internal/visit") {
         try { await this.merkSted(b); } catch {}
@@ -1262,6 +1326,28 @@ export class ChatHub {
       if (n) { const l = this.sporLive(); if (l) { this.toVisitors({ t: "pos", ...l }); this.ctx.waitUntil(this.stedNavn(l.lat, l.lon)); } }
       if (now - (this.matchet || 0) > 60e3) { this.matchet = now; this.ctx.waitUntil(this.matchNye().catch(() => {})); }
       return Response.json({ ok: true, n });
+    }
+    // Målet han er på vei til (valgt på kartet i appen) og ETA fra Apple Kart på iPhonen, sendt hvert minutt. {navn: null} fjerner målet.
+    if (url.pathname === "/chat/admin/mal" && request.method === "POST") {
+      const b = await request.json().catch(() => ({}));
+      if (b.navn === null) { this.sql.exec(`DELETE FROM kv WHERE k='mal'`); return Response.json({ ok: true }); }
+      const lat = Number(b.lat), lon = Number(b.lon), now = Date.now();
+      if (typeof b.navn !== "string" || !b.navn.trim() || b.navn.length > 120 || !(Math.abs(lat) <= 90) || !(Math.abs(lon) <= 180)) return new Response("Bad request", { status: 400 });
+      const gml = this.kvJson("mal"), samme = gml && gml.lat === lat && gml.lon === lon;
+      const sek = Number(b.sek), meter = Number(b.meter);
+      const m = { navn: b.navn.trim(), adresse: String(b.adresse || "").slice(0, 200), lat, lon, modus: ["bil", "gange", "kollektiv"].includes(b.modus) ? b.modus : "bil",
+        satt: samme ? gml.satt : now,
+        eta: Number.isFinite(sek) && sek >= 0 ? { ankomst: now + Math.round(sek * 1000), sek: Math.round(sek), meter: Number.isFinite(meter) ? Math.round(meter) : null, ts: now } : samme ? gml.eta || null : null };
+      this.sql.exec(`INSERT OR REPLACE INTO kv (k, v) VALUES ('mal', ?)`, JSON.stringify(m));
+      return Response.json({ ok: true });
+    }
+    // Hva han driver med, sagt inn i appen (talen gjøres om til tekst på iPhonen). Tom tekst fjerner det.
+    if (url.pathname === "/chat/admin/driver" && request.method === "POST") {
+      const { tekst } = await request.json().catch(() => ({}));
+      if (typeof tekst !== "string" || tekst.length > 1000) return new Response("Bad request", { status: 400 });
+      if (!tekst.trim()) this.sql.exec(`DELETE FROM kv WHERE k='driver'`);
+      else this.sql.exec(`INSERT OR REPLACE INTO kv (k, v) VALUES ('driver', ?)`, JSON.stringify({ tekst: tekst.trim(), ts: Date.now() }));
+      return Response.json({ ok: true });
     }
     // Name the place he is at now: the latest position, with a radius. The map then says the name instead of the town.
     if (url.pathname === "/chat/admin/sted-her" && request.method === "POST") {
@@ -2595,6 +2681,8 @@ export class ChatHub {
     }
     return { r, start, now, step, live: this.liveHr(), pts: m.pts, beats: m.beats, mins: m.mins, lo: m.lo, hi: m.hi };
   }
+
+  kvJson(k) { const r = this.sql.exec(`SELECT v FROM kv WHERE k=?`, k).toArray()[0]; try { return r ? JSON.parse(r.v) : null; } catch { return null; } }
 
   setting(k) {
     return this.sql.exec(`SELECT v FROM kv WHERE k=?`, k).toArray()[0]?.v;
